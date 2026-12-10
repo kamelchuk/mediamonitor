@@ -33,3 +33,10 @@ def test_snippet_highlight():
     q = parse("Кличко")
     s = make_snippet("Довгий вступ. " * 30 + "Тут Кличка згадали. Кінець.", q, build_forms(q))
     assert "<b>Кличка</b>" in s and s.startswith("…")
+
+
+def test_sitemap_index_and_post_id():
+    from mm.collector.parsers import parse_sitemap, telegram_post_id
+    entries = parse_sitemap((FIX / "sitemap-index.xml").read_bytes())
+    assert entries[0].is_index and entries[0].lastmod.year == 2026
+    assert telegram_post_id("https://t.me/testchan/101") == 101

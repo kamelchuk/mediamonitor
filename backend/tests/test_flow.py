@@ -102,3 +102,46 @@ async def test_api_search_and_stats(setup_db):
         r7 = (await cl.get("/search", params={"q": "Укргазбанку", "days": 7})).json()
         r90 = (await cl.get("/search", params={"q": "Укргазбанку", "days": 90})).json()
     assert r7["total"] == 0 and r90["total"] == 1
+
+
+async def test_backfill_telegram_pages(setup_db, monkeypatch):
+    """Гортаємо t.me/s/ назад, архів не створює сповіщень."""
+    from mm.collector.backfill import Backfill
+    from datetime import timedelta
+    user = await services.get_or_create_user(333, "admin")
+    await services.set_plan(user.id, "pro")
+    await services.create_topic(user, "Кличко", "Кличко", sources={"media", "telegram"})
+    now = datetime.now(timezone.utc)
+
+    def page(ids, days_ago):
+        msgs = "".join(
+            f'<div class="tgme_widget_message" data-post="testchan/{i}">'
+            f'<div class="tgme_widget_message_text">Кличко пост {i}</div>'
+            f'<time datetime="{(now - timedelta(days=d)).isoformat()}"></time></div>'
+            for i, d in zip(ids, days_ago))
+        return f"<html>{msgs}</html>"
+
+    pages = {None: page([30, 31], [1, 1]), 30: page([10, 11], [20, 20]), 10: page([1, 2], [200, 200])}
+
+    class R:
+        def __init__(self, text):
+            self.text, self.status_code = text, 200
+        def raise_for_status(self):
+            pass
+
+    bf = Backfill()
+
+    async def fake_get(url):
+        before = int(url.split("before=")[1]) if "before=" in url else None
+        return R(pages[before])
+
+    monkeypatch.setattr(bf, "get", fake_get)
+    async with db.session() as s:
+        tg = (await s.scalars(select(Source).where(Source.kind == "telegram"))).first()
+    saved, reached = await bf.telegram(tg, now - timedelta(days=90))
+    assert saved == 4  # пости старші за 90 днів не беремо
+    async with db.session() as s:
+        assert list(await s.scalars(select(Delivery))) == []
+    total, _ = await services.search_mentions_total("Кличко", {"telegram"}, days=30)
+    assert total == 4
+    await bf.c.http.aclose()

@@ -128,3 +128,56 @@ def extract_article_text(html: str, url: str) -> str:
 
     return trafilatura.extract(html, url=url, include_comments=False,
                                include_tables=False, favor_recall=True) or ""
+
+
+def telegram_post_id(url: str) -> int | None:
+    try:
+        return int(url.rstrip("/").rsplit("/", 1)[1])
+    except (IndexError, ValueError):
+        return None
+
+
+@dataclass
+class SitemapEntry:
+    loc: str
+    lastmod: datetime | None
+    is_index: bool
+
+
+def _parse_dt(s: str | None) -> datetime | None:
+    if not s:
+        return None
+    try:
+        d = datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def parse_sitemap(data: bytes) -> list[SitemapEntry]:
+    """Звичайний sitemap або sitemap index: посилання і дати зміни."""
+    root = ET.fromstring(data)
+    is_index = root.tag.endswith("sitemapindex")
+    tag = "sm:sitemap" if is_index else "sm:url"
+    out = []
+    for node in root.findall(tag, _NS):
+        loc = (node.findtext("sm:loc", default="", namespaces=_NS) or "").strip()
+        if not loc:
+            continue
+        lastmod = _parse_dt(node.findtext("sm:lastmod", default=None, namespaces=_NS)
+                            or node.findtext("news:news/news:publication_date", default=None,
+                                             namespaces=_NS))
+        out.append(SitemapEntry(loc, lastmod, is_index))
+    return out
+
+
+def extract_article(html: str, url: str) -> tuple[str, str, datetime | None]:
+    """(заголовок, текст, дата публікації) для архівних статей."""
+    import trafilatura
+
+    doc = trafilatura.bare_extraction(html, url=url, with_metadata=True, favor_recall=True)
+    if not doc:
+        return "", "", None
+    if not isinstance(doc, dict):
+        doc = doc.as_dict()
+    return doc.get("title") or "", doc.get("text") or "", _parse_dt(doc.get("date"))

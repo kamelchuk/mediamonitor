@@ -127,12 +127,13 @@ class Collector:
             count += 1
         return count
 
-    async def save_and_match(self, src: Source, item: Item, text: str) -> None:
+    async def save_and_match(self, src: Source, item: Item, text: str, notify: bool = True) -> None:
         doc = Doc(id=item.id, source_id=src.id, kind=src.media_kind, url=item.url,
                   title=item.title, text=text, published_at=item.published_at)
         b = backend()
         await b.index_doc(doc)
-        topic_ids = await b.percolate(doc)
+        # архівні матеріали лише індексуємо: сповіщення — тільки про нове
+        topic_ids = await b.percolate(doc) if notify else []
         async with db.session() as s:
             ins = pg_insert if s.bind.dialect.name == "postgresql" else sqlite_insert
             await s.execute(ins(Mention).values(

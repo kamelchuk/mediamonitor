@@ -25,6 +25,14 @@ def session() -> AsyncSession:
     return _sessionmaker()
 
 
+# Прості міграції для вже створених таблиць (create_all не додає нові колонки).
+MIGRATIONS = [
+    "ALTER TABLE sources ADD COLUMN IF NOT EXISTS backfill_done BOOLEAN DEFAULT FALSE",
+    "ALTER TABLE sources ADD COLUMN IF NOT EXISTS backfill_reached TIMESTAMPTZ",
+    "ALTER TABLE sources ADD COLUMN IF NOT EXISTS backfill_count INTEGER DEFAULT 0",
+]
+
+
 async def init_db() -> None:
     """Створити таблиці. Кілька сервісів стартують одночасно, тому в Postgres
     беремо advisory-lock, щоб create_all виконував лише один із них."""
@@ -32,6 +40,9 @@ async def init_db() -> None:
         if conn.dialect.name == "postgresql":
             await conn.execute(text("SELECT pg_advisory_xact_lock(727274)"))
         await conn.run_sync(Base.metadata.create_all)
+        if conn.dialect.name == "postgresql":
+            for sql in MIGRATIONS:
+                await conn.execute(text(sql))
 
 
 def main() -> None:

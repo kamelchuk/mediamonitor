@@ -48,6 +48,10 @@ services:
     <<: *backend
     command: ["python", "-m", "mm.collector.runner"]
 
+  backfill:
+    <<: *backend
+    command: ["python", "-m", "mm.collector.backfill"]
+
   bot:
     <<: *backend
     command: ["python", "-m", "mm.bot.main"]

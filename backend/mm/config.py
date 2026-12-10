@@ -24,6 +24,12 @@ class Settings(BaseSettings):
     telegram_interval_sec: int = 180   # як часто опитувати канали
     fetch_full_text: bool = True       # тягнути повний текст статті для індексу
     notify_interval_sec: int = 20
+    # архів: на скільки днів назад дозавантажувати (впливає на диск!)
+    backfill_days_telegram: int = 90
+    backfill_days_media: int = 30
+    backfill_concurrency: int = 6
+    backfill_host_delay_sec: float = 2.0
+    backfill_max_per_site: int = 3000
     digest_hours: str = "9,18"         # години дайджесту (Київ)
     timezone: str = "Europe/Kyiv"
 

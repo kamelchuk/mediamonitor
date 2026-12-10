@@ -63,6 +63,10 @@ class Source(Base):
     last_ok: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_error: Mapped[str | None] = mapped_column(Text)
     errors_in_row: Mapped[int] = mapped_column(Integer, default=0)
+    # дозавантаження архіву (mm.collector.backfill)
+    backfill_done: Mapped[bool] = mapped_column(Boolean, default=False)
+    backfill_reached: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    backfill_count: Mapped[int] = mapped_column(Integer, default=0)
 
     @property
     def media_kind(self) -> str:
