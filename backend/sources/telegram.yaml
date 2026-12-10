@@ -543,3 +543,355 @@
 - {name: "ВЕТЕРАНСЬКИЙ КОРПУС ХАРКІВЩИНИ", url: veteranskharkiv}
 - {name: "STORAGE 241", url: stirage241}
 - {name: "arteria🫀", url: arteriam}
+
+# Офіційні канали громад, міськрад, ОВА/РВА та місцеві новини (зібрано з офіційних сайтів, 2026-12-10)
+- {name: "Івано-Франківська ОВА", url: if_oda, region: Івано-Франківська}
+- {name: "Інформація Долинської громади", url: info_dolyna_area, region: Івано-Франківська}
+- {name: "Букачівська територіальна громада", url: bukachivskagromada, region: Івано-Франківська}
+- {name: "Перегінська громада", url: gromadaperehinska, region: Івано-Франківська}
+- {name: "Рогатинська міська рада", url: rmtg_official, region: Івано-Франківська}
+- {name: "Ігор Пальонка | Володимир", url: igor_palonka, region: Волинська}
+- {name: "Боратинська громада", url: boratyn_gromada, region: Волинська}
+- {name: "Волинська ОДА", url: volynska_oda, region: Волинська}
+- {name: "Турійська селищна рада", url: turiyska_hromada, region: Волинська}
+- {name: "Барська міська рада", url: opovishcennya, region: Вінницька}
+- {name: "Вінницька ОДА/ОВА", url: vinnytsiaoda, region: Вінницька}
+- {name: "ГНІВАНСЬКА ТГ", url: hnivantg, region: Вінницька}
+- {name: "Козятинська міська рада", url: koziatynskamiskarada, region: Вінницька}
+- {name: "Могилів-Подільська міська рада", url: mog_pod_mr, region: Вінницька}
+- {name: "Олександр Коломієць – секретар Ладижинської міської ради", url: kolomiietsofficial, region: Вінницька}
+- {name: "Стрижавська ТГ", url: stryzhavska_rada, region: Вінницька}
+- {name: "Тульчин міська рада", url: radatulchin, region: Вінницька}
+- {name: "Турбівська селищна територіальна громада", url: ttg_news, region: Вінницька}
+- {name: "Ямпільська міська рада", url: yampmr, region: Вінницька}
+- {name: "Крижопільська громада", url: kryzhopilinfo, region: Вінницька}
+- {name: "ПТРК — Павлоградська телерадіокомпанія", url: ptrkmedia, region: Дніпропетровська}
+- {name: "СИРЕНА. МЕЖОВА (Межівська громада)", url: signalmezhova, region: Дніпропетровська}
+- {name: "СИРЕНА Кам‘янське", url: sirenakam, region: Дніпропетровська}
+- {name: "Андрій Оса / Апостолівський міський голова", url: miskiygolovaandriyosa, region: Дніпропетровська}
+- {name: "Апостолівська територіальна громада", url: apostolivskatg, region: Дніпропетровська}
+- {name: "ДніпроОДА (Дніпропетровська ОВА)", url: adm_dp, region: Дніпропетровська}
+- {name: "ЖОВТОВОДСЬКА МІСЬКА РАДА", url: zhv_rada, region: Дніпропетровська}
+- {name: "Зеленодольська міська територіальна громада", url: zelenodolskatg, region: Дніпропетровська}
+- {name: "Кам'янсько-Дніпровська військова адміністрація (офіційний канал)", url: kd_mva, region: Дніпропетровська}
+- {name: "Карпівська сільська ТГ", url: karpivkastg, region: Дніпропетровська}
+- {name: "Марганецька міська рада", url: mn_rada, region: Дніпропетровська}
+- {name: "Нікопольська РДА / РВА", url: adm_nikrda, region: Дніпропетровська}
+- {name: "Тернівська міська військова адміністрація. Тернівська міська рада.", url: vikonkomternivka, region: Дніпропетровська}
+- {name: "Червоногригорівська ТГ", url: chervonsel, region: Дніпропетровська}
+- {name: "Межівська СТГ", url: mezhivskastg, region: Дніпропетровська}
+- {name: "Микола Лукашук – голова Дніпропетровської обласної ради", url: mykola_lukashuk, region: Дніпропетровська}
+- {name: "ПАВЛОГРАД ОФІЦІЙНИЙ", url: pavlogradmrada, region: Дніпропетровська}
+- {name: "Великоновосілківська селищна військова адміністрація", url: vn_gromada, region: Донецька}
+- {name: "Добропільська міська військова адміністрація", url: dobropilska_otg, region: Донецька}
+- {name: "Донецька ОДА", url: donetskaoda, region: Донецька}
+- {name: "Краматорська міська рада", url: kramatorsk_rada, region: Донецька}
+- {name: "Слов'янська міська ВА інформує", url: slv_vca, region: Донецька}
+- {name: "Волноваська райвійськадміністрація", url: volnovaskarva, region: Донецька}
+- {name: "The best of Zhytomyr (Житомир)", url: zhyto_best, region: Житомирська}
+- {name: "andrushivka.info (Андрушівка)", url: andrushivka_info, region: Житомирська}
+- {name: "Мій Житомир", url: zhitomir_zhytomir, region: Житомирська}
+- {name: "Вишевицька Територіальна Громада", url: vyshevychi_hromada, region: Житомирська}
+- {name: "Вільшанська сільська рада", url: vilshanka_zt, region: Житомирська}
+- {name: "Житомирська міська рада", url: zhtmr, region: Житомирська}
+- {name: "Житомирська обласна військова адміністрація", url: zhytomyrmilitaryadministration, region: Житомирська}
+- {name: "Коростенська міська рада", url: korostenskamiskarada, region: Житомирська}
+- {name: "РУЖИНСЬКА ГРОМАДА |Офіційно", url: ruzhin_gromada, region: Житомирська}
+- {name: "Черняхівська громада", url: chernyakhiv_gromada, region: Житомирська}
+- {name: "Віталій Бунечко – голова Житомирської ОВА", url: zhytomyrskaoda, region: Житомирська}
+- {name: "Буштинська громада", url: gromadabushtyno, region: Закарпатська}
+- {name: "Великобичківська громада", url: bychkiv_rada, region: Закарпатська}
+- {name: "Ужгородська міська рада. Офіційна сторінка", url: uzhrada, region: Закарпатська}
+- {name: "Чопська громада", url: chopcommunity, region: Закарпатська}
+- {name: "Інформаційно-ресурсний центр Бердянського району", url: ircbrda, region: Запорізька}
+- {name: "БЛАГОВІЩЕНСЬКА СІЛЬСЬКА ВІЙСЬКОВА АДМІНІСТРАЦІЯ", url: blagoadmin, region: Запорізька}
+- {name: "Бердянська міська військова адміністрація", url: bmvabrzo, region: Запорізька}
+- {name: "Запорізька міська рада", url: zaporizhzhiacitycouncil, region: Запорізька}
+- {name: "Новоолександрівська територіальна громада", url: novoaleksandrovkatg, region: Запорізька}
+- {name: "Оріхівська громада", url: ormr_gov_ua, region: Запорізька}
+- {name: "Офіційний канал Малобілозерської територіальної громади", url: mb_gromada, region: Запорізька}
+- {name: "Офіційний канал Матвіївської громади", url: matviivka2023, region: Запорізька}
+- {name: "Пологівська районна військова адміністрація Запорізької області", url: prwa_gov_ua, region: Запорізька}
+- {name: "Приазовська територіальна громада", url: priaz_otg, region: Запорізька}
+- {name: "Регіна Харченко. Секретар Запорізької міської ради", url: regina_harchenko, region: Запорізька}
+- {name: "Денис Коротенко, голова Широківської громади", url: denyskorotenko, region: Запорізька}
+- {name: "Богдан Балагура (Тетіївський міський голова)", url: infobalagura, region: Київська}
+- {name: "Буча Новини", url: buchainfo, region: Київська}
+- {name: "КМДА – офіційний канал", url: kyivcityofficial, region: Київ}
+- {name: "СТАВИЩЕ INFO (Ставищенська громада)", url: stavotg, region: Київська}
+- {name: "Єдина Васильківська Громада", url: vasylkivrada, region: Київська}
+- {name: "Ігор Сапожко – Броварський міський голова", url: igor_sapozhko, region: Київська}
+- {name: "Бородянська селищна рада", url: borodyanka_official, region: Київська}
+- {name: "Борщагівська сільська рада", url: brada021, region: Київська}
+- {name: "Броварська міська територіальна громада", url: brovarycitycouncil, region: Київська}
+- {name: "Білогородська територіальна громада – офіційний канал", url: bilohorodka_official, region: Київська}
+- {name: "Білоцерківська міська територіальна громада", url: bmrada, region: Київська}
+- {name: "Білоцерківська районна військова адміністрація", url: bcrda, region: Київська}
+- {name: "Глеваська селищна рада", url: hlevaskarada, region: Київська}
+- {name: "Дмитрівська територіальна громада", url: dtg_official, region: Київська}
+- {name: "Крістіна ЧОРНЕНЬКА - Голова Ржищівської міської територіальної громади", url: kristina_chornenkaya, region: Київська}
+- {name: "МЕДВИНСЬКА ГРОМАДА", url: medvyn, region: Київська}
+- {name: "Маловільшанська ОТГ/Новини", url: malvilotg, region: Київська}
+- {name: "Офіційний канал Володарської селищної ради", url: volodarskatg, region: Київська}
+- {name: "Рокитнянська громада", url: gromada_rokytne, region: Київська}
+- {name: "Славутицька міська рада", url: slavutych_mr, region: Київська}
+- {name: "Тетіївська міська рада", url: tetmtg, region: Київська}
+- {name: "Томашівська громада", url: tomashivka, region: Київська}
+- {name: "Фастівська міська рада", url: fastivrada, region: Київська}
+- {name: "Фурсівська громада | Офіційно", url: fursy_tg, region: Київська}
+- {name: "Чабанівська селищна рада", url: chabanivskagromada, region: Київська}
+- {name: "Вадим Токар | Макарівський голова", url: vadimtokar, region: Київська}
+- {name: "Київська обласна військова адміністрація", url: kyivoda, region: Київська}
+- {name: "Гайворонська міська рада", url: haivoronskamr, region: Кіровоградська}
+- {name: "Кропивницька міська рада", url: krrada, region: Кіровоградська}
+- {name: "Кіровоградська ОДА/ОВА", url: kirovohradskaoda, region: Кіровоградська}
+- {name: "Міський голова Ігор Забажан (Новомиргород)", url: zabajan, region: Кіровоградська}
+- {name: "Побузька Громада", url: pobuzke, region: Кіровоградська}
+- {name: "Світловодська МТГ", url: svgr_gov_ua, region: Кіровоградська}
+- {name: "Гірська громада офіційно", url: girskeoficiino, region: Луганська}
+- {name: "Нижньодуванська СВА", url: nduvsva, region: Луганська}
+- {name: "Рубіжанська міська військова адміністрація", url: rubmva, region: Луганська}
+- {name: "Старобільська МВА/OFFICIAL", url: starobilska_mva, region: Луганська}
+- {name: "Сіверськодонецька міська ВА", url: sm_vca, region: Луганська}
+- {name: "Дрогобицька міська рада", url: dcspeaker, region: Львівська}
+- {name: "Красненська ТГ Львівської області", url: krasnerada, region: Львівська}
+- {name: "Новини Славської громади", url: slavskaoth_news, region: Львівська}
+- {name: "Рава-Руська міська рада", url: rava_tg, region: Львівська}
+- {name: "Шептицька міська рада", url: sheptytska_mr, region: Львівська}
+- {name: "Владислав Дмитрів / Баштанська РДА", url: bashtrda, region: Миколаївська}
+- {name: "Міська влада Вознесенська", url: vozcouncil, region: Миколаївська}
+- {name: "Новобузька міська рада", url: novobuzmiskrada, region: Миколаївська}
+- {name: "Олександр Павлов (начальник Снігурівської МВА)", url: veteran_snig, region: Миколаївська}
+- {name: "Очаківська міська рада", url: ochakivrada, region: Миколаївська}
+- {name: "Південноукраїнськ офіційний", url: pivdenoukrainsk, region: Миколаївська}
+- {name: "Снігурівська міська рада", url: snihurivskaotg, region: Миколаївська}
+- {name: "Авангардівська ТГ", url: avangardtg, region: Одеська}
+- {name: "Аккерман Офіційний (Білгород-Дністровський)", url: akkermanofficial, region: Одеська}
+- {name: "Арцизька громада: Офіційно", url: notivicationarciz, region: Одеська}
+- {name: "Визирська СТГ", url: vyzyrka24, region: Одеська}
+- {name: "Маяківська сільська територіальна громада", url: mayaky_gromada, region: Одеська}
+- {name: "Офіційний канал Бессарабської селищної ради", url: bessarabskasr, region: Одеська}
+- {name: "Роздільнянська міська територіальна громада / Rozdilna urban territorial community", url: rozdilnianskahromada, region: Одеська}
+- {name: "Таїрівська селищна рада", url: tairoverada, region: Одеська}
+- {name: "Чорноморська громада | Офіційно", url: chornomorsk_hromada, region: Одеська}
+- {name: "Одеська ОВА", url: odesaoda, region: Одеська}
+- {name: "SRVK.GOV.UA (Диканська громада)", url: srvkgovua, region: Полтавська}
+- {name: "Глобинська міська територіальна громада", url: gl_gromada, region: Полтавська}
+- {name: "Зіньківська ТГ офіційна інформація", url: dghn4sd_m5i1n2my, region: Полтавська}
+- {name: "Миргородська міська рада/міський голова Сергій Соломаха", url: myrgorod_rada, region: Полтавська}
+- {name: "Оржицька селищна рада", url: orz_gromada, region: Полтавська}
+- {name: "Чутівська громада", url: chutovegromada, region: Полтавська}
+- {name: "Щербанівська ТГ — офіційний канал", url: sherbani, region: Полтавська}
+- {name: "Рівне Інформує", url: rivne_informuee, region: Рівненська}
+- {name: "Білокриницька територіальна громада", url: bilokrynycka_gromada, region: Рівненська}
+- {name: "Демидівська громада", url: demydivska, region: Рівненська}
+- {name: "Дубенська міська рада", url: dubnomiskarada, region: Рівненська}
+- {name: "Крупецька ТГ оповіщення", url: krupets, region: Рівненська}
+- {name: "Козинська громада", url: kozyn_gromada, region: Рівненська}
+- {name: "Костопільська міська рада", url: kostopil_rada, region: Рівненська}
+- {name: "РАДИВИЛІВСЬКА ГРОМАДА", url: radyvylivgromada, region: Рівненська}
+- {name: "Рокитнівська селищна рада", url: rokytnerada, region: Рівненська}
+- {name: "Рівненська обласна військова адміністрація", url: oda_rv, region: Рівненська}
+- {name: "Гощанська селищна рада", url: hoshchacouncil, region: Рівненська}
+- {name: "Новослобідська сільська територіальна громада", url: novoslobidska, region: Сумська}
+- {name: "Охтирська міська територіальна громада - Охтирська міська рада", url: oht_mrada, region: Сумська}
+- {name: "Степанівська селищна територіальна громада", url: stepanivska_gromada, region: Сумська}
+- {name: "Сумська міська рада", url: sumskamiskarada, region: Сумська}
+- {name: "Бучацька міська рада", url: mradabuchach, region: Тернопільська}
+- {name: "Лановецька міська рада", url: lanmisto, region: Тернопільська}
+- {name: "Вовчанськ інформаційний", url: vovchanskinformaciyniy, region: Харківська}
+- {name: "Новини Чугуєва", url: chuguevnews, region: Харківська}
+- {name: "Циркунівські Вісті", url: tsyrkunyvski_visti, region: Харківська}
+- {name: "Ізюмська районна військова адміністрація", url: izyumrda, region: Харківська}
+- {name: "Бакшеєв офіційний (Златопільська громада)", url: mykolabaksheev, region: Харківська}
+- {name: "Балаклійська міська військова адміністрація", url: balakleyamer, region: Харківська}
+- {name: "Богодухівська міська рада ОФІЦІЙНО", url: bohodukhivska_miska_rada, region: Харківська}
+- {name: "Борівська селищна військова адміністрація", url: borova_gromada, region: Харківська}
+- {name: "Виконком Люботинської Міськради", url: lubotin_miskarada, region: Харківська}
+- {name: "Вячеслав Задоренко, начальник Дергачівської МВА", url: zadorenko_v, region: Харківська}
+- {name: "Віталій Карабанов | начальник Балаклійської МВА", url: vkarabanov, region: Харківська}
+- {name: "Галина Мінаєва / Чугуївський міський голова", url: galinaminaeva, region: Харківська}
+- {name: "Донецька селищна рада (Харківська обл.)", url: donetsnewsofficial, region: Харківська}
+- {name: "Куп'янська міська військова адміністрація", url: kupyansk_military_administration, region: Харківська}
+- {name: "Олег Синєгубов, начальник Харківської ОДА", url: synegubov, region: Харківська}
+- {name: "Олександр Гусаров, Печенізький селищний голова", url: gusarov_pechi, region: Харківська}
+- {name: "Чугуївська міська територіальна громада", url: chuhuiv_rada, region: Харківська}
+- {name: "Скадовська міська рада - інформаційний Telegram-канал", url: skadovska_mr, region: Херсонська}
+- {name: "Генічеська МВА", url: genichva, region: Херсонська}
+- {name: "Сайт міста Шепетівка", url: shepetivka, region: Хмельницька}
+- {name: "Білогірська селищна рада", url: bilgromada, region: Хмельницька}
+- {name: "Волочиська міська рада", url: volrada, region: Хмельницька}
+- {name: "Віньковецька селищна рада", url: vinkivtsiinform, region: Хмельницька}
+- {name: "Дунаєвецька ТГ", url: dun_2022, region: Хмельницька}
+- {name: "Олександр Симчишин, Хмельницький міський голова", url: khm_gov_ua, region: Хмельницька}
+- {name: "Сатанівська селищна рада ТГ", url: satanivotg, region: Хмельницька}
+- {name: "Судилківська сільська рада", url: sudylkivskatg, region: Хмельницька}
+- {name: "Хмельницька міська рада", url: khmcitycouncil, region: Хмельницька}
+- {name: "Багачевська міська рада", url: bagacheve_mr, region: Черкаська}
+- {name: "Звенигородська міська рада - інформаційний канал", url: zvenmiskrada, region: Черкаська}
+- {name: "Уманська міська рада", url: vykonkomumr, region: Черкаська}
+- {name: "Жашківська МТГ", url: zhashkivmtg, region: Черкаська}
+- {name: "PEREVAL Чернівці / Буковина", url: pereval_media, region: Чернівецька}
+- {name: "Мої Чернівці", url: chernivci0, region: Чернівецька}
+- {name: "Суспільне Чернівці", url: suspilne_chernivtsi, region: Чернівецька}
+- {name: "Недобоївська територіальна громада", url: nedoboivskaotg_official, region: Чернівецька}
+- {name: "Чернівецька ОВА", url: cvovaoda, region: Чернівецька}
+- {name: "Чернівецька обласна рада", url: oblrada_cv, region: Чернівецька}
+- {name: "Юрковецька територіальна громада", url: yurstg, region: Чернівецька}
+- {name: "БобрМР (Бобровицька міська рада)", url: bobrmr, region: Чернігівська}
+- {name: "Киїнська сільська рада", url: kyinkasilrada, region: Чернігівська}
+- {name: "Новобасанська ТГ", url: novobasanskatg, region: Чернігівська}
+- {name: "Сосницька громада", url: sosnytsya_rada, region: Чернігівська}
+# Додатковий пошук: національні й регіональні новини, посадовці, аналітика (2026-12-10)
+- {name: "Новини: Україна | Головний", url: novynu_ukraina}
+- {name: "Український Телеграм 🇺🇦", url: novini_ukrtg}
+- {name: "Андрій Смолій", url: smolii_ukraine}
+- {name: "✙ Київ Оперативний | Kyiv Operative ✙", url: kyivoperat, region: Київ}
+- {name: "Київ | Times", url: kyiv_times_official, region: Київ}
+- {name: "monitor 1654 | Харків", url: monitor1654, region: Харківська}
+- {name: "Vitalii KIM | Official", url: vitaliikimofficial}
+- {name: "Харків 1654 | Місто-герой 🇺🇦", url: kharkiv_1654, region: Харківська}
+- {name: "Валерій Залужний", url: zaluzhnui}
+- {name: "Юридичний Телеграм", url: yur_ukr}
+- {name: "ЗАПОРІЖЖЯ.ІНФО ❄️⛄️🎄🎅", url: info_zp, region: Запорізька}
+- {name: "ПОЛТАВА НОВИНИ | СИРЕНА", url: region_poltava_syrena, region: Полтавська}
+- {name: "ХС | Харків 🇺🇦 Харьков", url: hs_kharkiv, region: Харківська}
+- {name: "Volodymyr Zolkin", url: volodymyrzolkin}
+- {name: "💥BEREZOVIEW (Taras Berezovets) WAR IN UKRAINE", url: berezoview}
+- {name: "ОПЕРАТИВНИЙ ІНФОРМ", url: operinform}
+- {name: "ХК 🇺🇦 Київ", url: h_kiev, region: Київ}
+- {name: "Розвідка Ноєм", url: rozvidka_noem}
+- {name: "Жорін /// Третій армійський корпус", url: maksymzhorin}
+- {name: "BRAMA", url: brama_channel}
+- {name: "Юлія Мендель", url: iuliiamendel1986}
+- {name: "Харків | Times", url: kharkov_times, region: Харківська}
+- {name: "Одеса | Times", url: timesodesa, region: Одеська}
+- {name: "Борис Філатов", url: borys_filatovv, region: Дніпропетровська}
+- {name: "Суспільне Львів", url: suspilnelviv, region: Львівська}
+- {name: "Де у Харкові | Харків", url: place_kharkiv, region: Харківська}
+- {name: "Полтава | Times", url: times_poltava, region: Полтавська}
+- {name: "Новини.LIVE", url: novynylive}
+- {name: "Житомир | Times", url: times_zhytomyr, region: Житомирська}
+- {name: "Вінниця | Times", url: times_vinnytsia, region: Вінницька}
+- {name: "Хмельницький | Times", url: khmelnytskyi_times, region: Хмельницька}
+- {name: "4Lutsk", url: iutsk, region: Волинська}
+- {name: "КOVALENKO", url: akovalenko1989}
+- {name: "Файний Тернопіль | Новини Тернополя", url: faynyyternopil, region: Тернопільська}
+- {name: "Судово-юридична газета", url: sudua}
+- {name: "Запоріжжя | Times", url: zaporizhzhia_times, region: Запорізька}
+- {name: "Чернігів | Times", url: times_chernihiv, region: Чернігівська}
+- {name: "BBC NEWS Україна", url: bbcukrainian}
+- {name: "PSDinfo 🇺🇦", url: psdinfo}
+- {name: "Суми | Times", url: times_sumy, region: Сумська}
+- {name: "Кропивницький | Times", url: kropyvnytskyi_times, region: Кіровоградська}
+- {name: "Кривий Ріг | Times", url: kryvyi_rih_times, region: Дніпропетровська}
+- {name: "Київ ІНФО | Світло | Радар", url: kiev_info0, region: Київ}
+- {name: "Тернопіль | Times", url: ternopil_times, region: Тернопільська}
+- {name: "Миколаїв | Times", url: mykolaiv_times, region: Миколаївська}
+- {name: "Україна тут | Новини", url: ukrainatut1}
+- {name: "Рівне | Times", url: times_rivne, region: Рівненська}
+- {name: "Київ LIVE | Новини Києва", url: kyiv_live, region: Київ}
+- {name: "Черкаси | Times", url: times_cherkasy, region: Черкаська}
+- {name: "Суспільне Одеса", url: suspilneodesa, region: Одеська}
+- {name: "Луцьк | Times", url: times_lutsk, region: Волинська}
+- {name: "СИРСЬКИЙ", url: osirskiy}
+- {name: "Кордон.Медіа", url: kordonmedia, region: Сумська}
+- {name: "Політика Андрусіва", url: victor_andrusiv}
+- {name: "Чернівці | Times", url: times_chernivtsi, region: Чернівецька}
+- {name: "Ми Україна | Новини сьогодні", url: weukrainetv}
+- {name: "Ю.Г. | Юрій Гудименко", url: gudymenko_official}
+- {name: "Суспільне Рівне", url: suspilnerivne, region: Рівненська}
+- {name: "Ужгород | Times", url: times_uzhorod, region: Закарпатська}
+- {name: "Середич.info", url: seredych}
+- {name: "Центр Національного Спротиву", url: sprotyv_official}
+- {name: "Bochkala_WAR", url: bochkala_war}
+- {name: "Сергій Філімонов", url: filimonovgonor}
+- {name: "Bankova Mail", url: bankovamail}
+- {name: "Агент Відновлення", url: agentvidn}
+- {name: "Херсон | Times", url: times_kherson, region: Херсонська}
+- {name: "Дике Поле", url: dyke_pole}
+- {name: "Omelyan News", url: omelyan_news}
+- {name: "ВИЙ.Ukraine", url: viyukraine}
+- {name: "Новини Суми | @sumypost", url: sumypost, region: Сумська}
+- {name: "🇺🇦 Customs of Ukraine (and not only)", url: customs_of_ukraine}
+- {name: "Бізнес та право", url: pravo_ta_zakon}
+- {name: "Верховний Суд", url: supremecourtua}
+- {name: "NUSS +", url: nusspavlo}
+- {name: "Офіс очищення судової системи", url: officeofjudicalcleansing}
+- {name: "Цукр", url: cukrcity, region: Сумська}
+- {name: "Сергій Наєв", url: serhiynaiev}
+- {name: "Новини для ФОП", url: novunufop}
+- {name: "Finance.ua🇺🇦", url: finance_ukr}
+- {name: "Андрій Іллєнко || офіційний канал ✙", url: illienko}
+- {name: "Харківська обласна прокуратура", url: prokuratura_kharkiv, region: Харківська}
+- {name: "Червоний Губер", url: chervonyguber}
+- {name: "Юлія Свириденко", url: svyrydenkoy}
+- {name: "Що з економікою?", url: thinktankces}
+- {name: "InVenture", url: inventure}
+- {name: "Andromeda-UA", url: ua_andromeda}
+- {name: "72 ОМБр ім. Чорних Запорожців", url: ombr72}
+- {name: "Терміново❗️", url: terminovo_news}
+- {name: "Banker.UA", url: bankerua}
+- {name: "Вгору. Херсон", url: vgorunews, region: Херсонська}
+- {name: "Хрещатик 36", url: khreschatyk36, region: Київ}
+- {name: "Андрій Разумовський | секретар Луцької міської ради", url: andrii_razumovskyi, region: Волинська}
+- {name: "Юрій Касьянов", url: kasjanovcom}
+- {name: "УСІ Новини. Одеса", url: usionlinecom, region: Одеська}
+- {name: "НІНА ЮЖАНІНА", url: ninayuzhanina}
+- {name: "Сергій Моргунов - Вінницький міський голова", url: morgunovofficial, region: Вінницька}
+- {name: "Ганна Маляр", url: annamaliar}
+- {name: "Лівий Берег — LB.ua", url: lbua_official}
+- {name: "Луцьк сьогодні | Новини Волині", url: lutsk_lives, region: Волинська}
+- {name: "Податки інкогніто", url: taxincognito}
+- {name: "Посольство США в Україні", url: usembkyiv}
+- {name: "Finstop", url: finstop}
+- {name: "Оперативне командування \"Північ\" Сухопутних військ Збройних Сил України", url: ok_pivnich1}
+- {name: "🇺🇦Давид Арахамія/David Arakhamia🇺🇦", url: david_arakhamia}
+- {name: "Ірина Верещук", url: vereshchuk_iryna}
+- {name: "Угруповання об'єднаних сил / Joint Forces Task Force", url: joint_forces_task_force}
+- {name: "Марія Барабаш | СПРОТИВ", url: mariabarabash}
+- {name: "Суспільне Київ", url: suspilne_kyiv, region: Київ}
+- {name: "Євген Сасько", url: driveernesta}
+- {name: "SPEKA", url: spekamedia}
+- {name: "Тендерний Троль", url: tendertrol}
+- {name: "Пасажири Києва", url: kyivpassengers, region: Київ}
+- {name: "Bonds & Stocks Ukraine", url: bondsstocksua}
+- {name: "CYPHRA", url: cy_phra}
+- {name: "Той самий Болгарін", url: exitedbulgarian}
+- {name: "Вісті Економіки", url: vistieconomiky}
+- {name: "Управління СБУ в Херсонській області", url: usbu_kherson, region: Херсонська}
+- {name: "ДСНС Сумщини", url: dsns_sumy, region: Сумська}
+- {name: "Харківський напрямок", url: kharkivnapriamok, region: Харківська}
+- {name: "ШаБля", url: shabl_ya}
+- {name: "InTax. Про податки", url: intaxnews}
+- {name: "Міністерство фінансів України🇺🇦", url: mof_ua}
+- {name: "СтопКор🇺🇦", url: stopcor}
+- {name: "Поліція Полтавщини", url: police_polt_obl, region: Полтавська}
+- {name: "УП. Культура", url: up_cultura}
+- {name: "Ляшенко - головне", url: al0313}
+- {name: "Що там із соціалкою?", url: socportal}
+- {name: "Павло Паліса", url: pavlopalisa}
+- {name: "Служба зовнішньої розвідки України", url: fisukraine}
+- {name: "Луцька міська рада", url: lutskradanews, region: Волинська}
+- {name: "Економіка України", url: economy_ukraine}
+- {name: "Слово і діло", url: slovo_i_dilo}
+- {name: "Європейський Парламент", url: europeanparliament_ua}
+- {name: "Київ Комунальний - офіційний канал", url: kyivkomynalny_official, region: Київ}
+- {name: "Volodymyr Groysman", url: volodymyrgroysman}
+- {name: "Профспілка працівників освіти і науки України", url: profspilkaosvity}
+- {name: "Суспільне Крим", url: suspilnecrimea, region: Крим}
+- {name: "Андрій Бутенко | Міністр освіти і науки України", url: andrii_butenko_official}
+- {name: "ВАСИЛЕВСЬКА-СМАГЛЮК🇺🇦", url: vasylevska96}
+- {name: "Патрульна поліція Житомирської області", url: patrol_police_zt, region: Житомирська}
+- {name: "Pics&Maps", url: pics_maps}
+- {name: "Конституційний Суд України", url: ccofukraine}
+- {name: "Бровари INFO", url: brovary_info_official, region: Київська}
+- {name: "Насправді", url: naspravdi}
+- {name: "Львівська обласна прокуратура", url: lvivoblprok, region: Львівська}
+- {name: "Михайло Радуцький / Офіційний", url: radutsky}
+- {name: "PlayCity", url: playcityukr}
+- {name: "Креативна Європа в Україні / Creative Europe Ukraine", url: creativeeuropeua}
+- {name: "Луганська обласна військова адміністрація", url: luganska_oda, region: Луганська}
+- {name: "Економіка України", url: ukreconomic}
+- {name: "АРМА", url: arma_gov}
+- {name: "DOU", url: doucommunity}
