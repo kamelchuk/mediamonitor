@@ -40,3 +40,14 @@ def test_sitemap_index_and_post_id():
     entries = parse_sitemap((FIX / "sitemap-index.xml").read_bytes())
     assert entries[0].is_index and entries[0].lastmod.year == 2026
     assert telegram_post_id("https://t.me/testchan/101") == 101
+
+
+def test_catalog_helpers():
+    from mm.catalog import extract_handles, parse_subscribers, uk_share
+    html = ('<a href="https://t.me/suspilnenews/123">x</a><a href="https://t.me/s/abc">y</a>'
+            '<a href="https://t.me/Some_Chan">z</a><a href="https://t.me/joinchat/xx">j</a>'
+            '<a href="https://t.me/helpbot">b</a>'
+            '<div class="tgme_channel_info_counter"><span>12.3K</span> subscribers</div>')
+    assert set(extract_handles(html)) == {"suspilnenews", "some_chan"}
+    assert parse_subscribers(html) == 12300
+    assert uk_share("Київ і Львів, їжак") > 0.9 and uk_share("Это ещё объект") == 0.0
