@@ -43,7 +43,8 @@ async def import_files(paths: list[str], prune: bool = False) -> None:
                     src.region, src.quality = row.get("region"), row.get("quality")
                     updated += 1
         if prune:
-            for src in list(await s.scalars(select(Source).where(Source.url.not_in(seen)))):
+            for src in list(await s.scalars(select(Source).where(
+                    Source.url.not_in(seen), Source.kind.not_in(("bluesky", "threads")))))):
                 has = await s.scalar(select(Mention.id).where(Mention.source_id == src.id).limit(1))
                 if has:
                     src.active = False

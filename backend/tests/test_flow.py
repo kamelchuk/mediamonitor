@@ -72,10 +72,13 @@ async def test_import_prune(setup_db, tmp_path):
     from mm.sources import import_files
     f = tmp_path / "media.yaml"
     f.write_text('- {name: Новий, kind: rss, url: "https://new.ua/rss"}\n', encoding="utf-8")
+    async with db.session() as s:
+        s.add(Source(kind="bluesky", url="bluesky:search", name="Bluesky"))
+        await s.commit()
     await import_files([str(f)], prune=True)
     async with db.session() as s:
         urls = sorted(x.url for x in await s.scalars(select(Source)))
-    assert urls == ["https://new.ua/rss"]
+    assert urls == ["bluesky:search", "https://new.ua/rss"]  # службові рядки соцмереж не чіпаємо
 
 
 async def test_admin_gets_max_plan(setup_db, monkeypatch):
