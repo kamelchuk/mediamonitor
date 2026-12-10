@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import func, select
 
 from mm import db, services
-from mm.models import Mention, Source
+from mm.models import Mention, Source  # noqa: F401
 from mm.morph import suggest_variants
 from mm.plans import PLANS
 from mm.query import build_forms, parse
@@ -40,11 +40,14 @@ async def plans() -> list[dict]:
 
 @app.get("/stats")
 async def stats() -> dict:
+    """Скільки моніторимо — для лічильників на сайті."""
     async with db.session() as s:
         rows = await s.execute(select(Source.kind, func.count()).where(Source.active.is_(True))
                                .group_by(Source.kind))
         mentions = await s.scalar(select(func.count()).select_from(Mention))
-    return {"sources": {k: n for k, n in rows}, "mentions": mentions}
+    counts = await services.source_counts()
+    return {"media": counts["media"], "telegram": counts["telegram"],
+            "sources": {k: n for k, n in rows}, "mentions": mentions}
 
 
 class FormsOut(BaseModel):
@@ -68,10 +71,18 @@ class MentionOut(BaseModel):
     published_at: str
 
 
-@app.get("/search", response_model=list[MentionOut])
-async def search(q: str = Query(..., max_length=300), days: int = Query(7, le=7),
-                 limit: int = Query(10, le=20)) -> list[MentionOut]:
-    """Демо-пошук для лендингу (публічний, обмежений 7 днями й 20 результатами)."""
-    found = await services.search_mentions(q, set(services.ALL_KINDS), days=days, size=limit)
-    return [MentionOut(url=m.url, title=m.title, source=src.name, kind=src.media_kind,
-                       published_at=m.published_at.isoformat()) for m, src in found]
+class SearchOut(BaseModel):
+    total: int
+    days: int
+    items: list[MentionOut]
+
+
+@app.get("/search", response_model=SearchOut)
+async def search(q: str = Query(..., max_length=300), days: int = Query(7, ge=1, le=365),
+                 limit: int = Query(10, ge=1, le=20)) -> SearchOut:
+    """Публічний демо-пошук для сайту: за 1–365 днів, до 20 найсвіжіших результатів."""
+    total, found = await services.search_mentions_total(q, set(services.ALL_KINDS),
+                                                        days=days, size=limit)
+    return SearchOut(total=total, days=days, items=[
+        MentionOut(url=m.url, title=m.title, source=src.name, kind=src.media_kind,
+                   published_at=m.published_at.isoformat()) for m, src in found])

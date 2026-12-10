@@ -28,6 +28,7 @@ class NewTopic(StatesGroup):
 
 class OneSearch(StatesGroup):
     query = State()
+    period = State()
 
 
 async def _user(obj: Message | CallbackQuery):
@@ -44,7 +45,7 @@ async def start(msg: Message, state: FSMContext) -> None:
     if topics:
         await msg.answer("З поверненням! Меню внизу.", reply_markup=kb.main_menu())
         return
-    await msg.answer(texts.WELCOME, reply_markup=kb.main_menu())
+    await msg.answer(texts.welcome(await services.source_counts()), reply_markup=kb.main_menu())
     await state.set_state(NewTopic.query)
     await msg.answer(texts.ASK_QUERY)
 
@@ -52,7 +53,8 @@ async def start(msg: Message, state: FSMContext) -> None:
 @router.message(Command("help"))
 @router.message(F.text == texts.MENU_HELP)
 async def help_(msg: Message) -> None:
-    await msg.answer(texts.HELP, reply_markup=kb.main_menu())
+    counts = await services.source_counts()
+    await msg.answer(texts.coverage(counts) + "\n\n" + texts.HELP, reply_markup=kb.main_menu())
 
 
 @router.message(Command("cancel"))
@@ -235,10 +237,8 @@ async def topic_cb(cb: CallbackQuery) -> None:
     if topic is None:
         return await cb.answer("Тему не знайдено", show_alert=True)
     if action == "recent":
-        found = await services.search_mentions(topic.query, topic.source_kinds, days=7, size=10)
-        text = "\n".join(short_line(m, s) for m, s in found) or "За 7 днів згадок немає."
-        await cb.message.answer(f"<b>{html.escape(topic.title)}</b>, 7 днів:\n{text}",
-                                disable_web_page_preview=True)
+        await cb.message.answer(f"<b>{html.escape(topic.title)}</b>: за який період?",
+                                reply_markup=kb.period_kb(f"t:{tid}", services.allowed_days(user)))
     elif action == "toggle":
         t = await services.update_topic(user, tid, active=not topic.active)
         await cb.message.edit_reply_markup(reply_markup=kb.topic_kb(tid, t.active))
@@ -251,20 +251,29 @@ async def topic_cb(cb: CallbackQuery) -> None:
     await cb.answer()
 
 
-# ---------- разовий пошук ----------
+# ---------- пошук за період ----------
 
-async def _do_search(msg: Message, query: str) -> None:
+def _results_text(title: str, days: int, total: int, found) -> str:
+    period = services.PERIODS.get(days, f"{days} дн.")
+    head = f"🔎 <b>{html.escape(title)}</b> — за {period}: знайдено {texts.num(total)}"
+    if not found:
+        return head + "\nЗгадок немає."
+    more = f"\n…показано {len(found)} найсвіжіших" if total > len(found) else ""
+    return head + "\n\n" + "\n".join(short_line(m, s) for m, s in found) + more
+
+
+async def _ask_period(msg: Message, state: FSMContext, query: str) -> None:
     user = await _user(msg)
-    kinds = services.allowed_kinds(user, set(services.ALL_KINDS))
-    found = await services.search_mentions(query, kinds, days=7, size=10)
-    text = "\n".join(short_line(m, s) for m, s in found) or "За 7 днів нічого не знайшов."
-    await msg.answer(f"🔎 <b>{html.escape(query)}</b>\n{text}", disable_web_page_preview=True)
+    await state.set_state(OneSearch.period)
+    await state.update_data(search_query=query)
+    await msg.answer(f"🔎 <b>{html.escape(query)}</b>: за який період?",
+                     reply_markup=kb.period_kb("s", services.allowed_days(user)))
 
 
 @router.message(Command("search"))
 async def search_cmd(msg: Message, command: CommandObject, state: FSMContext) -> None:
     if command.args:
-        await _do_search(msg, command.args)
+        await _ask_period(msg, state, command.args)
     else:
         await state.set_state(OneSearch.query)
         await msg.answer("Що шукаємо?")
@@ -273,13 +282,37 @@ async def search_cmd(msg: Message, command: CommandObject, state: FSMContext) ->
 @router.message(F.text == texts.MENU_SEARCH)
 async def search_menu(msg: Message, state: FSMContext) -> None:
     await state.set_state(OneSearch.query)
-    await msg.answer("Що шукаємо? (за останні 7 днів)")
+    await msg.answer("Що шукаємо? Ім'я, компанія чи тема.")
 
 
 @router.message(OneSearch.query, F.text)
 async def search_text(msg: Message, state: FSMContext) -> None:
-    await state.clear()
-    await _do_search(msg, msg.text)
+    await _ask_period(msg, state, msg.text.strip())
+
+
+@router.callback_query(F.data.startswith("p:"))
+async def period_cb(cb: CallbackQuery, state: FSMContext) -> None:
+    parts = cb.data.split(":")
+    if parts[1] == "lock":
+        return await cb.answer("Довший архів — на вищих тарифах: Особистий — 30 днів, "
+                               "Профі — 12 місяців. /plan", show_alert=True)
+    user = await _user(cb)
+    days = min(int(parts[-1]), services.allowed_days(user))
+    if parts[1] == "s":
+        data = await state.get_data()
+        query = data.get("search_query")
+        if not query:
+            return await cb.answer("Пошук застарів, почніть заново: /search", show_alert=True)
+        title = query
+        kinds = services.allowed_kinds(user, set(services.ALL_KINDS))
+    else:
+        topic = await services.get_topic(user.id, int(parts[2]))
+        if topic is None:
+            return await cb.answer("Тему не знайдено", show_alert=True)
+        query, title, kinds = topic.query, topic.title, topic.source_kinds
+    await cb.answer("Шукаю…")
+    total, found = await services.search_mentions_total(query, kinds, days=days, size=10)
+    await cb.message.answer(_results_text(title, days, total, found), disable_web_page_preview=True)
 
 
 # ---------- тариф і відгуки ----------

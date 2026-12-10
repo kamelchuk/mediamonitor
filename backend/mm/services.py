@@ -136,11 +136,34 @@ async def set_plan(user_id: int, code: str, days: int | None = 30) -> None:
     await sync_all_topics()
 
 
+PERIODS: dict[int, str] = {1: "день", 7: "тиждень", 30: "місяць", 90: "3 місяці", 365: "12 місяців"}
+
+
+def allowed_days(user: User) -> int:
+    return get_plan(user.plan).archive_days
+
+
+async def source_counts() -> dict[str, int]:
+    """Скільки джерел моніторимо: {'media': N, 'telegram': M}."""
+    async with db.session() as s:
+        rows = await s.execute(select(Source.kind, func.count()).where(Source.active.is_(True))
+                               .group_by(Source.kind))
+        out = {"media": 0, "telegram": 0}
+        for kind, n in rows:
+            out["telegram" if kind == "telegram" else "media"] += n
+        return out
+
+
 async def search_mentions(query: str, kinds: set[str], days: int = 7,
                           size: int = 10) -> list[tuple[Mention, Source]]:
+    return (await search_mentions_total(query, kinds, days, size))[1]
+
+
+async def search_mentions_total(query: str, kinds: set[str], days: int = 7, size: int = 10
+                                ) -> tuple[int, list[tuple[Mention, Source]]]:
     q = parse(query)
     if not q.alts:
-        return []
+        return 0, []
     forms = build_forms(q)
     since = datetime.now(timezone.utc) - timedelta(days=days)
     b = backend()
@@ -152,13 +175,13 @@ async def search_mentions(query: str, kinds: set[str], days: int = 7,
                 .order_by(Mention.published_at.desc()).limit(5000))
             out = [(m, src) for m, src in rows if src.media_kind in kinds
                    and match_tokens(q, tokenize(f"{m.title}\n{m.snippet or ''}"), forms)]
-            return out[:size]
-        ids = await b.search(q, forms, kinds, since=since, size=size)
+            return len(out), out[:size]
+        total, ids = await b.search(q, forms, kinds, since=since, size=size)
         if not ids:
-            return []
+            return total, []
         rows = await s.execute(select(Mention, Source).join(Source).where(Mention.id.in_(ids)))
         by_id = {m.id: (m, src) for m, src in rows}
-        return [by_id[i] for i in ids if i in by_id]
+        return total, [by_id[i] for i in ids if i in by_id]
 
 
 async def record_feedback(delivery_id: int, user_tg: int, value: int) -> None:

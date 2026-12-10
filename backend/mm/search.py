@@ -86,12 +86,12 @@ class LocalBackend:
                 if d.kind in t.kinds and match_tokens(t.query, toks, t.forms)]
 
     async def search(self, q: TopicQuery, forms: FormsMap, kinds: set[str],
-                     since: datetime | None = None, size: int = 20) -> list[str]:
+                     since: datetime | None = None, size: int = 20) -> tuple[int, list[str]]:
         hits = [d for d in self.docs.values()
                 if d.kind in kinds and (since is None or d.published_at >= since)
                 and match_tokens(q, tokenize(d.content), forms)]
         hits.sort(key=lambda d: d.published_at, reverse=True)
-        return [d.id for d in hits[:size]]
+        return len(hits), [d.id for d in hits[:size]]
 
     async def close(self) -> None:
         pass
@@ -146,16 +146,16 @@ class OpenSearchBackend:
         return [h["_source"]["topic_id"] for h in res["hits"]["hits"]]
 
     async def search(self, q: TopicQuery, forms: FormsMap, kinds: set[str],
-                     since: datetime | None = None, size: int = 20) -> list[str]:
+                     since: datetime | None = None, size: int = 20) -> tuple[int, list[str]]:
         query = to_opensearch(q, forms, kinds)
         if since:
             query["bool"].setdefault("filter", []).append(
                 {"range": {"published_at": {"gte": since.isoformat()}}})
         res = await self.client.search(index=self.docs_index, body={
-            "size": size, "_source": False, "query": query,
+            "size": size, "_source": False, "query": query, "track_total_hits": True,
             "sort": [{"published_at": "desc"}],
         })
-        return [h["_id"] for h in res["hits"]["hits"]]
+        return res["hits"]["total"]["value"], [h["_id"] for h in res["hits"]["hits"]]
 
     async def close(self) -> None:
         await self.client.close()

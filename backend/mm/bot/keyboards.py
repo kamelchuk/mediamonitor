@@ -43,7 +43,7 @@ def mode_kb(digests_allowed: bool) -> InlineKeyboardMarkup:
 
 def topic_kb(topic_id: int, active: bool) -> InlineKeyboardMarkup:
     return ikb([
-        [("🔎 Згадки за 7 днів", f"t:recent:{topic_id}")],
+        [("🔎 Згадки за період", f"t:recent:{topic_id}")],
         [("⏸ Пауза" if active else "▶️ Увімкнути", f"t:toggle:{topic_id}"),
          ("🗑 Видалити", f"t:del:{topic_id}")],
     ])
@@ -55,3 +55,15 @@ def confirm_del_kb(topic_id: int) -> InlineKeyboardMarkup:
 
 def feedback_kb(delivery_id: int) -> InlineKeyboardMarkup:
     return ikb([[("👍", f"fb:1:{delivery_id}"), ("👎 Не те", f"fb:-1:{delivery_id}")]])
+
+
+def period_kb(prefix: str, allowed_days: int) -> InlineKeyboardMarkup:
+    """prefix: 's' (разовий пошук) або 't:<id>' (тема)."""
+    from mm.services import PERIODS
+    buttons = []
+    for days, label in PERIODS.items():
+        if days <= allowed_days:
+            buttons.append((label.capitalize(), f"p:{prefix}:{days}"))
+        else:
+            buttons.append(("🔒 " + label, "p:lock:0"))
+    return ikb([buttons[:3], buttons[3:]])

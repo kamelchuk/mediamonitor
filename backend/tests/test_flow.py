@@ -85,3 +85,20 @@ async def test_admin_gets_max_plan(setup_db, monkeypatch):
     assert u.plan == "agency" and u.plan_until is None
     assert (await services.get_or_create_user(998, "other")).plan == "start"
     assert (await services.admin_stats())["Користувачів"] == 2
+
+
+async def test_api_search_and_stats(setup_db):
+    from httpx import ASGITransport, AsyncClient
+    from mm.api.main import app
+    async with db.session() as s:
+        rss = (await s.scalars(select(Source).where(Source.kind == "rss"))).first()
+    c = Collector()
+    old = datetime.now(timezone.utc).replace(microsecond=0) - __import__("datetime").timedelta(days=40)
+    await c.save_and_match(rss, Item("https://ex.ua/old", "Укргазбанк звітував", "", old), "")
+    await c.http.aclose()
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://t") as cl:
+        st = (await cl.get("/stats")).json()
+        assert st["media"] == 1 and st["telegram"] == 1
+        r7 = (await cl.get("/search", params={"q": "Укргазбанку", "days": 7})).json()
+        r90 = (await cl.get("/search", params={"q": "Укргазбанку", "days": 90})).json()
+    assert r7["total"] == 0 and r90["total"] == 1

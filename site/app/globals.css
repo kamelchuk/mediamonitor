@@ -31,3 +31,8 @@ section { padding: 72px 0; }
 .results li { margin: 10px 0; }
 .badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #EAF1FE; color: var(--blue); margin-right: 6px; }
 footer { background: var(--ink); color: #8A94A6; padding: 32px 0; font-size: 14px; }
+.counters { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 28px; }
+.counters div { display: flex; flex-direction: column; }
+.counters b { font-family: var(--font-head); font-size: 40px; font-weight: 800; color: var(--yellow); line-height: 1.1; }
+.counters span { color: #C9D3E3; font-size: 15px; }
+.demo select { padding: 14px 12px; border-radius: 10px; border: 1px solid var(--line); font-size: 16px; background: #fff; }

@@ -9,7 +9,25 @@ const plans = [
   { name: "Бізнес", price: "1 490", items: ["50 тем", "порівняння з конкурентами", "API і вебхуки", "10 користувачів"] },
 ];
 
-export default function Home() {
+export const revalidate = 600; // лічильники оновлюються раз на 10 хвилин
+
+type Stats = { media: number; telegram: number; mentions: number };
+
+async function getStats(): Promise<Stats | null> {
+  const base = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL;
+  if (!base) return null;
+  try {
+    const r = await fetch(`${base}/stats`, { next: { revalidate: 600 } });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+const fmt = (n: number) => n.toLocaleString("uk-UA");
+
+export default async function Home() {
+  const stats = await getStats();
   return (
     <>
       <header className="top">
@@ -23,6 +41,13 @@ export default function Home() {
         <div className="wrap">
           <h1>Знайте, що про вас пишуть. <em>Першими.</em></h1>
           <p className="lead">Згадки про вас, вашу компанію чи конкурентів в українських онлайн-ЗМІ та Telegram-каналах — одразу в Telegram. Шукаємо в усіх відмінках: «Кличко» знайде і «Кличка», і «Кличкові».</p>
+          {stats && (
+            <div className="counters">
+              <div><b>{fmt(stats.media)}</b><span>онлайн-ЗМІ</span></div>
+              <div><b>{fmt(stats.telegram)}</b><span>Telegram-каналів</span></div>
+              <div><b>{fmt(stats.mentions)}</b><span>матеріалів в архіві</span></div>
+            </div>
+          )}
           <div className="actions">
             <a className="btn btn-primary" href={BOT}>Почати безкоштовно в Telegram</a>
             <a className="btn btn-ghost" href="#demo">Спробувати пошук</a>
@@ -41,7 +66,7 @@ export default function Home() {
 
       <section id="demo" style={{ background: "#fff" }}>
         <div className="wrap">
-          <h2>Спробуйте: що писали за тиждень</h2>
+          <h2>Спробуйте: що про вас писали</h2>
           <p className="muted">Введіть ім'я, назву компанії чи тему.</p>
           <Demo />
         </div>
