@@ -131,12 +131,33 @@ class Threads:
     def enabled(self) -> bool:
         return bool(self.s.threads_access_token)
 
+    async def token(self) -> str:
+        """Довгостроковий токен живе 60 днів: раз на тиждень подовжуємо його
+        (th_refresh_token) і зберігаємо новий у БД, а не в .env."""
+        from mm.positions.service import kv_get, kv_set
+        tok = await kv_get("threads_token") or self.s.threads_access_token
+        refreshed = await kv_get("threads_token_refreshed")
+        now = datetime.now(timezone.utc)
+        if refreshed is None or now - datetime.fromisoformat(refreshed) > timedelta(days=7):
+            host = self.s.threads_api_base.split("/v1")[0]
+            try:
+                r = await self.http.get(f"{host}/refresh_access_token", params={
+                    "grant_type": "th_refresh_token", "access_token": tok})
+                r.raise_for_status()
+                tok = r.json()["access_token"]
+                await kv_set("threads_token", tok)
+                log.info("threads: token refreshed")
+            except Exception as e:  # noqa: BLE001
+                log.warning("threads: token refresh failed: %s", type(e).__name__)
+            await kv_set("threads_token_refreshed", now.isoformat())
+        return tok
+
     async def search(self, term: str, since: datetime) -> list[Item]:
         r = await self.http.get(f"{self.s.threads_api_base}/keyword_search", params={
             "q": term, "search_type": "RECENT", "limit": 100,
             "since": int(since.timestamp()),
             "fields": "id,text,permalink,timestamp,username",
-            "access_token": self.s.threads_access_token})
+            "access_token": await self.token()})
         r.raise_for_status()
         items = []
         for p in r.json().get("data", []):
