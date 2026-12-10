@@ -66,3 +66,13 @@ async def test_topic_limit(setup_db):
         await services.create_topic(user, f"t{i}", f"слово{i}")
     with pytest.raises(services.LimitError):
         await services.create_topic(user, "t6", "зайве")
+
+
+async def test_import_prune(setup_db, tmp_path):
+    from mm.sources import import_files
+    f = tmp_path / "media.yaml"
+    f.write_text('- {name: Новий, kind: rss, url: "https://new.ua/rss"}\n', encoding="utf-8")
+    await import_files([str(f)], prune=True)
+    async with db.session() as s:
+        urls = sorted(x.url for x in await s.scalars(select(Source)))
+    assert urls == ["https://new.ua/rss"]
