@@ -145,3 +145,10 @@ async def test_backfill_telegram_pages(setup_db, monkeypatch):
     total, _ = await services.search_mentions_total("Кличко", {"telegram"}, days=30)
     assert total == 4
     await bf.c.http.aclose()
+
+
+async def test_delete_me(setup_db):
+    u = await services.get_or_create_user(444)
+    await services.create_topic(u, "x", "Нафтогаз")
+    await services.delete_user(444)
+    assert await services.list_topics(u.id) == []

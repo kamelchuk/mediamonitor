@@ -28,11 +28,15 @@ def skip_kb() -> InlineKeyboardMarkup:
     return ikb([[("Пропустити", "excl:skip")]])
 
 
-def sources_kb(selected: set[str], telegram_allowed: bool) -> InlineKeyboardMarkup:
-    def box(k: str, label: str) -> tuple[str, str]:
-        return (("✅ " if k in selected else "☐ ") + label, f"src:{k}")
-    tg = box("telegram", "Telegram") if telegram_allowed else ("🔒 Telegram (від 149 грн)", "src:locked")
-    return ikb([[box("media", "Онлайн-ЗМІ"), tg], [("Далі →", "src:done")]])
+def sources_kb(selected: set[str], allowed: tuple[str, ...]) -> InlineKeyboardMarkup:
+    from mm.plans import ALL_KINDS, KIND_LABELS
+
+    def box(k: str) -> tuple[str, str]:
+        if k not in allowed:
+            return ("🔒 " + KIND_LABELS[k], f"src:locked:{k}")
+        return (("✅ " if k in selected else "☐ ") + KIND_LABELS[k], f"src:{k}")
+    btns = [box(k) for k in ALL_KINDS]
+    return ikb([btns[:2], btns[2:], [("Далі →", "src:done")]])
 
 
 def mode_kb(digests_allowed: bool) -> InlineKeyboardMarkup:

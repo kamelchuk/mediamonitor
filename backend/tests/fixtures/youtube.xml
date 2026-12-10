@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Канал</title>
+ <entry>
+  <id>yt:video:abc123</id>
+  <yt:videoId>abc123</yt:videoId>
+  <title>Інтерв'ю з Віталієм Кличком</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=abc123"/>
+  <published>2026-12-09T10:00:00+00:00</published>
+  <media:group>
+   <media:title>Інтерв'ю з Віталієм Кличком</media:title>
+   <media:description>Мер Києва про укриття та опалення.</media:description>
+  </media:group>
+ </entry>
+</feed>

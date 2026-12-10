@@ -66,3 +66,11 @@ def test_opensearch_query_shape():
     assert "span_near" in b["should"][0] and "terms" in b["should"][1]
     assert b["must_not"][0]["terms"]["content"][0]
     assert b["filter"] == [{"terms": {"kind": ["media"]}}]
+
+
+def test_social_search_terms():
+    from mm.collector.social import search_terms
+    t = search_terms("Укргазбанк, Віталій Кличко, \"Київська рада\" -бокс")
+    assert t[0] == "укргазбанк" and "укргазбанку" in t and "укргазбанком" in t
+    assert "віталій кличко" in t and '"київська рада"' in t
+    assert all("бокс" not in x for x in t)

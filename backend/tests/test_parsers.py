@@ -51,3 +51,9 @@ def test_catalog_helpers():
     assert set(extract_handles(html)) == {"suspilnenews", "some_chan"}
     assert parse_subscribers(html) == 12300
     assert uk_share("Київ і Львів, їжак") > 0.9 and uk_share("Это ещё объект") == 0.0
+
+
+def test_youtube_feed():
+    items = parse_feed((FIX / "youtube.xml").read_bytes())
+    assert items[0].url == "https://www.youtube.com/watch?v=abc123"
+    assert "укриття" in items[0].text

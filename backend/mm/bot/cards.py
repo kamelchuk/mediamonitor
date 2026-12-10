@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 from mm.config import get_settings
 from mm.models import Mention, Source
+from mm.plans import KIND_ICONS
 from mm.query import FormsMap, TopicQuery
 from mm.snippet import make_snippet
 
@@ -19,13 +20,13 @@ def fmt_dt(dt: datetime) -> str:
 
 def mention_card(m: Mention, src: Source, q: TopicQuery, forms: FormsMap,
                  topic_title: str | None = None) -> str:
-    icon = "✈️" if src.kind == "telegram" else "📰"
+    icon = KIND_ICONS.get(src.media_kind, "📰")
     parts = []
     if topic_title:
         parts.append(f"🔔 <b>{html.escape(topic_title)}</b>")
     parts.append(f'<a href="{html.escape(m.url)}">{html.escape(m.title)}</a>')
     snip = make_snippet(f"{m.title}. {m.snippet or ''}", q, forms)
-    if snip and src.kind != "telegram" or len(m.title) < len(m.snippet or ""):
+    if snip and src.media_kind == "media" or len(m.title) < len(m.snippet or ""):
         parts.append(snip)
     parts.append(f"{icon} {html.escape(src.name)} · {fmt_dt(m.published_at)}")
     return "\n".join(parts)

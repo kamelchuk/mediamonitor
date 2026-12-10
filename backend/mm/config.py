@@ -24,6 +24,15 @@ class Settings(BaseSettings):
     telegram_interval_sec: int = 180   # як часто опитувати канали
     fetch_full_text: bool = True       # тягнути повний текст статті для індексу
     notify_interval_sec: int = 20
+    # Bluesky: окремий акаунт + App Password (Settings → Privacy and security → App passwords)
+    bsky_handle: str = ""
+    bsky_app_password: str = ""
+    bsky_pds: str = "https://bsky.social"
+    bsky_interval_sec: int = 600
+    # Threads: токен застосунку Meta з дозволом threads_keyword_search
+    threads_access_token: str = ""
+    threads_api_base: str = "https://graph.threads.net/v1.0"
+    threads_daily_budget: int = 2000
     # архів: на скільки днів назад дозавантажувати (впливає на диск!)
     backfill_days_telegram: int = 90
     backfill_days_media: int = 30

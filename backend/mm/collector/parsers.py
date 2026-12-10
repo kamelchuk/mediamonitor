@@ -63,7 +63,7 @@ def parse_feed(data: bytes, now: datetime | None = None) -> list[Item]:
         body = ""
         if e.get("content"):
             body = " ".join(c.get("value", "") for c in e.content)
-        body = strip_html(body or e.get("summary", ""))
+        body = strip_html(body or e.get("summary", "") or e.get("media_description", ""))
         published = _dt(e.get("published_parsed") or e.get("updated_parsed")) or now
         items.append(Item(canonical_url(url), title, body, min(published, now)))
     return items

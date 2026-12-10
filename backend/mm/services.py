@@ -13,7 +13,7 @@ from mm.query import build_forms, forms_from_json, forms_to_json, match_tokens, 
 from mm.search import LocalBackend, TopicSpec, backend
 from mm.text import tokenize
 
-ALL_KINDS = ("media", "telegram")
+from mm.plans import ALL_KINDS  # noqa: E402
 ADMIN_PLAN = "agency"
 
 
@@ -55,9 +55,7 @@ async def get_topic(user_id: int, topic_id: int) -> Topic | None:
 
 def allowed_kinds(user: User, wanted: set[str]) -> set[str]:
     plan = get_plan(user.plan)
-    kinds = set(wanted) & set(ALL_KINDS)
-    if not plan.telegram:
-        kinds.discard("telegram")
+    kinds = set(wanted) & set(plan.kinds)
     return kinds or {"media"}
 
 
@@ -144,13 +142,15 @@ def allowed_days(user: User) -> int:
 
 
 async def source_counts() -> dict[str, int]:
-    """Скільки джерел моніторимо: {'media': N, 'telegram': M}."""
+    """Скільки джерел моніторимо: {'media': N, 'telegram': M, 'youtube': K}."""
     async with db.session() as s:
         rows = await s.execute(select(Source.kind, func.count()).where(Source.active.is_(True))
                                .group_by(Source.kind))
-        out = {"media": 0, "telegram": 0}
+        out = {"media": 0, "telegram": 0, "youtube": 0}
         for kind, n in rows:
-            out["telegram" if kind == "telegram" else "media"] += n
+            k = "media" if kind in ("rss", "sitemap") else kind
+            if k in out:  # bluesky/threads — пошук по всій мережі, не рахуємо як джерела
+                out[k] += n
         return out
 
 
@@ -206,3 +206,17 @@ async def admin_stats() -> dict[str, int]:
             "Матеріалів за 24 год": await count(select(func.count()).select_from(Mention).where(Mention.collected_at >= since)),
             "Сповіщень за 24 год": await count(select(func.count()).select_from(Delivery).where(Delivery.sent_at >= since, Delivery.skipped.is_(False))),
         }
+
+
+async def delete_user(tg_id: int) -> None:
+    async with db.session() as s:
+        u = await s.scalar(select(User).where(User.tg_id == tg_id))
+        if u is None:
+            return
+        topic_ids = list(await s.scalars(select(Topic.id).where(Topic.user_id == u.id)))
+        await s.execute(Delivery.__table__.delete().where(Delivery.topic_id.in_(topic_ids)))
+        await s.execute(Topic.__table__.delete().where(Topic.user_id == u.id))
+        await s.delete(u)
+        await s.commit()
+    for tid in topic_ids:
+        await backend().delete_topic(tid)

@@ -63,6 +63,8 @@ class Collector:
     async def fetch_source(self, src: Source) -> list[Item]:
         if src.kind == "telegram":
             url = f"https://t.me/s/{src.url.lstrip('@')}"
+        elif src.kind == "youtube":
+            url = f"https://www.youtube.com/feeds/videos.xml?channel_id={src.url}"
         else:
             url = src.url
         headers = {}
@@ -161,7 +163,8 @@ class Collector:
     async def cycle(self) -> None:
         now = datetime.now(timezone.utc)
         async with db.session() as s:
-            sources = list(await s.scalars(select(Source).where(Source.active.is_(True))))
+            sources = list(await s.scalars(select(Source).where(
+                Source.active.is_(True), Source.kind.not_in(("bluesky", "threads")))))
             due = [src for src in sources if self.due(src, now)]
             random.shuffle(due)
             results = await asyncio.gather(*(self.process_source(src) for src in due))

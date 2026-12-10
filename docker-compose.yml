@@ -52,6 +52,10 @@ services:
     <<: *backend
     command: ["python", "-m", "mm.collector.backfill"]
 
+  social:
+    <<: *backend
+    command: ["python", "-m", "mm.collector.social"]
+
   bot:
     <<: *backend
     command: ["python", "-m", "mm.bot.main"]

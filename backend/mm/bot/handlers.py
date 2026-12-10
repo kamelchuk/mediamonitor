@@ -13,7 +13,7 @@ from mm.bot import keyboards as kb
 from mm.bot import texts
 from mm.bot.cards import short_line
 from mm.morph import suggest_variants
-from mm.plans import get_plan
+from mm.plans import ALL_KINDS, KIND_LABELS, get_plan, min_plan_for
 from mm.query import build_forms, parse
 
 router = Router()
@@ -127,10 +127,10 @@ async def forms_cb(cb: CallbackQuery, state: FSMContext) -> None:
 
 async def _ask_sources(msg: Message, state: FSMContext, user) -> None:
     plan = get_plan(user.plan)
-    selected = {"media", "telegram"} if plan.telegram else {"media"}
+    selected = set(plan.kinds)
     await state.update_data(sources=sorted(selected))
     await state.set_state(NewTopic.sources)
-    await msg.answer("Де шукати?", reply_markup=kb.sources_kb(selected, plan.telegram))
+    await msg.answer("Де шукати?", reply_markup=kb.sources_kb(selected, plan.kinds))
 
 
 @router.message(NewTopic.exclude, F.text)
@@ -157,8 +157,10 @@ async def sources_cb(cb: CallbackQuery, state: FSMContext) -> None:
     data = await state.get_data()
     selected = set(data.get("sources", []))
     if key == "locked":
-        await cb.answer("Telegram-канали входять у тарифи від «Особистого» (149 грн). /plan",
-                        show_alert=True)
+        kind = cb.data.split(":")[2]
+        need = min_plan_for(kind)
+        await cb.answer(f"{KIND_LABELS[kind]} входить у тарифи від «{need.title}» "
+                        f"({need.price_uah} грн). /plan", show_alert=True)
         return
     if key == "done":
         if not selected:
@@ -171,7 +173,7 @@ async def sources_cb(cb: CallbackQuery, state: FSMContext) -> None:
         return
     selected ^= {key}
     await state.update_data(sources=sorted(selected))
-    await cb.message.edit_reply_markup(reply_markup=kb.sources_kb(selected, plan.telegram))
+    await cb.message.edit_reply_markup(reply_markup=kb.sources_kb(selected, plan.kinds))
     await cb.answer()
 
 
@@ -219,7 +221,7 @@ async def my_topics(msg: Message) -> None:
     await msg.answer(f"Ваші теми ({len(topics)} з {plan.max_topics}):")
     for t in topics:
         status = "" if t.active else " ⏸"
-        src = " + ".join({"media": "ЗМІ", "telegram": "Telegram"}[k] for k in sorted(t.source_kinds))
+        src = " + ".join(KIND_LABELS[k] for k in ALL_KINDS if k in t.source_kinds)
         mode = "миттєво" if t.mode == "instant" else "дайджест"
         await msg.answer(f"<b>{html.escape(t.title)}</b>{status}\n<code>{html.escape(t.query)}</code>\n"
                          f"{src} · {mode}", reply_markup=kb.topic_kb(t.id, t.active))
@@ -330,6 +332,23 @@ async def feedback(cb: CallbackQuery) -> None:
     await services.record_feedback(int(did), cb.from_user.id, int(val))
     await cb.message.edit_reply_markup(reply_markup=None)
     await cb.answer("Дякую! Це допоможе краще відбирати згадки." if val == "-1" else "Дякую!")
+
+
+@router.message(Command("delete_me"))
+async def delete_me(msg: Message) -> None:
+    await msg.answer("Видалити ваш обліковий запис і всі теми? Це не можна скасувати.",
+                     reply_markup=kb.ikb([[("Так, видалити все", "me:del"), ("Скасувати", "me:keep")]]))
+
+
+@router.callback_query(F.data.startswith("me:"))
+async def delete_me_cb(cb: CallbackQuery, state: FSMContext) -> None:
+    if cb.data == "me:del":
+        await services.delete_user(cb.from_user.id)
+        await state.clear()
+        await cb.message.edit_text("Ваші дані видалено. Щоб почати знову — /start.")
+    else:
+        await cb.message.edit_text("Нічого не видалено.")
+    await cb.answer()
 
 
 @router.message(Command("stats"))

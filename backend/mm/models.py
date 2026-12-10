@@ -35,7 +35,7 @@ class Topic(Base):
     title: Mapped[str] = mapped_column(String(200))
     query: Mapped[str] = mapped_column(Text)          # запит у синтаксисі mm.query
     forms_json: Mapped[str | None] = mapped_column(Text)  # підтверджені словоформи (JSON)
-    sources: Mapped[str] = mapped_column(String(64), default="media,telegram")
+    sources: Mapped[str] = mapped_column(String(64), default="media,telegram,youtube,bluesky,threads")
     mode: Mapped[str] = mapped_column(String(16), default="instant")  # instant | digest
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -50,7 +50,7 @@ class Topic(Base):
 class Source(Base):
     __tablename__ = "sources"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    kind: Mapped[str] = mapped_column(String(16))  # rss | sitemap | telegram
+    kind: Mapped[str] = mapped_column(String(16))  # rss | sitemap | telegram | youtube | bluesky | threads
     url: Mapped[str] = mapped_column(String(500), unique=True)  # для telegram — handle каналу
     name: Mapped[str] = mapped_column(String(200))
     region: Mapped[str | None] = mapped_column(String(64))
@@ -70,7 +70,7 @@ class Source(Base):
 
     @property
     def media_kind(self) -> str:
-        return "telegram" if self.kind == "telegram" else "media"
+        return "media" if self.kind in ("rss", "sitemap") else self.kind
 
 
 class Mention(Base):
