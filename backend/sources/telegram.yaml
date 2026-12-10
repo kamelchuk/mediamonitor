@@ -8,13 +8,10 @@
 - {name: NV, url: nvua_official}
 - {name: Радіо Свобода, url: radiosvoboda}
 - {name: Укрінформ, url: ukrinform_news}
-- {name: ТСН, url: tsn_news}
 - {name: 24 Канал, url: news_24tv}
 - {name: Еспресо, url: espresotv}
-- {name: Детектор медіа, url: detectormedia}
+- {name: Детектор медіа, url: detector_media}
 - {name: Економічна правда, url: epravda}
 - {name: LIGA.net, url: liganet}
-- {name: Forbes Україна, url: forbesukraine}
 - {name: Мінфін, url: minfin_com_ua}
 - {name: Новинарня, url: novynarnia}
-- {name: Kyiv Independent, url: kyivindependent_ua}
