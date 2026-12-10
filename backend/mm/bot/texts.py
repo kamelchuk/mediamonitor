@@ -1,0 +1,50 @@
+from mm.plans import PLANS
+
+WELCOME = (
+    "👋 Я <b>МедіаМонітор</b>. Стежу, що пишуть про вас, вашу компанію чи будь-яку тему "
+    "в українських онлайн-ЗМІ та Telegram-каналах, і надсилаю згадки сюди.\n\n"
+    "Почнімо з першої теми: що відстежуємо?"
+)
+
+HELP = (
+    "<b>Як писати запит</b>\n"
+    "• <code>Кличко</code> — слово в усіх відмінках (Кличка, Кличку…)\n"
+    "• <code>Віталій Кличко</code> — обидва слова поруч, у будь-якому порядку\n"
+    "• <code>\"Київська міська рада\"</code> — точна фраза\n"
+    "• <code>Укргазбанк, Ukrgasbank</code> — кома означає «або»\n"
+    "• <code>Шевченко -Тарас -кобзар</code> — мінус-слова відсіюють зайве\n\n"
+    "<b>Команди</b>\n"
+    "/new — нова тема\n/topics — мої теми\n/search слова — разовий пошук за 7 днів\n"
+    "/plan — тариф\n/help — ця довідка"
+)
+
+ASK_QUERY = (
+    "Напишіть, що відстежувати: ім'я, назву компанії чи тему.\n"
+    "Наприклад: <code>Укргазбанк</code> або <code>Віталій Кличко</code>.\n\n"
+    "Можна кілька варіантів через кому, мінус-слова через «-». Довідка: /help"
+)
+
+ASK_EXCLUDE = (
+    "Є слова, з якими матеріал вам <b>не</b> потрібен? Напишіть їх через пробіл "
+    "(наприклад: <code>бокс футбол</code>) або натисніть «Пропустити»."
+)
+
+MENU_TOPICS = "📋 Мої теми"
+MENU_NEW = "➕ Нова тема"
+MENU_SEARCH = "🔎 Разовий пошук"
+MENU_PLAN = "💳 Тариф"
+MENU_HELP = "❓ Довідка"
+
+
+def plans_text(current: str) -> str:
+    lines = ["<b>Тарифи</b> (грн на місяць)\n"]
+    for p in PLANS.values():
+        mark = "✅ " if p.code == current else "• "
+        src = "ЗМІ + Telegram" if p.telegram else "лише онлайн-ЗМІ"
+        lim = f"до {p.daily_notifications} сповіщень/день" if p.daily_notifications else "без ліміту сповіщень"
+        price = "0" if p.price_uah == 0 else (f"від {p.price_uah}" if p.code == "agency" else str(p.price_uah))
+        lines.append(f"{mark}<b>{p.title}</b> — {price} грн: {p.max_topics} тем, {src}, {lim}, "
+                     f"архів {p.archive_days} дн.")
+    lines.append("\nОплата карткою (Monobank, LiqPay, WayForPay) з'явиться найближчим часом. "
+                 "Щоб перейти на платний тариф уже зараз, напишіть нам.")
+    return "\n".join(lines)

@@ -1,0 +1,304 @@
+from __future__ import annotations
+
+import html
+
+from aiogram import F, Router
+from aiogram.filters import Command, CommandObject, CommandStart
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import CallbackQuery, Message
+
+from mm import services
+from mm.bot import keyboards as kb
+from mm.bot import texts
+from mm.bot.cards import short_line
+from mm.morph import suggest_variants
+from mm.plans import get_plan
+from mm.query import build_forms, parse
+
+router = Router()
+
+
+class NewTopic(StatesGroup):
+    query = State()
+    exclude = State()
+    sources = State()
+    mode = State()
+
+
+class OneSearch(StatesGroup):
+    query = State()
+
+
+async def _user(obj: Message | CallbackQuery):
+    u = obj.from_user
+    return await services.get_or_create_user(u.id, u.username, u.first_name)
+
+
+# ---------- старт і довідка ----------
+
+@router.message(CommandStart())
+async def start(msg: Message, state: FSMContext) -> None:
+    user = await _user(msg)
+    topics = await services.list_topics(user.id)
+    if topics:
+        await msg.answer("З поверненням! Меню внизу.", reply_markup=kb.main_menu())
+        return
+    await msg.answer(texts.WELCOME, reply_markup=kb.main_menu())
+    await state.set_state(NewTopic.query)
+    await msg.answer(texts.ASK_QUERY)
+
+
+@router.message(Command("help"))
+@router.message(F.text == texts.MENU_HELP)
+async def help_(msg: Message) -> None:
+    await msg.answer(texts.HELP, reply_markup=kb.main_menu())
+
+
+@router.message(Command("cancel"))
+async def cancel(msg: Message, state: FSMContext) -> None:
+    await state.clear()
+    await msg.answer("Скасовано.", reply_markup=kb.main_menu())
+
+
+# ---------- майстер теми ----------
+
+@router.message(Command("new"))
+@router.message(F.text == texts.MENU_NEW)
+async def new_topic(msg: Message, state: FSMContext) -> None:
+    user = await _user(msg)
+    plan = get_plan(user.plan)
+    active = [t for t in await services.list_topics(user.id) if t.active]
+    if len(active) >= plan.max_topics:
+        await msg.answer(f"На тарифі «{plan.title}» можна до {plan.max_topics} тем. "
+                         "Видаліть зайву тему (/topics) або змініть тариф (/plan).")
+        return
+    await state.clear()
+    await state.set_state(NewTopic.query)
+    await msg.answer(texts.ASK_QUERY)
+
+
+def _forms_preview(query: str) -> tuple[str, list[str]]:
+    q = parse(query)
+    forms = build_forms(q)
+    lines = []
+    for w, fs in forms.items():
+        shown = [f for f in fs if f != w][:8]
+        if shown:
+            lines.append(f"<b>{html.escape(w)}</b>: {html.escape(', '.join(shown))}")
+    variants = []
+    for a in q.alts:
+        if not a.exact:
+            variants += suggest_variants(" ".join(a.words))
+    text = "Шукатиму також у формах:\n" + "\n".join(lines) if lines else \
+        "Шукатиму точно так, як написано."
+    if variants:
+        text += "\n\nМожу додати написання латиницею: " + html.escape(", ".join(variants))
+    return text, variants
+
+
+@router.message(NewTopic.query, F.text)
+async def got_query(msg: Message, state: FSMContext) -> None:
+    query = msg.text.strip()
+    if query.startswith("/") or not parse(query).alts:
+        await msg.answer("Не бачу слів для пошуку. Спробуйте ще раз або /cancel.")
+        return
+    preview, variants = _forms_preview(query)
+    await state.update_data(query=query, variants=variants)
+    await msg.answer(preview, reply_markup=kb.forms_kb(bool(variants)))
+
+
+@router.callback_query(NewTopic.query, F.data.startswith("forms:"))
+async def forms_cb(cb: CallbackQuery, state: FSMContext) -> None:
+    action = cb.data.split(":")[1]
+    data = await state.get_data()
+    if action == "edit":
+        await cb.message.edit_text("Добре, напишіть запит заново.")
+    else:
+        if action == "addlat" and data.get("variants"):
+            await state.update_data(query=data["query"] + ", " + ", ".join(data["variants"]))
+        await cb.message.edit_reply_markup(reply_markup=None)
+        await state.set_state(NewTopic.exclude)
+        await cb.message.answer(texts.ASK_EXCLUDE, reply_markup=kb.skip_kb())
+    await cb.answer()
+
+
+async def _ask_sources(msg: Message, state: FSMContext, user) -> None:
+    plan = get_plan(user.plan)
+    selected = {"media", "telegram"} if plan.telegram else {"media"}
+    await state.update_data(sources=sorted(selected))
+    await state.set_state(NewTopic.sources)
+    await msg.answer("Де шукати?", reply_markup=kb.sources_kb(selected, plan.telegram))
+
+
+@router.message(NewTopic.exclude, F.text)
+async def got_exclude(msg: Message, state: FSMContext) -> None:
+    words = [w.lstrip("-") for w in msg.text.split() if w.strip("-")]
+    data = await state.get_data()
+    if words:
+        await state.update_data(query=data["query"] + " " + " ".join(f"-{w}" for w in words))
+    await _ask_sources(msg, state, await _user(msg))
+
+
+@router.callback_query(NewTopic.exclude, F.data == "excl:skip")
+async def skip_exclude(cb: CallbackQuery, state: FSMContext) -> None:
+    await cb.message.edit_reply_markup(reply_markup=None)
+    await _ask_sources(cb.message, state, await _user(cb))
+    await cb.answer()
+
+
+@router.callback_query(NewTopic.sources, F.data.startswith("src:"))
+async def sources_cb(cb: CallbackQuery, state: FSMContext) -> None:
+    user = await _user(cb)
+    plan = get_plan(user.plan)
+    key = cb.data.split(":")[1]
+    data = await state.get_data()
+    selected = set(data.get("sources", []))
+    if key == "locked":
+        await cb.answer("Telegram-канали входять у тарифи від «Особистого» (149 грн). /plan",
+                        show_alert=True)
+        return
+    if key == "done":
+        if not selected:
+            await cb.answer("Оберіть хоча б одне джерело", show_alert=True)
+            return
+        await cb.message.edit_reply_markup(reply_markup=None)
+        await state.set_state(NewTopic.mode)
+        await cb.message.answer("Як надсилати згадки?", reply_markup=kb.mode_kb(plan.digests))
+        await cb.answer()
+        return
+    selected ^= {key}
+    await state.update_data(sources=sorted(selected))
+    await cb.message.edit_reply_markup(reply_markup=kb.sources_kb(selected, plan.telegram))
+    await cb.answer()
+
+
+@router.callback_query(NewTopic.mode, F.data.startswith("mode:"))
+async def mode_cb(cb: CallbackQuery, state: FSMContext) -> None:
+    mode = cb.data.split(":")[1]
+    if mode == "locked":
+        await cb.answer("Дайджести доступні з тарифу «Особистий» (149 грн). /plan", show_alert=True)
+        return
+    user = await _user(cb)
+    data = await state.get_data()
+    await state.clear()
+    query = data["query"]
+    title = ", ".join(" ".join(a.words) for a in parse(query).alts)[:60]
+    try:
+        topic = await services.create_topic(user, title=title.title(), query=query,
+                                            sources=set(data.get("sources", [])), mode=mode)
+    except services.LimitError as e:
+        await cb.message.edit_text(str(e))
+        return
+    await cb.message.edit_reply_markup(reply_markup=None)
+    found = await services.search_mentions(query, topic.source_kinds, days=7, size=5)
+    text = (f"✅ Тему «<b>{html.escape(topic.title)}</b>» створено. "
+            + ("Нові згадки надсилатиму одразу." if mode == "instant"
+               else "Дайджест — о 9:00 і 18:00."))
+    if found:
+        text += "\n\nОстанні згадки за 7 днів:\n" + "\n".join(short_line(m, s) for m, s in found)
+    else:
+        text += "\n\nЗа останні 7 днів згадок не знайшов — повідомлю, щойно з'являться."
+    await cb.message.answer(text, disable_web_page_preview=True, reply_markup=kb.main_menu())
+    await cb.answer()
+
+
+# ---------- мої теми ----------
+
+@router.message(Command("topics"))
+@router.message(F.text == texts.MENU_TOPICS)
+async def my_topics(msg: Message) -> None:
+    user = await _user(msg)
+    topics = await services.list_topics(user.id)
+    plan = get_plan(user.plan)
+    if not topics:
+        await msg.answer("Тем ще немає. Створіть першу: /new")
+        return
+    await msg.answer(f"Ваші теми ({len(topics)} з {plan.max_topics}):")
+    for t in topics:
+        status = "" if t.active else " ⏸"
+        src = " + ".join({"media": "ЗМІ", "telegram": "Telegram"}[k] for k in sorted(t.source_kinds))
+        mode = "миттєво" if t.mode == "instant" else "дайджест"
+        await msg.answer(f"<b>{html.escape(t.title)}</b>{status}\n<code>{html.escape(t.query)}</code>\n"
+                         f"{src} · {mode}", reply_markup=kb.topic_kb(t.id, t.active))
+
+
+@router.callback_query(F.data.startswith("t:"))
+async def topic_cb(cb: CallbackQuery) -> None:
+    _, action, tid = cb.data.split(":")
+    user = await _user(cb)
+    tid = int(tid)
+    if action == "cancel":
+        await cb.message.delete()
+        return await cb.answer()
+    topic = await services.get_topic(user.id, tid)
+    if topic is None:
+        return await cb.answer("Тему не знайдено", show_alert=True)
+    if action == "recent":
+        found = await services.search_mentions(topic.query, topic.source_kinds, days=7, size=10)
+        text = "\n".join(short_line(m, s) for m, s in found) or "За 7 днів згадок немає."
+        await cb.message.answer(f"<b>{html.escape(topic.title)}</b>, 7 днів:\n{text}",
+                                disable_web_page_preview=True)
+    elif action == "toggle":
+        t = await services.update_topic(user, tid, active=not topic.active)
+        await cb.message.edit_reply_markup(reply_markup=kb.topic_kb(tid, t.active))
+    elif action == "del":
+        await cb.message.answer(f"Видалити тему «{html.escape(topic.title)}»?",
+                                reply_markup=kb.confirm_del_kb(tid))
+    elif action == "delok":
+        await services.delete_topic(user, tid)
+        await cb.message.edit_text("🗑 Тему видалено.")
+    await cb.answer()
+
+
+# ---------- разовий пошук ----------
+
+async def _do_search(msg: Message, query: str) -> None:
+    user = await _user(msg)
+    kinds = services.allowed_kinds(user, set(services.ALL_KINDS))
+    found = await services.search_mentions(query, kinds, days=7, size=10)
+    text = "\n".join(short_line(m, s) for m, s in found) or "За 7 днів нічого не знайшов."
+    await msg.answer(f"🔎 <b>{html.escape(query)}</b>\n{text}", disable_web_page_preview=True)
+
+
+@router.message(Command("search"))
+async def search_cmd(msg: Message, command: CommandObject, state: FSMContext) -> None:
+    if command.args:
+        await _do_search(msg, command.args)
+    else:
+        await state.set_state(OneSearch.query)
+        await msg.answer("Що шукаємо?")
+
+
+@router.message(F.text == texts.MENU_SEARCH)
+async def search_menu(msg: Message, state: FSMContext) -> None:
+    await state.set_state(OneSearch.query)
+    await msg.answer("Що шукаємо? (за останні 7 днів)")
+
+
+@router.message(OneSearch.query, F.text)
+async def search_text(msg: Message, state: FSMContext) -> None:
+    await state.clear()
+    await _do_search(msg, msg.text)
+
+
+# ---------- тариф і відгуки ----------
+
+@router.message(Command("plan"))
+@router.message(F.text == texts.MENU_PLAN)
+async def plan(msg: Message) -> None:
+    user = await _user(msg)
+    await msg.answer(texts.plans_text(user.plan))
+
+
+@router.callback_query(F.data.startswith("fb:"))
+async def feedback(cb: CallbackQuery) -> None:
+    _, val, did = cb.data.split(":")
+    await services.record_feedback(int(did), cb.from_user.id, int(val))
+    await cb.message.edit_reply_markup(reply_markup=None)
+    await cb.answer("Дякую! Це допоможе краще відбирати згадки." if val == "-1" else "Дякую!")
+
+
+@router.message(F.text)
+async def fallback(msg: Message) -> None:
+    await msg.answer("Оберіть дію в меню внизу або /help.", reply_markup=kb.main_menu())

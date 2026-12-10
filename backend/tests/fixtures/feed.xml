@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Тест</title>
+<item><title>Кличко заявив про нові укриття в Києві</title>
+<link>https://example.ua/news/1?utm_source=rss</link>
+<description><![CDATA[<p>Мер Києва Віталій Кличко розповів про будівництво укриттів.</p>]]></description>
+<pubDate>Wed, 09 Dec 2026 10:00:00 +0200</pubDate></item>
+<item><title>Укргазбанку дозволили новий кредит</title>
+<link>https://example.ua/news/2</link>
+<description>Банк отримав дозвіл НБУ.</description>
+<pubDate>Wed, 09 Dec 2026 11:30:00 +0200</pubDate></item>
+</channel></rss>

@@ -1,0 +1,33 @@
+:root {
+  --ink: #0E1A2B; --blue: #1F6FEB; --yellow: #FFC928; --muted: #8A94A6;
+  --bg: #F6F8FB; --card: #FFFFFF; --line: #E3E8EF;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-body), system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-head), var(--font-body), sans-serif; line-height: 1.15; margin: 0 0 .5em; }
+a { color: var(--blue); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+header.top { background: var(--ink); color: #fff; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; gap: 10px; align-items: center; font-family: var(--font-head); font-weight: 800; font-size: 20px; color: #fff; text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+.hero { background: var(--ink); color: #fff; padding: 72px 0 96px; }
+.hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; max-width: 760px; }
+.hero h1 em { font-style: normal; color: var(--yellow); }
+.hero p.lead { font-size: 20px; color: #C9D3E3; max-width: 640px; }
+.btn { display: inline-block; padding: 14px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; }
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-ghost { background: transparent; color: #fff; border: 1px solid #33445E; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+section { padding: 72px 0; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.card h3 { font-size: 20px; }
+.muted { color: var(--muted); }
+.plan .price { font-family: var(--font-head); font-size: 32px; font-weight: 800; }
+.plan.hl { border: 2px solid var(--blue); }
+.demo { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+.demo input { flex: 1 1 280px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); font-size: 16px; }
+.results li { margin: 10px 0; }
+.badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #EAF1FE; color: var(--blue); margin-right: 6px; }
+footer { background: var(--ink); color: #8A94A6; padding: 32px 0; font-size: 14px; }

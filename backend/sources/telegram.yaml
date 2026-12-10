@@ -1,0 +1,20 @@
+# Публічні Telegram-канали (handle без @). Читаються через веб-версію t.me/s/<handle>
+# без акаунта. Стартовий список; каталог 3 000+ каналів наповнюємо окремо.
+- {name: Суспільне Новини, url: suspilnenews}
+- {name: Українська правда, url: ukrpravda_news}
+- {name: УНІАН, url: uniannet}
+- {name: Громадське, url: hromadske_ua}
+- {name: Бабель, url: babel}
+- {name: NV, url: nvua_official}
+- {name: Радіо Свобода, url: radiosvoboda}
+- {name: Укрінформ, url: ukrinform_news}
+- {name: ТСН, url: tsn_news}
+- {name: 24 Канал, url: news_24tv}
+- {name: Еспресо, url: espresotv}
+- {name: Детектор медіа, url: detectormedia}
+- {name: Економічна правда, url: epravda}
+- {name: LIGA.net, url: liganet}
+- {name: Forbes Україна, url: forbesukraine}
+- {name: Мінфін, url: minfin_com_ua}
+- {name: Новинарня, url: novynarnia}
+- {name: Kyiv Independent, url: kyivindependent_ua}

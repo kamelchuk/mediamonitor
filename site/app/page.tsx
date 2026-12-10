@@ -1,0 +1,74 @@
+import Demo from "./demo";
+
+const BOT = "https://t.me/mediamonitoruabot";
+
+const plans = [
+  { name: "Старт", price: "0", items: ["5 тем", "онлайн-ЗМІ", "до 20 сповіщень на день", "архів 7 днів"] },
+  { name: "Особистий", price: "149", items: ["10 тем", "ЗМІ + Telegram-канали", "дайджести 9:00 і 18:00", "архів 30 днів"], hl: true },
+  { name: "Профі", price: "499", items: ["20 тем", "+ YouTube і X (скоро)", "звіти PDF/XLSX", "архів 1 рік"] },
+  { name: "Бізнес", price: "1 490", items: ["50 тем", "порівняння з конкурентами", "API і вебхуки", "10 користувачів"] },
+];
+
+export default function Home() {
+  return (
+    <>
+      <header className="top">
+        <div className="wrap">
+          <a className="brand" href="/"><img src="/logo.svg" alt="" />МедіаМонітор</a>
+          <a className="btn btn-primary" href={BOT}>Відкрити бот</a>
+        </div>
+      </header>
+
+      <div className="hero">
+        <div className="wrap">
+          <h1>Знайте, що про вас пишуть. <em>Першими.</em></h1>
+          <p className="lead">Згадки про вас, вашу компанію чи конкурентів в українських онлайн-ЗМІ та Telegram-каналах — одразу в Telegram. Шукаємо в усіх відмінках: «Кличко» знайде і «Кличка», і «Кличкові».</p>
+          <div className="actions">
+            <a className="btn btn-primary" href={BOT}>Почати безкоштовно в Telegram</a>
+            <a className="btn btn-ghost" href="#demo">Спробувати пошук</a>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div className="wrap grid">
+          <div className="card"><h3>📰 Онлайн-ЗМІ</h3><p>Загальнонаціональні й регіональні сайти: стрічки новин перевіряємо кожні кілька хвилин.</p></div>
+          <div className="card"><h3>✈️ Telegram-канали</h3><p>Публічні канали — головне джерело новин в Україні. Те, чого не бачать дешеві боти.</p></div>
+          <div className="card"><h3>🇺🇦 Українська мова</h3><p>Відмінки, порядок слів, апострофи, латиниця (Ukrgasbank), мінус-слова й точні фрази.</p></div>
+          <div className="card"><h3>⚡ Миттєво або дайджестом</h3><p>Сповіщення одразу після публікації або підбірка двічі на день — як зручно.</p></div>
+        </div>
+      </section>
+
+      <section id="demo" style={{ background: "#fff" }}>
+        <div className="wrap">
+          <h2>Спробуйте: що писали за тиждень</h2>
+          <p className="muted">Введіть ім'я, назву компанії чи тему.</p>
+          <Demo />
+        </div>
+      </section>
+
+      <section id="plans">
+        <div className="wrap">
+          <h2>Тарифи</h2>
+          <div className="grid">
+            {plans.map((p) => (
+              <div key={p.name} className={`card plan${p.hl ? " hl" : ""}`}>
+                <h3>{p.name}</h3>
+                <div className="price">{p.price} <span className="muted" style={{ fontSize: 16 }}>грн/міс</span></div>
+                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <p className="muted">Агенція / Enterprise — від 4 900 грн: білий лейбл, соцмережі, персональний менеджер. Річна оплата — знижка 20%.</p>
+        </div>
+      </section>
+
+      <footer>
+        <div className="wrap">
+          © 2026 МедіаМонітор · mediamonitor.org.ua · Показуємо заголовки й фрагменти з посиланням на першоджерело.
+          Редакціям: <a href="mailto:hello@mediamonitor.org.ua">hello@mediamonitor.org.ua</a>
+        </div>
+      </footer>
+    </>
+  );
+}

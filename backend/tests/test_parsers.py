@@ -1,0 +1,35 @@
+from mm.collector.parsers import canonical_url, parse_feed, parse_news_sitemap, parse_telegram_page
+from mm.query import build_forms, parse
+from mm.snippet import make_snippet
+
+from conftest import FIX
+
+
+def test_feed():
+    items = parse_feed((FIX / "feed.xml").read_bytes())
+    assert len(items) == 2
+    assert items[0].url == "https://example.ua/news/1"
+    assert "Віталій Кличко" in items[0].text and "<p>" not in items[0].text
+    assert items[0].published_at.tzinfo is not None
+
+
+def test_telegram_page():
+    items = parse_telegram_page((FIX / "tg.html").read_text(), "testchan")
+    assert len(items) == 1  # фото без підпису пропускаємо
+    assert items[0].url == "https://t.me/testchan/101"
+    assert items[0].text.startswith("Віталія Кличка")
+
+
+def test_sitemap():
+    items = parse_news_sitemap((FIX / "news-sitemap.xml").read_bytes())
+    assert items[0].title == "Нафтогаз підвищив ціни"
+
+
+def test_canonical():
+    assert canonical_url("https://a.ua/x?utm_source=1&id=5#top") == "https://a.ua/x?id=5"
+
+
+def test_snippet_highlight():
+    q = parse("Кличко")
+    s = make_snippet("Довгий вступ. " * 30 + "Тут Кличка згадали. Кінець.", q, build_forms(q))
+    assert "<b>Кличка</b>" in s and s.startswith("…")

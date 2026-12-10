@@ -1,0 +1,160 @@
+"""Бізнес-логіка, спільна для бота, API і збирача."""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+
+from sqlalchemy import func, select
+
+from mm import db
+from mm.models import Delivery, Mention, Source, Topic, User
+from mm.plans import get_plan
+from mm.query import build_forms, forms_from_json, forms_to_json, match_tokens, parse
+from mm.search import LocalBackend, TopicSpec, backend
+from mm.text import tokenize
+
+ALL_KINDS = ("media", "telegram")
+
+
+class LimitError(Exception):
+    pass
+
+
+async def get_or_create_user(tg_id: int, username: str | None = None,
+                             first_name: str | None = None) -> User:
+    async with db.session() as s:
+        u = await s.scalar(select(User).where(User.tg_id == tg_id))
+        if u is None:
+            u = User(tg_id=tg_id, username=username, first_name=first_name)
+            s.add(u)
+        else:
+            u.username, u.first_name, u.blocked = username, first_name, False
+        await s.commit()
+        return u
+
+
+async def list_topics(user_id: int) -> list[Topic]:
+    async with db.session() as s:
+        return list(await s.scalars(
+            select(Topic).where(Topic.user_id == user_id).order_by(Topic.id)))
+
+
+async def get_topic(user_id: int, topic_id: int) -> Topic | None:
+    async with db.session() as s:
+        return await s.scalar(select(Topic).where(Topic.id == topic_id, Topic.user_id == user_id))
+
+
+def allowed_kinds(user: User, wanted: set[str]) -> set[str]:
+    plan = get_plan(user.plan)
+    kinds = set(wanted) & set(ALL_KINDS)
+    if not plan.telegram:
+        kinds.discard("telegram")
+    return kinds or {"media"}
+
+
+def topic_spec(t: Topic, user: User) -> TopicSpec:
+    q = parse(t.query)
+    forms = build_forms(q, forms_from_json(t.forms_json))
+    return TopicSpec(id=t.id, query=q, forms=forms, kinds=allowed_kinds(user, t.source_kinds))
+
+
+async def create_topic(user: User, title: str, query: str, forms: dict | None = None,
+                       sources: set[str] | None = None, mode: str = "instant") -> Topic:
+    plan = get_plan(user.plan)
+    q = parse(query)
+    if not q.alts:
+        raise ValueError("Порожній запит")
+    async with db.session() as s:
+        count = await s.scalar(select(func.count()).select_from(Topic).where(
+            Topic.user_id == user.id, Topic.active.is_(True)))
+        if count >= plan.max_topics:
+            raise LimitError(f"На тарифі «{plan.title}» можна до {plan.max_topics} тем.")
+        if mode == "digest" and not plan.digests:
+            mode = "instant"
+        t = Topic(user_id=user.id, title=title[:200], query=query,
+                  forms_json=forms_to_json(build_forms(q, forms)),
+                  sources=",".join(sorted(allowed_kinds(user, sources or set(ALL_KINDS)))),
+                  mode=mode)
+        s.add(t)
+        await s.commit()
+    await backend().put_topic(topic_spec(t, user))
+    return t
+
+
+async def update_topic(user: User, topic_id: int, **fields) -> Topic | None:
+    async with db.session() as s:
+        t = await s.scalar(select(Topic).where(Topic.id == topic_id, Topic.user_id == user.id))
+        if t is None:
+            return None
+        for k, v in fields.items():
+            setattr(t, k, v)
+        await s.commit()
+    if t.active:
+        await backend().put_topic(topic_spec(t, user))
+    else:
+        await backend().delete_topic(t.id)
+    return t
+
+
+async def delete_topic(user: User, topic_id: int) -> bool:
+    async with db.session() as s:
+        t = await s.scalar(select(Topic).where(Topic.id == topic_id, Topic.user_id == user.id))
+        if t is None:
+            return False
+        await s.delete(t)
+        await s.commit()
+    await backend().delete_topic(topic_id)
+    return True
+
+
+async def sync_all_topics() -> int:
+    """Перезаписати всі активні теми в пошуковий шар (старт сервісу, зміна тарифу)."""
+    n = 0
+    async with db.session() as s:
+        rows = await s.execute(select(Topic, User).join(User).where(Topic.active.is_(True)))
+        for t, u in rows:
+            await backend().put_topic(topic_spec(t, u))
+            n += 1
+    return n
+
+
+async def set_plan(user_id: int, code: str, days: int | None = 30) -> None:
+    async with db.session() as s:
+        u = await s.get(User, user_id)
+        u.plan = code
+        u.plan_until = datetime.now(timezone.utc) + timedelta(days=days) if days else None
+        await s.commit()
+    await sync_all_topics()
+
+
+async def search_mentions(query: str, kinds: set[str], days: int = 7,
+                          size: int = 10) -> list[tuple[Mention, Source]]:
+    q = parse(query)
+    if not q.alts:
+        return []
+    forms = build_forms(q)
+    since = datetime.now(timezone.utc) - timedelta(days=days)
+    b = backend()
+    async with db.session() as s:
+        if isinstance(b, LocalBackend):
+            # Без OpenSearch шукаємо по заголовках і фрагментах у БД.
+            rows = await s.execute(
+                select(Mention, Source).join(Source).where(Mention.published_at >= since)
+                .order_by(Mention.published_at.desc()).limit(5000))
+            out = [(m, src) for m, src in rows if src.media_kind in kinds
+                   and match_tokens(q, tokenize(f"{m.title}\n{m.snippet or ''}"), forms)]
+            return out[:size]
+        ids = await b.search(q, forms, kinds, since=since, size=size)
+        if not ids:
+            return []
+        rows = await s.execute(select(Mention, Source).join(Source).where(Mention.id.in_(ids)))
+        by_id = {m.id: (m, src) for m, src in rows}
+        return [by_id[i] for i in ids if i in by_id]
+
+
+async def record_feedback(delivery_id: int, user_tg: int, value: int) -> None:
+    async with db.session() as s:
+        d = await s.scalar(select(Delivery).join(Topic).join(User).where(
+            Delivery.id == delivery_id, User.tg_id == user_tg))
+        if d:
+            d.feedback = value
+            await s.commit()

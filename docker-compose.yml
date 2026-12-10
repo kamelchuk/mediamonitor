@@ -1,0 +1,80 @@
+# Повний стек MediaMonitor на одному сервері (Hetzner).
+#   cp .env.example .env   # і заповнити
+#   docker compose up -d --build
+#   docker compose run --rm collector python -m mm.sources import
+x-backend: &backend
+  build: ./backend
+  env_file: .env
+  environment:
+    MM_DATABASE_URL: postgresql+asyncpg://mm:${POSTGRES_PASSWORD}@postgres:5432/mm
+    MM_OPENSEARCH_URL: http://opensearch:9200
+  depends_on:
+    postgres: {condition: service_healthy}
+    opensearch: {condition: service_healthy}
+  restart: unless-stopped
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mm
+      POSTGRES_DB: mm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mm"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"     # порт не публікується назовні, доступ лише з мережі compose
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms${OPENSEARCH_HEAP:-1g} -Xmx${OPENSEARCH_HEAP:-1g}"
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      nofile: {soft: 65536, hard: 65536}
+    volumes: [osdata:/usr/share/opensearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      retries: 30
+    restart: unless-stopped
+
+  collector:
+    <<: *backend
+    command: ["python", "-m", "mm.collector.runner"]
+
+  bot:
+    <<: *backend
+    command: ["python", "-m", "mm.bot.main"]
+
+  api:
+    <<: *backend
+    command: ["uvicorn", "mm.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+
+  site:
+    build:
+      context: ./site
+      args:
+        NEXT_PUBLIC_API_URL: https://api.${DOMAIN}
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [site, api]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  osdata:
+  caddydata:

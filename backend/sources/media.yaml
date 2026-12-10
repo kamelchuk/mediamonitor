@@ -1,0 +1,34 @@
+# Онлайн-ЗМІ: стартовий список загальнонаціональних видань.
+# kind: rss | sitemap. Адреси фідів перевіряє `python -m mm.sources check`,
+# непрацюючі вимикаються автоматично. Повний каталог (~1 500 сайтів із реєстру
+# Нацради та Мапи рекомендованих медіа ІМІ) додаємо наступним кроком.
+- {name: Українська правда, kind: rss, url: "https://www.pravda.com.ua/rss/view_news/", quality: imi_white}
+- {name: Економічна правда, kind: rss, url: "https://www.epravda.com.ua/rss/", quality: imi_white}
+- {name: Європейська правда, kind: rss, url: "https://www.eurointegration.com.ua/rss/", quality: imi_white}
+- {name: Укрінформ, kind: rss, url: "https://www.ukrinform.ua/rss/block-lastnews", quality: imi_white}
+- {name: Суспільне, kind: rss, url: "https://suspilne.media/rss/all.rss", quality: imi_white}
+- {name: УНІАН, kind: rss, url: "https://rss.unian.net/site/news_ukr.rss"}
+- {name: РБК-Україна, kind: rss, url: "https://www.rbc.ua/static/rss/all.ukr.rss.xml"}
+- {name: NV, kind: rss, url: "https://nv.ua/ukr/rss/all.xml", quality: imi_white}
+- {name: Дзеркало тижня, kind: rss, url: "https://zn.ua/ukr/rss/full.rss", quality: imi_white}
+- {name: LB.ua, kind: rss, url: "https://lb.ua/rss/ukr/news.xml", quality: imi_white}
+- {name: LIGA.net, kind: rss, url: "https://www.liga.net/ua/news/all/rss.xml", quality: imi_white}
+- {name: Цензор.НЕТ, kind: rss, url: "https://censor.net/includes/news_uk.xml"}
+- {name: ТСН, kind: rss, url: "https://tsn.ua/rss/full.rss"}
+- {name: 24 Канал, kind: rss, url: "https://24tv.ua/rss/all.xml"}
+- {name: Еспресо, kind: rss, url: "https://espreso.tv/rss"}
+- {name: Громадське, kind: rss, url: "https://hromadske.ua/rss", quality: imi_white}
+- {name: Фокус, kind: rss, url: "https://focus.ua/uk/modules/rss.php"}
+- {name: Главком, kind: rss, url: "https://glavcom.ua/rss.xml"}
+- {name: Детектор медіа, kind: rss, url: "https://detector.media/rss", quality: imi_white}
+- {name: BBC News Україна, kind: rss, url: "https://feeds.bbci.co.uk/ukrainian/rss.xml", quality: imi_white}
+- {name: Апостроф, kind: rss, url: "https://apostrophe.ua/rss"}
+- {name: Обозреватель, kind: rss, url: "https://www.obozrevatel.com/ukr/rss.xml"}
+- {name: Gazeta.ua, kind: rss, url: "https://gazeta.ua/rss"}
+- {name: Бабель, kind: rss, url: "https://babel.ua/rss", quality: imi_white}
+- {name: ZAXID.NET, kind: rss, url: "https://zaxid.net/rss/1.xml", region: Львівщина}
+- {name: Інтерфакс-Україна, kind: rss, url: "https://interfax.com.ua/news/general.rss"}
+- {name: Мінфін, kind: rss, url: "https://minfin.com.ua/ua/news/rss/"}
+- {name: Forbes Україна, kind: rss, url: "https://forbes.ua/rss"}
+- {name: Kyiv Independent, kind: rss, url: "https://kyivindependent.com/news-archive/rss/"}
+- {name: Новинарня, kind: rss, url: "https://novynarnia.com/feed/"}

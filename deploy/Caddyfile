@@ -1,0 +1,8 @@
+# HTTPS-сертифікати Caddy отримує автоматично (Let's Encrypt).
+{$DOMAIN}, www.{$DOMAIN} {
+	reverse_proxy site:3000
+}
+
+api.{$DOMAIN} {
+	reverse_proxy api:8000
+}

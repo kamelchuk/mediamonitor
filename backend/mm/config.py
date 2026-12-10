@@ -1,0 +1,36 @@
+"""Налаштування з оточення (.env). Секрети — тільки тут, ніколи в коді."""
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_prefix="MM_", extra="ignore")
+
+    database_url: str = "sqlite+aiosqlite:///./mediamonitor.db"
+    opensearch_url: str = "http://localhost:9200"
+    opensearch_user: str | None = None
+    opensearch_password: str | None = None
+    index_prefix: str = "mm"
+
+    bot_token: str = ""
+    site_url: str = "https://mediamonitor.org.ua"
+    admin_tg_ids: str = ""  # через кому: хто отримує службові повідомлення
+
+    user_agent: str = "MediaMonitorBot/0.1 (+https://mediamonitor.org.ua/bot)"
+    collector_concurrency: int = 16
+    rss_interval_sec: int = 300        # як часто опитувати RSS за замовчуванням
+    telegram_interval_sec: int = 180   # як часто опитувати канали
+    fetch_full_text: bool = True       # тягнути повний текст статті для індексу
+    notify_interval_sec: int = 20
+    digest_hours: str = "9,18"         # години дайджесту (Київ)
+    timezone: str = "Europe/Kyiv"
+
+    @property
+    def admin_ids(self) -> set[int]:
+        return {int(x) for x in self.admin_tg_ids.split(",") if x.strip()}
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
