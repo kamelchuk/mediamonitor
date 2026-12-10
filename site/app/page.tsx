@@ -24,7 +24,7 @@ async function getStats(): Promise<Stats | null> {
   }
 }
 
-const fmt = (n: number) => n.toLocaleString("uk-UA");
+const fmt = (n?: number) => (typeof n === "number" ? n : 0).toLocaleString("uk-UA");
 
 export default async function Home() {
   const stats = await getStats();
@@ -41,7 +41,7 @@ export default async function Home() {
         <div className="wrap">
           <h1>Знайте, що про вас пишуть. <em>Першими.</em></h1>
           <p className="lead">Згадки про вас, вашу компанію чи конкурентів в українських онлайн-ЗМІ та Telegram-каналах — одразу в Telegram. Шукаємо в усіх відмінках: «Кличко» знайде і «Кличка», і «Кличкові».</p>
-          {stats && (
+          {stats && typeof stats.media === "number" && (
             <div className="counters">
               <div><b>{fmt(stats.media)}</b><span>онлайн-ЗМІ</span></div>
               <div><b>{fmt(stats.telegram)}</b><span>Telegram-каналів</span></div>

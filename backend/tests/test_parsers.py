@@ -57,3 +57,10 @@ def test_youtube_feed():
     items = parse_feed((FIX / "youtube.xml").read_bytes())
     assert items[0].url == "https://www.youtube.com/watch?v=abc123"
     assert "укриття" in items[0].text
+
+
+def test_url_period_end():
+    from mm.collector.backfill import url_period_end
+    assert url_period_end("https://x.ua/sitemap-2024-04.xml.gz").month == 4
+    assert url_period_end("https://x.ua/sitemaps/2026/12/09.xml") is not None
+    assert url_period_end("https://x.ua/sitemap-posts.xml") is None

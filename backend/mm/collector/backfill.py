@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import gzip
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
@@ -29,6 +30,21 @@ from mm.search import backend
 log = logging.getLogger("mm.backfill")
 MAX_TG_PAGES = 2000          # запобіжник від нескінченного гортання
 MAX_SITEMAPS = 60            # скільки дочірніх sitemap читаємо з одного індексу
+
+
+_URL_DATE = re.compile(r"(20\d\d)[-_/.]?(0[1-9]|1[0-2])(?:[-_/.]?(0[1-9]|[12]\d|3[01]))?(?!\d)")
+
+
+def url_period_end(url: str) -> datetime | None:
+    """Дата з назви дочірньої карти (sitemap-2024-04.xml → кінець квітня 2024)."""
+    m = _URL_DATE.search(url.rsplit("/", 1)[-1]) or _URL_DATE.search(url)
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), m.group(3)
+    if d:
+        return datetime(y, mo, int(d), 23, 59, tzinfo=timezone.utc)
+    nxt = datetime(y + (mo == 12), mo % 12 + 1, 1, tzinfo=timezone.utc)
+    return nxt - timedelta(seconds=1)
 
 
 class Backfill:
@@ -135,8 +151,9 @@ class Backfill:
                 continue
             for e in entries:
                 if e.is_index:
-                    # дочірні карти без дати або свіжіші за межу
-                    if e.lastmod is None or e.lastmod >= cutoff:
+                    # дочірні карти, свіжіші за межу; без lastmod — за датою в назві
+                    when = e.lastmod or url_period_end(e.loc)
+                    if when is None or when >= cutoff:
                         queue.append(e.loc)
                 elif e.lastmod is not None and e.lastmod >= cutoff:
                     if urlsplit(e.loc).netloc.removeprefix("www.") == urlsplit(base).netloc.removeprefix("www."):
