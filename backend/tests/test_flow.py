@@ -89,7 +89,6 @@ async def test_admin_gets_max_plan(setup_db, monkeypatch):
 
 async def test_api_search_and_stats(setup_db):
     from httpx import ASGITransport, AsyncClient
-    from mm.api.main import app
     async with db.session() as s:
         rss = (await s.scalars(select(Source).where(Source.kind == "rss"))).first()
     c = Collector()
@@ -152,3 +151,16 @@ async def test_delete_me(setup_db):
     await services.create_topic(u, "x", "Нафтогаз")
     await services.delete_user(444)
     assert await services.list_topics(u.id) == []
+
+
+async def test_api_sources(setup_db):
+    async with db.session() as s:
+        s.add(Source(kind="rss", url="https://ex.ua/other-feed", name="Приклад"))
+        s.add(Source(kind="youtube", url="UCabc", name="Канал"))
+        await s.commit()
+    from mm.api.main import sources
+    items = await sources()
+    urls = {(i.kind, i.url) for i in items}
+    assert ("media", "https://ex.ua/") in urls and ("telegram", "https://t.me/testchan") in urls
+    assert ("youtube", "https://www.youtube.com/channel/UCabc") in urls
+    assert sum(1 for i in items if i.url == "https://ex.ua/") == 1

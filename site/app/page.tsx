@@ -33,7 +33,10 @@ export default async function Home() {
       <header className="top">
         <div className="wrap">
           <a className="brand" href="/"><img src="/logo.svg" alt="" />МедіаМонітор</a>
-          <a className="btn btn-primary" href={BOT}>Відкрити бот</a>
+          <nav className="nav">
+            <a className="link" href="/sources">Джерела</a>
+            <a className="btn btn-primary" href={BOT}>Відкрити бот</a>
+          </nav>
         </div>
       </header>
 
@@ -46,6 +49,7 @@ export default async function Home() {
               <div><b>{fmt(stats.media)}</b><span>онлайн-ЗМІ</span></div>
               <div><b>{fmt(stats.telegram)}</b><span>Telegram-каналів</span></div>
               <div><b>{fmt(stats.mentions)}</b><span>матеріалів в архіві</span></div>
+              <div><a href="/sources" style={{ color: "var(--yellow)", fontWeight: 600, marginTop: 14 }}>Каталог джерел →</a></div>
             </div>
           )}
           <div className="actions">

@@ -1,5 +1,6 @@
 """HTTP API для сайту й кабінету. Запуск: uvicorn mm.api.main:app"""
 from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
@@ -86,3 +87,39 @@ async def search(q: str = Query(..., max_length=300), days: int = Query(7, ge=1,
     return SearchOut(total=total, days=days, items=[
         MentionOut(url=m.url, title=m.title, source=src.name, kind=src.media_kind,
                    published_at=m.published_at.isoformat()) for m, src in found])
+
+
+class SourceOut(BaseModel):
+    kind: str
+    name: str
+    url: str
+    region: str | None = None
+
+
+def public_url(src: Source) -> str:
+    """Посилання на джерело для людей (не на технічну стрічку)."""
+    if src.kind == "telegram":
+        return f"https://t.me/{src.url.lstrip('@')}"
+    if src.kind == "youtube":
+        return src.url if src.url.startswith("http") else f"https://www.youtube.com/channel/{src.url}"
+    if src.url.startswith("http"):
+        u = urlsplit(src.url)
+        return f"{u.scheme}://{u.netloc}/"
+    return src.url
+
+
+@app.get("/sources", response_model=list[SourceOut])
+async def sources() -> list[SourceOut]:
+    """Публічний каталог джерел моніторингу для сайту."""
+    async with db.session() as s:
+        rows = await s.scalars(select(Source).where(
+            Source.active.is_(True), Source.kind.not_in(("bluesky", "threads"))).order_by(Source.name))
+        out, seen = [], set()
+        for src in rows:
+            url = public_url(src)
+            key = (src.media_kind, url)
+            if key in seen:  # у сайту може бути кілька стрічок
+                continue
+            seen.add(key)
+            out.append(SourceOut(kind=src.media_kind, name=src.name, url=url, region=src.region))
+        return out
