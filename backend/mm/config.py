@@ -15,7 +15,8 @@ class Settings(BaseSettings):
 
     bot_token: str = ""
     site_url: str = "https://mediamonitor.org.ua"
-    admin_tg_ids: str = ""  # через кому: хто отримує службові повідомлення
+    admin_tg_ids: str = ""        # Telegram ID адміністраторів через кому
+    admin_usernames: str = ""     # або їхні @username через кому (без @)
 
     user_agent: str = "MediaMonitorBot/0.1 (+https://mediamonitor.org.ua/bot)"
     collector_concurrency: int = 16
@@ -29,6 +30,10 @@ class Settings(BaseSettings):
     @property
     def admin_ids(self) -> set[int]:
         return {int(x) for x in self.admin_tg_ids.split(",") if x.strip()}
+
+    def is_admin(self, tg_id: int, username: str | None) -> bool:
+        names = {x.strip().lstrip("@").lower() for x in self.admin_usernames.split(",") if x.strip()}
+        return tg_id in self.admin_ids or bool(username and username.lower() in names)
 
 
 @lru_cache

@@ -299,6 +299,15 @@ async def feedback(cb: CallbackQuery) -> None:
     await cb.answer("Дякую! Це допоможе краще відбирати згадки." if val == "-1" else "Дякую!")
 
 
+@router.message(Command("stats"))
+async def admin_stats(msg: Message) -> None:
+    from mm.config import get_settings
+    if not get_settings().is_admin(msg.from_user.id, msg.from_user.username):
+        return await fallback(msg)
+    st = await services.admin_stats()
+    await msg.answer("<b>Статистика</b>\n" + "\n".join(f"{k}: {v}" for k, v in st.items()))
+
+
 @router.message(F.text)
 async def fallback(msg: Message) -> None:
     await msg.answer("Оберіть дію в меню внизу або /help.", reply_markup=kb.main_menu())

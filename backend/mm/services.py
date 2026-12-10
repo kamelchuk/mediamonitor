@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import func, select
 
 from mm import db
+from mm.config import get_settings
 from mm.models import Delivery, Mention, Source, Topic, User
 from mm.plans import get_plan
 from mm.query import build_forms, forms_from_json, forms_to_json, match_tokens, parse
@@ -13,6 +14,7 @@ from mm.search import LocalBackend, TopicSpec, backend
 from mm.text import tokenize
 
 ALL_KINDS = ("media", "telegram")
+ADMIN_PLAN = "agency"
 
 
 class LimitError(Exception):
@@ -26,10 +28,18 @@ async def get_or_create_user(tg_id: int, username: str | None = None,
         if u is None:
             u = User(tg_id=tg_id, username=username, first_name=first_name)
             s.add(u)
+            await s.flush()
         else:
             u.username, u.first_name, u.blocked = username, first_name, False
+        if get_settings().is_admin(tg_id, username) and u.plan != ADMIN_PLAN:
+            u.plan, u.plan_until = ADMIN_PLAN, None  # адміністратори: максимальний тариф безкоштовно
+            changed = True
+        else:
+            changed = False
         await s.commit()
-        return u
+    if changed:
+        await sync_all_topics()
+    return u
 
 
 async def list_topics(user_id: int) -> list[Topic]:
@@ -158,3 +168,18 @@ async def record_feedback(delivery_id: int, user_tg: int, value: int) -> None:
         if d:
             d.feedback = value
             await s.commit()
+
+
+async def admin_stats() -> dict[str, int]:
+    since = datetime.now(timezone.utc) - timedelta(hours=24)
+    async with db.session() as s:
+        async def count(q):
+            return await s.scalar(q) or 0
+        return {
+            "Користувачів": await count(select(func.count()).select_from(User)),
+            "Платних": await count(select(func.count()).select_from(User).where(User.plan != "start")),
+            "Активних тем": await count(select(func.count()).select_from(Topic).where(Topic.active.is_(True))),
+            "Активних джерел": await count(select(func.count()).select_from(Source).where(Source.active.is_(True))),
+            "Матеріалів за 24 год": await count(select(func.count()).select_from(Mention).where(Mention.collected_at >= since)),
+            "Сповіщень за 24 год": await count(select(func.count()).select_from(Delivery).where(Delivery.sent_at >= since, Delivery.skipped.is_(False))),
+        }

@@ -76,3 +76,12 @@ async def test_import_prune(setup_db, tmp_path):
     async with db.session() as s:
         urls = sorted(x.url for x in await s.scalars(select(Source)))
     assert urls == ["https://new.ua/rss"]
+
+
+async def test_admin_gets_max_plan(setup_db, monkeypatch):
+    from mm.config import get_settings
+    monkeypatch.setattr(get_settings(), "admin_usernames", "@Boss")
+    u = await services.get_or_create_user(999, "boss")
+    assert u.plan == "agency" and u.plan_until is None
+    assert (await services.get_or_create_user(998, "other")).plan == "start"
+    assert (await services.admin_stats())["Користувачів"] == 2
