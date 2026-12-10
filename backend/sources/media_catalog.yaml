@@ -1,0 +1,630 @@
+- {kind: rss, name: '#ШОТАМ', region: національне, url: 'https://shotam.info/feed/'}
+- {kind: rss, name: 03352.com.ua Новини Ковеля, region: Волинська, url: 'https://03352.com.ua/feed/'}
+- {kind: rss, name: 0462.ua, region: Чернігівська, url: 'https://www.0462.ua/rss'}
+- {kind: rss, name: 05453 Новини Кролевця, region: Сумська, url: 'https://05453.com.ua/feed/'}
+- {kind: rss, name: 061.ua, region: Запорізька, url: 'https://www.061.ua/rss'}
+- {kind: rss, name: 0629.com.ua, region: Донецька, url: 'https://www.0629.com.ua/rss'}
+- {kind: rss, name: 1+1, region: національне, url: 'https://1plus1.ua/rss'}
+- {kind: rss, name: 1.zt.ua, region: Житомирська, url: 'https://1.zt.ua/feed'}
+- {kind: rss, name: 11 Канал, url: 'https://11tv.dp.ua/feed'}
+- {kind: rss, name: '18000', region: Черкаська, url: 'https://18000.com.ua/feed/'}
+- {kind: rss, name: 1kr.ua, region: Дніпропетровська, url: 'https://1kr.ua/rss/rss.xml'}
+- {kind: rss, name: 2+2, region: національне, url: 'https://2plus2.ua/rss/'}
+- {kind: rss, name: 20 хвилин Житомир, region: Житомирська, url: 'https://zt.20minut.ua/rss'}
+- {kind: rss, name: 20 хвилин. Вінниця, region: Вінницька, url: 'https://vn.20minut.ua/rss'}
+- {kind: rss, name: 20 хвилин. Тернопіль, region: Тернопільська, url: 'https://te.20minut.ua/rss'}
+- {kind: rss, name: 24 Здоров'я, region: національне, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: 24 канал, region: національне, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: 24 канал, region: національне, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: 24 канал, region: національне, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: 24 канал, region: національне, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: 33 канал, region: Вінницька, url: 'https://33kanal.com/comments/feed'}
+- {kind: rss, name: 34 канал (Дніпропетровськ), url: 'https://34.ua/feed/'}
+- {kind: rss, name: 368.media, url: 'https://368.media/feed/'}
+- {kind: rss, name: 44.ua, region: Київ, url: 'https://www.44.ua/rss'}
+- {kind: rss, name: 50Plus, region: національне, url: 'https://50plus.com.ua/feed/'}
+- {kind: rss, name: 62.ua, region: Донецька, url: 'https://www.62.ua/rss'}
+- {kind: rss, name: '6262', region: Донецька, url: 'https://www.6262.com.ua/rss'}
+- {kind: rss, name: AgroNews, region: національне, url: 'https://agronews.ua/feed/'}
+- {kind: rss, name: AgroReview, region: національне, url: 'https://agroreview.com/rss/'}
+- {kind: rss, name: Agrotimes, region: національне, url: 'https://agrotimes.ua/feed/'}
+- {kind: rss, name: AIN.UA, region: національне, url: 'https://ain.ua/feed/'}
+- {kind: rss, name: AMPERCAR, region: національне, url: 'https://ampercar.com/feed'}
+- {kind: rss, name: Autodosug, region: Київ, url: 'https://autodosug.com.ua/feed/'}
+- {kind: rss, name: Autogeek, region: національне, url: 'https://autogeek.com.ua/feed/'}
+- {kind: rss, name: Beauty HUB, region: національне, url: 'https://bhub.com.ua/feed/'}
+- {kind: rss, name: Bihus.Info, region: національне, url: 'https://bihus.info/feed/'}
+- {kind: rss, name: Bilozerka.info, region: Херсонська, url: 'https://bilozerka.info/feed/'}
+- {kind: rss, name: BIT.UA, region: національне, url: 'https://bit.ua/feed/'}
+- {kind: rss, name: BLIK, url: 'https://blik.ua/rss.xml'}
+- {kind: rss, name: BUSINESS STORY, region: національне, url: 'https://businessstory.com.ua/feed/'}
+- {kind: rss, name: Business Views, region: національне, url: 'https://businessviews.com.ua/ru/main/xml/atom/smphr/1/'}
+- {kind: rss, name: Cherkasy.city, region: Черкаська, url: 'https://cherkasy.city/feed/'}
+- {kind: rss, name: Defense Express, region: національне, url: 'https://defence-ua.com/rss/feed.xml'}
+- {kind: rss, name: dev.ua, region: національне, url: 'https://dev.ua/rss/'}
+- {kind: rss, name: DIVOCHE.MEDIA, region: національне, url: 'https://divoche.media/feed/'}
+- {kind: rss, name: Dnipro.media, region: Дніпропетровська, url: 'https://www.dnipro.media/feed/'}
+- {kind: rss, name: Dytyna, region: національне, url: 'https://dytyna.media/feed/'}
+- {kind: rss, name: Euromaidan Press, url: 'https://euromaidanpress.com/feed/'}
+- {kind: rss, name: Fixygen, region: національне, url: 'https://www.fixygen.ua/rss/'}
+- {kind: rss, name: Football.ua, region: національне, url: 'https://football.ua/rss2.ashx'}
+- {kind: rss, name: FREEДOM, region: Київ, url: 'https://uatv.ua/feed/'}
+- {kind: rss, name: Gagadget, region: національне, url: 'https://gagadget.com/rss/'}
+- {kind: rss, name: GameKombo, url: 'https://gamekombo.com/feed/'}
+- {kind: rss, name: GDE, region: національне, url: 'https://gdesobiraut.com/feed/'}
+- {kind: rss, name: GMK Center, region: національне, url: 'https://gmk.center/feed/'}
+- {kind: rss, name: GSMinfo, region: національне, url: 'https://gsminfo.com.ua/feed'}
+- {kind: sitemap, name: Harper's Bazaar Ukraine, url: 'https://harpersbazaar.com.ua/sitemap_news.xml'}
+- {kind: rss, name: Highload, region: національне, url: 'https://highload.tech/uk/feed/'}
+- {kind: rss, name: Hirchytsya.com.ua, region: Дніпропетровська, url: 'https://www.hirchytsya.com.ua/feed/'}
+- {kind: rss, name: HiTechExpert, region: національне, url: 'https://expert.com.ua/feed'}
+- {kind: rss, name: Hronikers Київ, region: Київ, url: 'https://hronikers-kyiv.com/feed/'}
+- {kind: rss, name: Hronikers Черкаси, region: Черкаська, url: 'https://hronikers-cherkasy.com/feed/'}
+- {kind: rss, name: Humanitarian Media Hub, region: Одеська, url: 'https://hmh.news/feed/'}
+- {kind: rss, name: iLenta, region: національне, url: 'https://ilenta.com/uk/news/news.rss'}
+- {kind: rss, name: Incrypted, region: національне, url: 'https://incrypted.com/feed/'}
+- {kind: rss, name: Inform.zp, region: Запорізька, url: 'https://www.inform.zp.ua/uk/feed/'}
+- {kind: rss, name: Informer.od.ua, region: Одеська, url: 'https://informer.od.ua/feed/'}
+- {kind: rss, name: InfoRoom, region: національне, url: 'https://inforoom.com.ua/feed/'}
+- {kind: rss, name: Inkorr, url: 'https://inkorr.com/rss.xml'}
+- {kind: rss, name: Investory News, region: національне, url: 'https://investory.news/feed/'}
+- {kind: rss, name: IPC-Південь, region: Херсонська, url: 'https://ipc.org.ua/feed/'}
+- {kind: rss, name: iSport, region: національне, url: 'https://isport.ua/rss'}
+- {kind: rss, name: ITnet, region: національне, url: 'https://itnet.com.ua/feed/'}
+- {kind: rss, name: ITV, region: Київ, url: 'https://itvua.tv/feed/'}
+- {kind: rss, name: ITV media group, url: 'https://itvmg.com/feed/'}
+- {kind: rss, name: Ivasi.news, region: Одеська, url: 'https://ivasi.news/feed/'}
+- {kind: rss, name: Jewish News, url: 'https://jewishnews.com.ua/rss.xml'}
+- {kind: rss, name: Kamianske.city, region: Дніпропетровська, url: 'https://kamenskoe.city/feed'}
+- {kind: sitemap, name: Karpat.in.ua, region: Закарпатська, url: 'https://karpat.in.ua/sitemap_news_uk.xml'}
+- {kind: sitemap, name: Karpat.in.ua, region: Закарпатська, url: 'https://karpat.in.ua/sitemap_news_uk.xml'}
+- {kind: rss, name: KHARKIV Today, region: Харківська, url: 'https://2day.kh.ua/feed/'}
+- {kind: rss, name: Kherson Daily, region: Херсонська, url: 'https://khersondaily.com/rss/'}
+- {kind: rss, name: Korosten.today. Оперативні та головні новини Житомирщини, region: Житомирська, url: 'https://korosten.today/feed'}
+- {kind: rss, name: krivbass.city, region: Дніпропетровська, url: 'https://krivbass.city/feed'}
+- {kind: rss, name: Kyiv Daily, url: 'https://kyivdaily.com.ua/feed/'}
+- {kind: rss, name: Kyiv Post, region: національне, url: 'https://www.kyivpost.com/feed/'}
+- {kind: rss, name: Kyiv.News, region: Київ, url: 'https://kyiv.news/feed/'}
+- {kind: rss, name: Kárpáti igaz szó, region: Закарпатська, url: 'https://kiszo.net/feed/'}
+- {kind: rss, name: Leopolis News, region: Львівська, url: 'https://leopolis.news/feed/'}
+- {kind: rss, name: LIGA.net, region: національне, url: 'https://news.liga.net/ua/all/rss.xml'}
+- {kind: rss, name: LiKE in UA, region: національне, url: 'https://likein.ua/feed/'}
+- {kind: rss, name: Like позитивні новини, url: 'https://like-news.info/feed'}
+- {kind: rss, name: Liza.ua, region: національне, url: 'https://liza.ua/feed/'}
+- {kind: rss, name: Marie Claire, region: національне, url: 'https://marieclaire.ua/feed/'}
+- {kind: rss, name: Marketer, region: національне, url: 'https://marketer.ua/feed/'}
+- {kind: rss, name: MediaSapiens, url: 'https://ms.detector.media/rss/'}
+- {kind: sitemap, name: misto.media, region: Волинська, url: 'https://misto.media/news-sitemap.xml'}
+- {kind: rss, name: MMR, region: національне, url: 'https://mmr.net.ua/feed'}
+- {kind: rss, name: Nauka.ua, region: національне, url: 'https://nauka.ua/google/rss'}
+- {kind: rss, name: NaПарижі, region: Вінницька, url: 'https://naparisi.com/feed/'}
+- {kind: rss, name: NewFormat, region: Крим, url: 'https://newformat.info/feed/'}
+- {kind: rss, name: Newsroom, region: Харківська, url: 'https://www.newsroom.kh.ua/feed/rss'}
+- {kind: rss, name: NGL.media, region: Львівська, url: 'https://ngl.media/feed/'}
+- {kind: rss, name: No worries!, region: національне, url: 'https://noworries.news/feed/'}
+- {kind: sitemap, name: NV, region: Київ, url: 'https://biz.nv.ua/sitemap_v2/news-sitemap.xml'}
+- {kind: sitemap, name: NV, url: 'https://english.nv.ua/sitemap_v2/news-sitemap.xml'}
+- {kind: sitemap, name: NV, region: національне, url: 'https://sport.nv.ua/sitemap_v2/news-sitemap.xml'}
+- {kind: sitemap, name: NV, region: національне, url: 'https://techno.nv.ua/sitemap_v2/news-sitemap.xml'}
+- {kind: rss, name: Odesa.Online, region: Одеська, url: 'https://odessa.online/feed/'}
+- {kind: rss, name: Odin Doma Sumy, region: Сумська, url: 'https://www.odindoma.sumy.ua/feed/'}
+- {kind: rss, name: Okino.ua, url: 'https://okino.ua/rss20.xml'}
+- {kind: rss, name: ONLINE.UA, url: 'https://news.online.ua/rss/news/'}
+- {kind: rss, name: Open4Business, region: національне, url: 'https://open4business.com.ua/feed/'}
+- {kind: rss, name: PMG.ua, region: Закарпатська, url: 'https://pmg.ua/rss/'}
+- {kind: rss, name: Politeka, region: національне, url: 'https://politeka.net/feed/rss2.xml'}
+- {kind: rss, name: Politeka, region: національне, url: 'https://politeka.net/feed/rss2.xml'}
+- {kind: rss, name: Portaltele.com.ua, region: національне, url: 'https://portaltele.com.ua/feed'}
+- {kind: rss, name: Pravdatutnews, region: національне, url: 'https://pravdatutnews.com/feed/'}
+- {kind: rss, name: Property Times, region: Закарпатська, url: 'https://propertytimes.com.ua/feed/'}
+- {kind: rss, name: Proslav, region: Київська, url: 'https://proslav.info/feed/'}
+- {kind: rss, name: ProstoMob, region: національне, url: 'https://prostomob.com/feed/'}
+- {kind: rss, name: Q1123637, url: 'https://karpatinfo.net/rss.xml'}
+- {kind: rss, name: Q114005528, url: 'https://karpataljalap.net/rss.xml'}
+- {kind: sitemap, name: Qirim Media, region: Крим, url: 'https://qirim.news/sitemap.xml'}
+- {kind: rss, name: Rail.insider, url: 'https://www.railinsider.com.ua/feed/'}
+- {kind: rss, name: Relocate.to, region: національне, url: 'https://relocate.to/rss.xml'}
+- {kind: rss, name: RISU, url: 'https://risu.ua/rss.xml'}
+- {kind: rss, name: Rivne.online, region: Рівненська, url: 'https://rivne.online/feed/'}
+- {kind: rss, name: Sho.org.ua, region: Харківська, url: 'https://sho.org.ua/feed/'}
+- {kind: rss, name: Sobitie, region: Дніпропетровська, url: 'https://sobitie.com.ua/feed/'}
+- {kind: rss, name: SODA, region: Запорізька, url: 'https://www.soda.zp.ua/feed/'}
+- {kind: rss, name: Sport.ua, region: національне, url: 'https://sport.ua/rss/all'}
+- {kind: rss, name: Sportarena, region: національне, url: 'https://sportarena.ua/uk/feed/'}
+- {kind: rss, name: SportBusiness.Media, region: національне, url: 'https://sportbusiness.media/feed/'}
+- {kind: rss, name: StopFake, region: національне, url: 'https://www.stopfake.org/ru/feed/'}
+- {kind: rss, name: TechToday, url: 'https://techtoday.in.ua/feed'}
+- {kind: rss, name: terrikon.com, region: національне, url: 'https://terrikon.com/rss/all'}
+- {kind: rss, name: The Ukrainian Capital, region: національне, url: 'https://theukrainiancapital.com/feed/rss/blog?format=feed'}
+- {kind: rss, name: The Ukrainians, url: 'https://theukrainians.org/feed/'}
+- {kind: rss, name: Thebuchacity, region: Київська, url: 'https://thebuchacity.com/feed/'}
+- {kind: rss, name: ThePublic, region: національне, url: 'https://thepublic.info/rss.xml'}
+- {kind: rss, name: Times.od.ua, region: Одеська, url: 'https://times.od.ua/feed/'}
+- {kind: rss, name: Today.ua, region: національне, url: 'https://today.ua/rss/'}
+- {kind: rss, name: Transkarpatia, region: Закарпатська, url: 'https://transkarpatia.net/rss.xml'}
+- {kind: rss, name: TV 7+, region: Хмельницька, url: 'https://tv7plus.com/feed/'}
+- {kind: rss, name: TV-4, url: 'https://tv4.te.ua/feed/'}
+- {kind: rss, name: TV5, region: Запорізька, url: 'https://tv5.zp.ua/feed/'}
+- {kind: rss, name: U-News, region: національне, url: 'https://u-news.com.ua/rss.xml'}
+- {kind: rss, name: UA Portal, region: національне, url: 'https://www.uaportal.com/ukr/api/news/out/rss/lastnews.xml'}
+- {kind: rss, name: UAMotors, region: національне, url: 'https://uamotors.com.ua/feed'}
+- {kind: rss, name: UAportal, url: 'https://www.uaportal.com/api/news/out/rss/lastnews.xml'}
+- {kind: rss, name: Uaprom.info, region: Дніпропетровська, url: 'https://uaprom.info/feed/'}
+- {kind: rss, name: UATV, region: національне, url: 'https://uatv.ua/feed/'}
+- {kind: rss, name: UHL Sport, url: 'https://uhl.com.ua/feed/'}
+- {kind: rss, name: UkrAgroConsult, region: національне, url: 'https://ukragroconsult.com/feed/?post_type=news'}
+- {kind: rss, name: Ukrainian Shipping Magazine, region: Одеська, url: 'https://usm.media/feed/'}
+- {kind: rss, name: Ukrainian Week, url: 'https://ukrainianweek.com/feed/'}
+- {kind: rss, name: UkrFootball, region: національне, url: 'https://ukrfootball.ua/rss.xml'}
+- {kind: rss, name: UkrMedia, region: національне, url: 'https://ukrmedia.news/feed/'}
+- {kind: rss, name: Varosh, region: Закарпатська, url: 'https://varosh.com.ua/rss.xml'}
+- {kind: rss, name: Vector, region: національне, url: 'https://vctr.media/ua/feed/'}
+- {kind: rss, name: Vinbazar.com, region: Вінницька, url: 'https://vinbazar.com/rss.xml'}
+- {kind: rss, name: Viva, region: національне, url: 'https://viva.ua/rss/'}
+- {kind: rss, name: Volyn UA, region: Волинська, url: 'https://volynua.com/rss/'}
+- {kind: rss, name: VoxUkraine, region: національне, url: 'https://voxukraine.org/feed/'}
+- {kind: rss, name: WestNews.if.ua, region: Івано-Франківська, url: 'https://westnews.if.ua/feed/'}
+- {kind: rss, name: XSPORT, region: національне, url: 'https://xsport.ua/rss/'}
+- {kind: rss, name: Zaholovok.com.ua (Закарпаття. Про головне), region: Закарпатська, url: 'https://zaholovok.com.ua/rss.xml'}
+- {kind: rss, name: ZMINA, region: національне, url: 'https://zmina.info/feed/'}
+- {kind: rss, name: Znaj.ua, region: Львівська, url: 'https://znaj.ua/feed/rss2.xml'}
+- {kind: rss, name: Znaj.ua, region: національне, url: 'https://znaj.ua/feed/rss2.xml'}
+- {kind: rss, name: Znaj.ua, region: Запорізька, url: 'https://znaj.ua/feed/rss2.xml'}
+- {kind: rss, name: Znaj.ua, region: Закарпатська, url: 'https://znaj.ua/feed/rss2.xml'}
+- {kind: rss, name: ZPRZ.CITY, region: Запорізька, url: 'https://zprz.city/feed'}
+- {kind: rss, name: Автоновини, url: 'https://autonews.autoua.net/rss/'}
+- {kind: rss, name: АвтоСвіт, region: національне, url: 'https://www.avtomir.ua/feed/'}
+- {kind: rss, name: Автотема, region: національне, url: 'https://autotheme.info/feed/'}
+- {kind: rss, name: Акцент, region: Запорізька, url: 'https://akzent.zp.ua/feed/'}
+- {kind: rss, name: Антена, region: Черкаська, url: 'https://antenna.com.ua/feed'}
+- {kind: rss, name: Антикорупційний вимір, region: Одеська, url: 'https://anticorruption-vymir.com.ua/feed/'}
+- {kind: rss, name: Антикризовий медіа-центр, region: Донецька, url: 'https://acmc.ua/feed/'}
+- {kind: rss, name: АрміяInform, region: національне, url: 'https://armyinform.com.ua/feed/'}
+- {kind: rss, name: Банкер, region: національне, url: 'https://banker.ua/feed/'}
+- {kind: rss, name: Банош, region: Закарпатська, url: 'https://banosh.com.ua/feed/'}
+- {kind: rss, name: БарNews.City, region: Вінницька, url: 'https://barnews.city/rss'}
+- {kind: rss, name: Бахмут IN.UA, region: Донецька, url: 'https://bahmut.in.ua/feed/'}
+- {kind: rss, name: Бердянськ 24 (Brd24), region: Запорізька, url: 'https://www.brd24.com/rss-news'}
+- {kind: rss, name: Бессарабія Інформ, region: Одеська, url: 'https://bessarabiainform.com/feed/'}
+- {kind: rss, name: БессарабіЯ.UA, region: Одеська, url: 'https://bessarabia.ua/feed/'}
+- {kind: rss, name: Букви, region: національне, url: 'https://bukvy.org/feed/'}
+- {kind: rss, name: БукІнфо, region: Чернівецька, url: 'https://bukinfo.com.ua/rss/'}
+- {kind: rss, name: Бухгалтер.UA, region: національне, url: 'https://buh.ligazakon.net/rss/'}
+- {kind: rss, name: Бучанський міський сайт, region: Київська, url: 'https://bucha.com.ua/index.php?mod=rss'}
+- {kind: rss, name: Бізнес UA, region: національне, url: 'https://businessua.com/rss.xml'}
+- {kind: rss, name: Біла хата, region: Чернігівська, url: 'https://bilahata.net/feed/'}
+- {kind: rss, name: Білопілля.City, region: Сумська, url: 'https://bilopillia.city/rss'}
+- {kind: rss, name: Біляївка.City, region: Одеська, url: 'https://bilyayivka.city/rss'}
+- {kind: rss, name: Варіанти, region: Львівська, url: 'https://varianty.lviv.ua/rss.xml'}
+- {kind: rss, name: Вежа, region: Вінницька, url: 'https://vezha.ua/feed/'}
+- {kind: rss, name: Великий Київ, region: Київ, url: 'https://bigkyiv.com.ua/feed/'}
+- {kind: rss, name: Великий теніс України, region: національне, url: 'https://btu.org.ua/ua/feed'}
+- {kind: rss, name: Версії, region: Івано-Франківська, url: 'https://versii.if.ua/feed/'}
+- {kind: rss, name: Версії, region: Чернівецька, url: 'https://versii.cv.ua/feed'}
+- {kind: rss, name: Ветеран, region: національне, url: 'https://veteran.com.ua/feed'}
+- {kind: rss, name: Вечірня газета, url: 'https://vechirka.com.ua/feed/'}
+- {kind: rss, name: Вичерпно, region: Черкаська, url: 'https://vycherpno.ck.ua/feed/'}
+- {kind: rss, name: Волинські старожитності, region: Волинська, url: 'https://vsn.ua/feed'}
+- {kind: rss, name: Волинь 24, region: Волинська, url: 'https://volyn24.com/rss.xml'}
+- {kind: rss, name: Волинь Оnline, region: Волинська, url: 'https://volynonline.com/feed/'}
+- {kind: rss, name: Волинь Інфо, region: Волинська, url: 'https://volyninfo.com/feed/'}
+- {kind: rss, name: ВолиньPost, region: Волинська, url: 'https://www.volynpost.com/rss.xml'}
+- {kind: rss, name: Волноваха.City, region: Донецька, url: 'https://volnovakha.city/rss'}
+- {kind: rss, name: Володимирець.City, region: Рівненська, url: 'https://volodymyrets.city/rss'}
+- {kind: rss, name: Ворскла, region: Сумська, url: 'https://vorskla1930.com.ua/feed/'}
+- {kind: rss, name: ВСВІТІ, region: національне, url: 'https://vsviti.com.ua/feed'}
+- {kind: rss, name: Все Про Все, region: Тернопільська, url: 'https://v-p-v.com/feed/'}
+- {kind: rss, name: Всесвіт, url: 'https://www.vsesvit-journal.com/feed/'}
+- {kind: rss, name: Всі Суми, region: Сумська, url: 'https://vsisumy.com/feed/'}
+- {kind: rss, name: Всім, region: Хмельницька, url: 'https://vsim.ua/rss'}
+- {kind: rss, name: Вчасно, region: Донецька, url: 'https://vchasnoua.com/feed/'}
+- {kind: rss, name: Вчасні Новини, region: Донецька, url: 'https://vchasno.news/feed'}
+- {kind: rss, name: Вчися.Медіа, region: національне, url: 'https://vchysia.media/rss/'}
+- {kind: rss, name: Відбудова.Запоріжжя, region: Запорізька, url: 'https://vidbudova.zp.ua/feed/'}
+- {kind: rss, name: Відкрите ТБ, region: Дніпропетровська, url: 'https://opentv.media/ua/rss/'}
+- {kind: rss, name: Вікна-новини, region: національне, url: 'https://vikna.tv/feed/'}
+- {kind: rss, name: Вікно відновлення, region: національне, url: 'https://recovery.win/feed/'}
+- {kind: rss, name: Вільне життя плюс, url: 'https://vilne.org.ua/feed/'}
+- {kind: rss, name: Вільне радіо, region: Донецька, url: 'https://freeradio.com.ua/feed/'}
+- {kind: rss, name: Вільногірськ IN.UA, region: Дніпропетровська, url: 'https://vilnohirsk.in.ua/feed/'}
+- {kind: rss, name: Вінницький район Онлайн, region: Вінницька, url: 'https://vinrayon.online/feed/'}
+- {kind: rss, name: Вінниччина Онлайн, region: Вінницька, url: 'https://vinnychyna.online/feed/'}
+- {kind: rss, name: Вість, region: Чернігівська, url: 'https://vestgazeta.com.ua/feed/'}
+- {kind: rss, name: Вісті Придніпров’я, region: Дніпропетровська, url: 'https://vesti.dp.ua/feed/'}
+- {kind: rss, name: Вісті Черкащини, region: Черкаська, url: 'https://viche.ck.ua/feed/'}
+- {kind: sitemap, name: Гадяч.City, region: Полтавська, url: 'https://hadiach.city/sitemap-news.xml'}
+- {kind: rss, name: Газета Ратуша, region: Львівська, url: 'https://ratusha.lviv.ua/feed/'}
+- {kind: rss, name: Гайсин Онлайн, region: Вінницька, url: 'https://haysyn.online/feed/'}
+- {kind: rss, name: Галицький кореспондент, region: Івано-Франківська, url: 'https://gk-press.if.ua/rss/'}
+- {kind: rss, name: Галичина, region: Івано-Франківська, url: 'https://galychyna.if.ua/feed/'}
+- {kind: rss, name: Галка, region: Івано-Франківська, url: 'https://galka.if.ua/feed/'}
+- {kind: rss, name: Гард.City, region: Миколаївська, url: 'https://thegard.city/rss'}
+- {kind: rss, name: Гвара Медіа, region: Харківська, url: 'https://gwaramedia.com/feed/'}
+- {kind: rss, name: Главред, region: національне, url: 'https://glavred.info/rss/'}
+- {kind: rss, name: Главред, region: національне, url: 'https://glavred.net/rss/'}
+- {kind: rss, name: Глухів.City, region: Сумська, url: 'https://hlukhiv.city/rss'}
+- {kind: rss, name: Головне in UA, region: національне, url: 'https://glavnoe.in.ua/feed/'}
+- {kind: rss, name: Головні новини України та світу, url: 'https://ukrainianwall.com/feed/rss2.xml'}
+- {kind: rss, name: Головні спортивні новини Кам'янського, region: Дніпропетровська, url: 'https://kamyanske.com.ua/feed'}
+- {kind: rss, name: Голос Запорожья, region: Запорізька, url: 'https://golos.zp.ua/feed'}
+- {kind: rss, name: Голос Карпат, region: Закарпатська, url: 'https://goloskarpat.info/rss.xml'}
+- {kind: rss, name: Голос Криму, region: Крим, url: 'https://voicecrimea.com.ua/rss.xml'}
+- {kind: rss, name: Голос Сокальщини, region: Львівська, url: 'https://golossokal.com.ua/feed'}
+- {kind: rss, name: Голос українською, region: національне, url: 'https://uagolos.com/feed/'}
+- {kind: rss, name: Голос-Інфо, url: 'https://golosinfo.com.ua/feed/'}
+- {kind: rss, name: ГОРДОН (інтернет-видання), url: 'https://gordonua.com/ukr/api/media/out/rss/lastnews.xml'}
+- {kind: rss, name: Городок.City, region: Хмельницька, url: 'https://horodok.city/rss'}
+- {kind: rss, name: Гривна, region: Херсонська, url: 'https://grivna.ua/feed'}
+- {kind: rss, name: Громадське радіо, region: національне, url: 'https://hromadske.radio/feed/'}
+- {kind: rss, name: Громадське телебачення Одеси, url: 'https://hromadske.od.ua/feed/'}
+- {kind: rss, name: Громадське Умань, region: Черкаська, url: 'https://hromadske-uman.com/?feed=rss2'}
+- {kind: rss, name: Данкор, region: Сумська, url: 'https://dancor.sumy.ua/all.rss'}
+- {kind: rss, name: День за днем, region: Хмельницька, url: 'https://denzadnem.com.ua/feed'}
+- {kind: rss, name: Депо, region: національне, url: 'https://depo.ua/ukr/feed'}
+- {kind: rss, name: Детектор медіа, region: національне, url: 'https://cs.detector.media/rss/'}
+- {kind: rss, name: Детектор медіа, region: національне, url: 'https://stv.detector.media/rss/'}
+- {kind: rss, name: Дивись.info, region: Львівська, url: 'https://dyvys.info/feed/'}
+- {kind: rss, name: Динамо Киев от Шурика, url: 'https://dynamo.kiev.ua/rss20.xml'}
+- {kind: rss, name: Днепр Инфо, region: Дніпропетровська, url: 'https://dnepr.info/ua/rss/'}
+- {kind: rss, name: Дніпро TV, region: Дніпропетровська, url: 'https://dnipro.tv/feed/'}
+- {kind: rss, name: Дніпро Оперативний, region: Дніпропетровська, url: 'https://dnepr.express/feeds/rss1'}
+- {kind: rss, name: ДніпроБлогер, region: Дніпропетровська, url: 'https://bloggers.dp.ua/feed/'}
+- {kind: rss, name: Дніпровська порадниця, region: Дніпропетровська, url: 'https://dnpr.com.ua/feeds/novini-dnipra'}
+- {kind: rss, name: Дозор, region: Кіровоградська, url: 'https://dozor.kr.ua/rss/'}
+- {kind: rss, name: Долинська.City, region: Кіровоградська, url: 'https://dolynska.city/rss'}
+- {kind: rss, name: Донеччина TV, url: 'https://www.dtv.dn.ua/feed/'}
+- {kind: rss, name: Доступ Медіа (DOSTUP Media), region: Кіровоградська, url: 'https://dostyp.com.ua/rss.xml'}
+- {kind: rss, name: Дрогобич.City, region: Львівська, url: 'https://drohobych.city/rss'}
+- {kind: rss, name: Думская, region: Одеська, url: 'https://dumskaya.net/rss/'}
+- {kind: rss, name: Дім, region: національне, url: 'https://kanaldim.tv/feed/'}
+- {kind: rss, name: 'Екологія, наука й технології', region: Вінницька, url: 'https://vinnytsia.name/feed/'}
+- {kind: rss, name: Екополітика, region: національне, url: 'https://ecopolitic.com.ua/feed/'}
+- {kind: rss, name: Енергореформа, region: національне, url: 'https://enkorr.ua/uk/rss/all.xml'}
+- {kind: rss, name: ЖАР.INFO, region: Хмельницька, url: 'https://zhar.org.ua/feed/'}
+- {kind: rss, name: Житомир Today, region: Житомирська, url: 'https://zhitomir.today/feed/'}
+- {kind: rss, name: Жмеринка Онлайн, region: Вінницька, url: 'https://zhmerynka.online/feed/'}
+- {kind: rss, name: Жмеринка.City, region: Вінницька, url: 'https://zhmerynka.city/rss'}
+- {kind: rss, name: Жовті Води. City, region: Дніпропетровська, url: 'https://zhovtivody.city/rss'}
+- {kind: rss, name: Журнал Agroexpert, url: 'https://agroexpert.ua/feed/'}
+- {kind: rss, name: ЗMI.ck.ua, region: Черкаська, url: 'https://zmi.ck.ua/rss/'}
+- {kind: rss, name: Закарпатський Вісник, region: Закарпатська, url: 'https://www.zakvisnyk.com.ua/feed/'}
+- {kind: rss, name: Закарпаття онлайн, region: Закарпатська, url: 'https://zakarpattya.net.ua/rss.xml'}
+- {kind: rss, name: Запорізький центр розслідувань, region: Запорізька, url: 'https://incentre.zp.ua/feed/'}
+- {kind: rss, name: Збруч, region: Львівська, url: 'https://zbruc.eu/rss.xml'}
+- {kind: rss, name: Звістка, region: Волинська, url: 'https://zvistka.top/feed/'}
+- {kind: rss, name: Златопіль, region: Кіровоградська, url: 'https://zlatopil.com/feed'}
+- {kind: sitemap, name: ЗМІСТ, region: Полтавська, url: 'https://zmist.pl.ua/sitemap/news.xml'}
+- {kind: rss, name: Знай, region: національне, url: 'https://znaj.ua/feed/rss2.xml'}
+- {kind: sitemap, name: Знаймо, url: 'https://znaimo.com.ua/sitemap-news.xml'}
+- {kind: rss, name: Знам'янка.City, region: Кіровоградська, url: 'https://znamyanka.city/rss'}
+- {kind: rss, name: ИА WallNews, region: Херсонська, url: 'https://wallnews.org/feed/rss/blog?format=feed'}
+- {kind: rss, name: Кавун.Сity, region: Херсонська, url: 'https://kavun.city/rss'}
+- {kind: sitemap, name: Калинівка.City, region: Вінницька, url: 'https://kalynivka.city/sitemap-news.xml'}
+- {kind: sitemap, name: Карачун, region: Донецька, url: 'https://karachun.com.ua/news_sitemap.xml'}
+- {kind: sitemap, name: Карпатський об'єктив, region: Закарпатська, url: 'https://ko.net.ua/sitemap_news_uk.xml'}
+- {kind: sitemap, name: Карпатський об'єктив, region: Закарпатська, url: 'https://ko.net.ua/sitemap_news_uk.xml'}
+- {kind: sitemap, name: Карпатський об'єктив, region: Закарпатська, url: 'https://ko.net.ua/sitemap_news_uk.xml'}
+- {kind: rss, name: Карпатські новини, region: Закарпатська, url: 'https://karpatnews.in.ua/feed/'}
+- {kind: rss, name: Київ, region: Київ, url: 'https://tv.kyiv24.news/feed'}
+- {kind: rss, name: Київ 1, region: Київ, url: 'https://kyiv1.com/feed/'}
+- {kind: rss, name: Київ24, region: Київ, url: 'https://kyiv24.news/feed'}
+- {kind: rss, name: КиївВлада, region: Київ, url: 'https://kyivvlada.com.ua/feed/'}
+- {kind: rss, name: Київський вісник, region: Київ, url: 'https://kv.com.ua/rss/'}
+- {kind: rss, name: Київський Регіон, region: Київська, url: 'https://kyivregion.info/feed/'}
+- {kind: rss, name: Київщина 24/7, region: Київська, url: 'https://kyivschina24.com/feed/'}
+- {kind: rss, name: Київщина інфо, region: Київська, url: 'https://kyivshchyna.info/feed/'}
+- {kind: rss, name: Ковель медіа ⚡️ Новини Ковеля, region: Волинська, url: 'https://kovel.media/feed/'}
+- {kind: rss, name: Козацький край, url: 'https://cossackland.org.ua/feed/'}
+- {kind: rss, name: Команда, region: Київ, url: 'https://komanda.com.ua/feed/'}
+- {kind: rss, name: Конкурент, region: Волинська, url: 'https://konkurent.ua/rss/'}
+- {kind: rss, name: Контракти, region: національне, url: 'https://kontrakty.ua/feed/'}
+- {kind: rss, name: Кордон.Медіа, region: Сумська, url: 'https://kordon.media/feed/'}
+- {kind: rss, name: КОШТ, region: національне, url: 'https://kosht.media/feed/'}
+- {kind: sitemap, name: 'Красота и мода, отдых и развлечения, шоу-бизнес, психология, ЗОЖ', url: 'https://life.nv.ua/sitemap_v2/news-sitemap.xml'}
+- {kind: rss, name: Країна Здоров'я, region: національне, url: 'https://zdorovia.com.ua/rss.xml'}
+- {kind: rss, name: Кременець.City, region: Тернопільська, url: 'https://kremenets.city/rss'}
+- {kind: rss, name: Кременчуг Онлайн, region: Полтавська, url: 'https://kremenchug.ua/rss.xml'}
+- {kind: rss, name: Кременчук Today, region: Полтавська, url: 'https://kremen.today/feed/'}
+- {kind: rss, name: Кременчуцький Телеграф, region: Полтавська, url: 'https://www.telegraf.in.ua/feed'}
+- {kind: rss, name: Культ UA, url: 'https://cultua.media/feed/'}
+- {kind: rss, name: Культурометр, region: Одеська, url: 'https://culturemeter.od.ua/feed/'}
+- {kind: rss, name: Куп'янськ.City, region: Харківська, url: 'https://kupiansk.city/rss'}
+- {kind: rss, name: Курс, region: Івано-Франківська, url: 'https://kurs.if.ua/feed/'}
+- {kind: rss, name: Кіцмань.City, region: Чернівецька, url: 'https://kitsman.city/rss'}
+- {kind: rss, name: Лебедин Сіті, region: Сумська, url: 'https://lebedyn.city/feed/'}
+- {kind: rss, name: Локатор медіа, region: Запорізька, url: 'https://lokatormedia.online/feed/'}
+- {kind: sitemap, name: Львів Медіа, region: Львівська, url: 'https://lviv.media/gnews.xml'}
+- {kind: rss, name: Львівська мануфактура новин, region: Львівська, url: 'https://www.lmn.in.ua/feed/'}
+- {kind: rss, name: Львівський портал, region: Львівська, url: 'https://portal.lviv.ua/feed'}
+- {kind: rss, name: Любиме місто, region: Дніпропетровська, url: 'https://lcity.dp.ua/feed/'}
+- {kind: rss, name: Люкс FM, region: національне, url: 'https://lux.fm/rss-uk.xml'}
+- {kind: rss, name: Ліга.Бізнес, region: національне, url: 'https://news.liga.net/all/rss.xml'}
+- {kind: rss, name: 'ЛІГА:ЗАКОН', region: національне, url: 'https://biz.ligazakon.net/rss/'}
+- {kind: rss, name: Літературна газета, url: 'https://litgazeta.com.ua/feed/'}
+- {kind: rss, name: Магнолія-ТВ, url: 'https://magnolia-tv.com/rss.xml'}
+- {kind: rss, name: Махала, region: Одеська, url: 'https://mahala.com.ua/feed/'}
+- {kind: rss, name: Маю право, url: 'https://mayupravo.com/rss/all/'}
+- {kind: rss, name: Медіа "Накипіло", region: Харківська, url: 'https://nakypilo.ua/feed/'}
+- {kind: rss, name: Медіа Доказ, region: Полтавська, url: 'https://mediadokaz.pl.ua/feed/'}
+- {kind: rss, name: Менщина, region: Чернігівська, url: 'https://mena.org.ua/feed/'}
+- {kind: rss, name: Ми — Україна, region: Київ, url: 'https://weukraine.tv/feed/'}
+- {kind: rss, name: МИГ, region: Запорізька, url: 'https://mig.com.ua/feed/'}
+- {kind: rss, name: Мистецтво лікування, region: національне, url: 'https://mif-ua.com/rss'}
+- {kind: rss, name: Могилів-Подільський Онлайн, region: Вінницька, url: 'https://mogpod.online/feed/'}
+- {kind: rss, name: Молодий буковинець, region: Чернівецька, url: 'https://molbuk.ua/rss.xml'}
+- {kind: rss, name: Море людей, region: Одеська, url: 'https://moreliudei.media/feed/'}
+- {kind: rss, name: МОСТ, region: Херсонська, url: 'https://most.ks.ua/feed/'}
+- {kind: rss, name: МРПЛ.СІТІ, region: Донецька, url: 'https://mrpl.city/feed/'}
+- {kind: rss, name: МТМ, url: 'https://tvmtm.online/feed/'}
+- {kind: rss, name: Музвар, url: 'https://muzvar.com.ua/feed/'}
+- {kind: rss, name: Мукачево Today, url: 'https://mukachevo.today/feed/'}
+- {kind: rss, name: Мукачево.net, region: Закарпатська, url: 'https://mukachevo.net/sitemap/rss/feed.xml'}
+- {kind: rss, name: Мій Харків, region: Харківська, url: 'https://mykharkov.info/feed'}
+- {kind: rss, name: МІС, region: Дніпропетровська, url: 'https://mis.dp.ua/feed'}
+- {kind: rss, name: Місто, region: Івано-Франківська, url: 'https://mi100.info/feed/'}
+- {kind: rss, name: Місто Сонця, region: Херсонська, url: 'https://mistosontsia.com.ua/feed/'}
+- {kind: rss, name: Місто і річка, region: Дніпропетровська, url: 'https://mistorichka.media/feed/'}
+- {kind: rss, name: На межі, region: Сумська, url: 'https://mezha.city/feed/'}
+- {kind: rss, name: НафтоРинок, url: 'https://www.nefterynok.info/rss/'}
+- {kind: rss, name: Наша газета плюс, region: Хмельницька, url: 'https://ngp-ua.info/feed'}
+- {kind: rss, name: Наше місто, region: Дніпропетровська, url: 'https://nashemisto.dp.ua/feed/'}
+- {kind: rss, name: Наші гроші, region: національне, url: 'https://nashigroshi.org/feed/'}
+- {kind: rss, name: Нетішин.City, region: Хмельницька, url: 'https://netishyn.city/rss'}
+- {kind: sitemap, name: НикНьюс, region: Миколаївська, url: 'https://www.niknews.mk.ua/sitemap.xml'}
+- {kind: rss, name: НОВА, region: Одеська, url: 'https://nova.net.ua/feed/'}
+- {kind: rss, name: Нова Доба, region: Черкаська, url: 'https://novadoba.com.ua/feed/'}
+- {kind: rss, name: Нова Чернігівщина, region: Чернігівська, url: 'https://newch.tv/feed/'}
+- {kind: rss, name: Нове життя, region: Волинська, url: 'https://novezittya.com.ua/feed/'}
+- {kind: rss, name: Новий канал, region: національне, url: 'https://novy.tv/ua/feed/'}
+- {kind: rss, name: Новинар.City, region: Одеська, url: 'https://novynar.city/rss'}
+- {kind: rss, name: Новини, url: 'https://24tv.ua/rss/'}
+- {kind: rss, name: Новини 24, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: Новини 24, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: Новини Lifestyle 24, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: НОВИНИ LIVE, region: національне, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини Вінниці, region: Вінницька, url: 'https://news.vn.ua/feed/'}
+- {kind: sitemap, name: Новини Донбасу, region: Донецька, url: 'https://novosti.dn.ua/sitemap-news.xml'}
+- {kind: rss, name: Новини економіки Актуальні економічні новини України від, url: 'https://rss.unian.ua/site/gplay_53_ukr.rss'}
+- {kind: rss, name: Новини Кременчука -, region: Полтавська, url: 'https://kremenchuk.tv/feed/'}
+- {kind: rss, name: Новини Кіровоградщини, region: Кіровоградська, url: 'https://osr.kr.ua/feed/'}
+- {kind: rss, name: Новини міста Конотоп, url: 'https://konotop.in.ua/feed/'}
+- {kind: rss, name: Новини Планети, region: національне, url: 'https://www.planetanovosti.com/feed/'}
+- {kind: rss, name: Новини Полтавщини, region: Полтавська, url: 'https://poltava.cc/feed/'}
+- {kind: rss, name: Новини спорту. Нові новини України та світу сьогодні, url: 'https://rss.unian.ua/site/gplay_307_ukr.rss'}
+- {kind: rss, name: Новини шоу бізнесу в Україні та світі, url: 'https://24tv.ua/rss/all.xml'}
+- {kind: rss, name: Новини Івано-Франківська та прикарпаття, region: Івано-Франківська, url: 'https://pravda.if.ua/feed/'}
+- {kind: rss, name: Новини.LIVE, region: національне, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: Харківська, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: Київ, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: Львівська, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: національне, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: національне, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: національне, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новини.LIVE, region: національне, url: 'https://novyny.live/rss/feed_ua.rss'}
+- {kind: rss, name: Новоград.City, region: Житомирська, url: 'https://novograd.city/rss'}
+- {kind: rss, name: Новости Херсона, region: Херсонська, url: 'https://visti.ks.ua/feed/'}
+- {kind: rss, name: НСН, region: національне, url: 'https://nsn.net.ua/feed/atom/'}
+- {kind: rss, name: НУШ, region: національне, url: 'https://nus.org.ua/feed/'}
+- {kind: rss, name: Ніжин.City, region: Чернігівська, url: 'https://nizhyn.city/rss'}
+- {kind: rss, name: Об'єктив Новини, region: Харківська, url: 'https://www.objectiv.tv/uk/feed/gn'}
+- {kind: rss, name: Обрії Ізюмщини, region: Харківська, url: 'https://obrii.com.ua/feed'}
+- {kind: rss, name: ОГО, region: Рівненська, url: 'https://ogo.ua/feed/'}
+- {kind: rss, name: Одесса News, region: Одеська, url: 'https://on.od.ua/feed/'}
+- {kind: rss, name: Одеське життя, region: Одеська, url: 'https://odessa-life.od.ua/feed'}
+- {kind: rss, name: Освіта.ua, region: національне, url: 'https://osvita.ua/rss/news/'}
+- {kind: rss, name: ОстроВ, region: Донецька, url: 'https://www.ostro.org/rssfeed/rss.xml'}
+- {kind: rss, name: ПАНОРАМА, region: Сумська, url: 'https://rama.com.ua/feed/'}
+- {kind: rss, name: Патріот Донбасу, url: 'https://donpatriot.news/feed'}
+- {kind: rss, name: Первомайськ.City, region: Миколаївська, url: 'https://pervomaisk.city/feed/'}
+- {kind: rss, name: Переяслав.City, region: Київська, url: 'https://pereiaslav.city/rss'}
+- {kind: rss, name: Перша електронна газета, region: Кіровоградська, url: 'https://persha.kr.ua/feed/'}
+- {kind: rss, name: Перший, region: національне, url: 'https://1tv.com.ua/feed/'}
+- {kind: rss, name: Перший Діловий Телеканал, url: 'https://fbc.net.ua/feed/atom/'}
+- {kind: rss, name: Перший Запорізький, region: Запорізька, url: 'https://1news.zp.ua/feed/'}
+- {kind: rss, name: 'Поговоримо, Ладижин', region: Вінницька, url: 'https://ladyzhyn.today/rss.xml'}
+- {kind: rss, name: Поділля NEWS, region: Хмельницька, url: 'https://podillyanews.com/feed/'}
+- {kind: rss, name: Подільські вісті, region: Хмельницька, url: 'https://pvisti.info/feed/'}
+- {kind: rss, name: Политарена, url: 'https://www.politarena.org/feed/'}
+- {kind: rss, name: Полтавська думка, region: Полтавська, url: 'https://dumka.poltava.ua/feed/'}
+- {kind: rss, name: Полтавська хвиля, region: Полтавська, url: 'https://poltavawave.com.ua/news-archive/rss/'}
+- {kind: rss, name: Полтавський портал новин, region: Полтавська, url: 'https://vpoltave.info/feed/'}
+- {kind: rss, name: Полісся News, region: Рівненська, url: 'https://polissia.news/feed/'}
+- {kind: rss, name: Політарена, region: національне, url: 'https://politarena.ua/rss.xml'}
+- {kind: rss, name: ПОЛІТИКА+, url: 'https://politika.org.ua/feed/'}
+- {kind: rss, name: Порадниця, url: 'https://poradnica.com.ua/feed/'}
+- {kind: rss, name: Портал новин Хмельницького, url: 'https://khmelnytskyi.today/feed/'}
+- {kind: rss, name: ПравдаТУТ, region: Київ, url: 'https://pravdatut.ua/feed/'}
+- {kind: rss, name: ПресПоінт, region: Вінницька, url: 'https://presspoint.in.ua/feed/'}
+- {kind: rss, name: Прихист, region: Дніпропетровська, url: 'https://www.prikhist.com/feed/'}
+- {kind: rss, name: Про все, region: Черкаська, url: 'https://provce.ck.ua/feed/'}
+- {kind: rss, name: ПроРівне, region: Рівненська, url: 'https://www.prorivne.rv.ua/feed/'}
+- {kind: rss, name: Проскурів, region: Хмельницька, url: 'https://proskurivplus.km.ua/feed/'}
+- {kind: rss, name: ПроЧерк, region: Черкаська, url: 'https://procherk.info/rss/'}
+- {kind: rss, name: Південь сьогодні, region: Одеська, url: 'https://yug.today/feed/'}
+- {kind: rss, name: ПІК, region: Івано-Франківська, url: 'https://pik.net.ua/feed/'}
+- {kind: rss, name: ПІКА, region: національне, url: 'https://pika.net.ua/feed/'}
+- {kind: rss, name: Р.І.О, url: 'https://rionews.com.ua/rss_rionews.xml'}
+- {kind: rss, name: Радіо «Накипіло», region: Харківська, url: 'https://radio.nakypilo.ua/feed/'}
+- {kind: rss, name: Радіо Хартія, region: Харківська, url: 'https://radiokhartia.com/feed/'}
+- {kind: rss, name: РБК-Україна, region: національне, url: 'https://www.rbc.ua/static/rss/styler.rus.rss.xml'}
+- {kind: rss, name: РБК-Україна, region: національне, url: 'https://wave.rbc.ua/static/wave/rss/wave.rus.rss.xml'}
+- {kind: rss, name: Реал, url: 'https://real-vin.com/feed/'}
+- {kind: rss, name: Реальна газета, region: Луганська, url: 'https://realgazeta.com.ua/news-archive/rss/'}
+- {kind: rss, name: Реально, region: Тернопільська, url: 'https://realno.net/feed/'}
+- {kind: rss, name: Репортер, region: Івано-Франківська, url: 'https://report.if.ua/feed/'}
+- {kind: rss, name: РЕПОРТЕР, region: Запорізька, url: 'https://zp.reporter.ua/rss/'}
+- {kind: rss, name: Реформа енергетики, region: національне, url: 'https://reform.energy/feed/'}
+- {kind: rss, name: Решетилівщина.UA, region: Полтавська, url: 'https://resh.news/rss'}
+- {kind: sitemap, name: РИА Мелітополь, region: Запорізька, url: 'https://ria-m.tv/sitemapnews.xml'}
+- {kind: rss, name: Рубрика, region: національне, url: 'https://rubryka.com/feed/'}
+- {kind: rss, name: Рудана, region: Дніпропетровська, url: 'https://rudana.com.ua/rss.xml'}
+- {kind: rss, name: Рівне 1, region: Рівненська, url: 'https://rivne1.tv/rss/'}
+- {kind: rss, name: Рівне Post, region: Рівненська, url: 'https://rivnepost.rv.ua/feed/'}
+- {kind: rss, name: Рівне Медіа, region: Рівненська, url: 'https://rivne.media/feed/'}
+- {kind: rss, name: Рівненські новини, region: Рівненська, url: 'https://www.rivnenews.com.ua/feed/'}
+- {kind: rss, name: Рідна, region: національне, url: 'https://ridna.ua/feed/'}
+- {kind: rss, name: Рідний Київ, region: Київ, url: 'https://kyiv.ridna.ua/feed/'}
+- {kind: rss, name: Сайт Авдіївки 06236.com.ua, region: Донецька, url: 'https://www.06236.com.ua/rss'}
+- {kind: rss, name: Сайт Бахмута 06274.com.ua, region: Донецька, url: 'https://www.06274.com.ua/rss'}
+- {kind: rss, name: Сайт Бердянська 06153.com.ua, region: Запорізька, url: 'https://www.06153.com.ua/rss'}
+- {kind: rss, name: Сайт Білої Церкви 04563.com.ua, region: Київська, url: 'https://www.04563.com.ua/rss'}
+- {kind: rss, name: Сайт Вишневого та Боярки 04598.com.ua, region: Київська, url: 'https://www.04598.com.ua/rss'}
+- {kind: rss, name: Сайт Вознесенська 05134.com.ua, region: Миколаївська, url: 'https://www.05134.com.ua/rss'}
+- {kind: rss, name: Сайт Вінниці 0432.ua, region: Вінницька, url: 'https://www.0432.ua/rss'}
+- {kind: rss, name: Сайт Дергачів 05763.com.ua, region: Харківська, url: 'https://www.05763.com.ua/rss'}
+- {kind: rss, name: Сайт Дніпра 056.ua, region: Дніпропетровська, url: 'https://www.056.ua/rss'}
+- {kind: rss, name: Сайт Дрогобича 03244.com.ua, region: Львівська, url: 'https://www.03244.com.ua/rss'}
+- {kind: rss, name: Сайт Дружківки 06267.com.ua, region: Донецька, url: 'https://www.06267.com.ua/rss'}
+- {kind: rss, name: Сайт Житомира 0412.ua, region: Житомирська, url: 'https://www.0412.ua/rss'}
+- {kind: rss, name: Сайт Звягеля 04141.com.ua, region: Житомирська, url: 'https://www.04141.com.ua/rss'}
+- {kind: rss, name: Сайт Конотопа 05447.com.ua, region: Сумська, url: 'https://www.05447.com.ua/rss'}
+- {kind: rss, name: Сайт Костянтинівки 06272.com.ua, region: Донецька, url: 'https://www.06272.com.ua/rss'}
+- {kind: rss, name: Сайт Кременчука 05366.com.ua, region: Полтавська, url: 'https://www.05366.com.ua/rss'}
+- {kind: rss, name: Сайт Кривого Рогу 0564.ua, region: Дніпропетровська, url: 'https://www.0564.ua/rss'}
+- {kind: rss, name: Сайт Кропивницького 0522.ua, region: Кіровоградська, url: 'https://www.0522.ua/rss'}
+- {kind: rss, name: Сайт Курахового і Мар'їнки 06278.com.ua, region: Донецька, url: 'https://www.06278.com.ua/rss'}
+- {kind: rss, name: Сайт Лозової 05745.com.ua, region: Харківська, url: 'https://www.05745.com.ua/rss'}
+- {kind: rss, name: Сайт Лубен 05361.com.ua, region: Полтавська, url: 'https://www.05361.com.ua/rss'}
+- {kind: rss, name: Сайт Луганська 0642.ua, region: Луганська, url: 'https://www.0642.ua/rss'}
+- {kind: rss, name: Сайт Луцька 0332.ua, region: Волинська, url: 'https://www.0332.ua/rss'}
+- {kind: rss, name: Сайт Львова 032.ua, region: Львівська, url: 'https://www.032.ua/rss'}
+- {kind: rss, name: Сайт Мелітополя 0619.com.ua, region: Запорізька, url: 'https://www.0619.com.ua/rss'}
+- {kind: rss, name: Сайт Миколаєва 0512.com.ua, region: Миколаївська, url: 'https://www.0512.com.ua/rss'}
+- {kind: rss, name: Сайт міста Харкова 057.ua, region: Харківська, url: 'https://www.057.ua/rss'}
+- {kind: rss, name: Сайт міста Чернівці 0372, region: Чернівецька, url: 'https://www.0372.ua/rss'}
+- {kind: rss, name: Сайт Новогродівки та Селидового 06237.com.ua, region: Донецька, url: 'https://www.06237.com.ua/rss/'}
+- {kind: rss, name: Сайт Нікополя 0566.com.ua, region: Дніпропетровська, url: 'https://www.0566.com.ua/rss'}
+- {kind: rss, name: Сайт Обухова 04572.com.ua, region: Київська, url: 'https://www.04572.com.ua/rss.xml'}
+- {kind: rss, name: Сайт Одеси 048.ua, region: Одеська, url: 'https://www.048.ua/rss'}
+- {kind: rss, name: Сайт Покровська і Мирнограда 06239.com.ua, region: Донецька, url: 'https://www.06239.com.ua/rss'}
+- {kind: rss, name: Сайт Полтави 0532.ua, region: Полтавська, url: 'https://www.0532.ua/rss'}
+- {kind: rss, name: Сайт Прилук 04637.com.ua, region: Чернігівська, url: 'https://www.04637.com.ua/rss'}
+- {kind: rss, name: Сайт Приморська 06137.com.ua, region: Запорізька, url: 'https://www.06137.com.ua/rss'}
+- {kind: rss, name: Сайт Рівного 0362.ua, region: Рівненська, url: 'https://www.0362.ua/rss'}
+- {kind: rss, name: Сайт Самара (Новомосковськ) 0569.com.ua, region: Дніпропетровська, url: 'https://www.0569.com.ua/rss'}
+- {kind: rss, name: Сайт Скадовська 05537.com.ua, region: Херсонська, url: 'https://www.05537.com.ua/rss'}
+- {kind: rss, name: Сайт Сум 0542.ua, region: Сумська, url: 'https://www.0542.ua/rss'}
+- {kind: rss, name: Сайт Сєвєродонецька 06452.com.ua, region: Луганська, url: 'https://www.06452.com.ua/rss'}
+- {kind: rss, name: Сайт Таращі 04566.com.ua, region: Київська, url: 'https://www.04566.com.ua/rss'}
+- {kind: rss, name: Сайт Тернополя 0352.ua, region: Тернопільська, url: 'https://www.0352.ua/rss'}
+- {kind: rss, name: Сайт Токмака 06178.com.ua, region: Запорізька, url: 'https://www.06178.com.ua/rss/'}
+- {kind: rss, name: Сайт Трускавця 03247.com.ua, region: Львівська, url: 'https://www.03247.com.ua/rss'}
+- {kind: rss, name: Сайт Ужгорода 0312.ua, region: Закарпатська, url: 'https://www.0312.ua/rss'}
+- {kind: rss, name: Сайт Херсона 0552.ua, region: Херсонська, url: 'https://www.0552.ua/rss'}
+- {kind: rss, name: Сайт Хмельницького 0382.ua, region: Хмельницька, url: 'https://www.0382.ua/rss'}
+- {kind: rss, name: Сайт Черкас 0472.ua, region: Черкаська, url: 'https://www.0472.ua/rss'}
+- {kind: rss, name: Сайт Чорноморська 04868.com.ua, region: Одеська, url: 'https://www.04868.com.ua/rss'}
+- {kind: rss, name: Сайт Южноукраїнська 05136.com.ua, region: Миколаївська, url: 'https://www.05136.com.ua/rss'}
+- {kind: rss, name: Сайт Єнакієвого 06252.com.ua, region: Донецька, url: 'https://www.06252.com.ua/rss'}
+- {kind: rss, name: Сайт Івано-Франківська 0342.ua, region: Івано-Франківська, url: 'https://www.0342.ua/rss'}
+- {kind: rss, name: Сайт Ірпеня 04597.com.ua, region: Київська, url: 'https://www.04597.com.ua/rss'}
+- {kind: rss, name: Сватове.City, region: Луганська, url: 'https://svatove.city/rss'}
+- {kind: rss, name: Свеса.Online, region: Сумська, url: 'https://svesa.online/feed'}
+- {kind: rss, name: Середина-Буда.City, region: Сумська, url: 'https://buda.city/?feed=rss2'}
+- {kind: rss, name: Сила правди, region: Волинська, url: 'https://sylapravdy.com/feed/'}
+- {kind: rss, name: Славута.City, region: Хмельницька, url: 'https://slavuta.city/rss'}
+- {kind: rss, name: Слобідський край, region: Харківська, url: 'https://www.slk.kh.ua/rss.xml'}
+- {kind: rss, name: Слов'янські Відомості, region: Донецька, url: 'https://slavinfo.dn.ua/feed/'}
+- {kind: rss, name: Слово правди, region: Волинська, url: 'https://slovopravdy.com.ua/feed/'}
+- {kind: rss, name: Слово і діло, region: національне, url: 'https://www.slovoidilo.ua/rss.xml'}
+- {kind: rss, name: Слідство.Інфо, region: національне, url: 'https://www.slidstvo.info/feed/'}
+- {kind: rss, name: Соцпортал, region: національне, url: 'https://socportal.info/feed/'}
+- {kind: rss, name: Спорт 24, region: національне, url: 'https://sport24.ua/resources/xml/rss/all/rss-all-uk.xml'}
+- {kind: rss, name: СПОРТ-ЕКСПРЕС, url: 'https://sport-express.ua/rss.xml'}
+- {kind: rss, name: Спортивні новини від Sportanalytic.com, url: 'https://sportanalytic.com/rss.xml'}
+- {kind: rss, name: 'Спільне: журнал соціальної критики', url: 'https://commons.com.ua/uk/feed/'}
+- {kind: rss, name: Старокостянтинів.City, region: Хмельницька, url: 'https://starkon.city/rss'}
+- {kind: rss, name: Столиця NEWS, region: Київ, url: 'https://www.stolica.news/feed'}
+- {kind: rss, name: Столичные новости, url: 'https://cn.com.ua/feed/'}
+- {kind: sitemap, name: СтопКор, region: Київ, url: 'https://life.stopcor.org/sitemap/news-last-24hours.xml'}
+- {kind: sitemap, name: СтопКор, url: 'https://www.stopcor.org/sitemap/news-last-24hours.xml'}
+- {kind: rss, name: Субота, region: Житомирська, url: 'https://subota.online/feed/'}
+- {kind: rss, name: Сумський інформаційний портал, region: Сумська, url: 'https://city.sumy.ua/feed/'}
+- {kind: rss, name: Сумські Дебати, region: Сумська, url: 'https://debaty.sumy.ua/feed/'}
+- {kind: rss, name: Суспільний кореспондент, region: Чернігівська, url: 'https://www.sknews.net/feed/'}
+- {kind: rss, name: Сфера-ТВ, region: Рівненська, url: 'https://sfera-tv.com.ua/rss/'}
+- {kind: rss, name: Східний Варіант, region: Донецька, url: 'https://v-variant.com.ua/rss/'}
+- {kind: rss, name: Сігма, url: 'https://sigmatv.com.ua/feed/'}
+- {kind: rss, name: Сільський Господар, region: Тернопільська, url: 'https://hospodar.ua/rss'}
+- {kind: rss, name: СічНьюз, region: національне, url: 'https://sichnews.ua/feed/'}
+- {kind: rss, name: Твоє місто, region: Львівська, url: 'https://tvoemisto.tv/rss.xml'}
+- {kind: rss, name: Тексти, region: національне, url: 'https://texty.org.ua/feed.xml'}
+- {kind: rss, name: Телекомпанія «Орбіта», region: Донецька, url: 'http://orbita.dn.ua/feed'}
+- {kind: rss, name: Телерадіокомпанія РАІ, url: 'https://rai.ua/feed/'}
+- {kind: rss, name: Тернопільська Липа, region: Тернопільська, url: 'https://lypa.com.ua/feed'}
+- {kind: rss, name: ТИЖДЕНЬ, region: Сумська, url: 'https://ntgazeta.com.ua/rss.xml'}
+- {kind: rss, name: ТопЖир, region: національне, url: 'https://topgir.com.ua/feed/'}
+- {kind: rss, name: Точка Сходу, region: Луганська, url: 'https://cxid.media/feed/'}
+- {kind: rss, name: Трибуна, region: Київська, url: 'https://brovary.net.ua/feed/'}
+- {kind: rss, name: Трибуна.Суми, region: Сумська, url: 'https://trybuna.sumy.ua/feed/'}
+- {kind: rss, name: ТРК ВІККА, region: Черкаська, url: 'https://www.vikka.ua/feed/'}
+- {kind: rss, name: ТРК Ільдана, region: Черкаська, url: 'https://ildana.tv/rss/'}
+- {kind: rss, name: ТСН Київ, region: Київ, url: 'https://kyiv.tsn.ua/rss/'}
+- {kind: rss, name: ТСН Львів, region: Львівська, url: 'https://lviv.tsn.ua/rss/'}
+- {kind: rss, name: Тульчин Онлайн, region: Вінницька, url: 'https://tulchin.online/feed/'}
+- {kind: rss, name: Украина-Центр, url: 'https://uc.kr.ua/feed/'}
+- {kind: rss, name: Український кризовий медіа-центр, url: 'https://uacrisis.org/uk/feed'}
+- {kind: rss, name: Український медичний часопис, region: національне, url: 'https://umj.com.ua/feed/'}
+- {kind: rss, name: Український тиждень, region: національне, url: 'https://tyzhden.ua/feed/'}
+- {kind: rss, name: УНН, region: національне, url: 'https://unn.ua/rss/news_uk.xml'}
+- {kind: rss, name: УНІАН, region: національне, url: 'https://www.unian.net/feed/'}
+- {kind: rss, name: УНІАН, region: національне, url: 'https://www.unian.ua/feed/'}
+- {kind: rss, name: УНІАН EN, region: національне, url: 'https://rss.unian.info/rss/article.rss'}
+- {kind: rss, name: ФАКТ, region: Запорізька, url: 'https://fact-news.com.ua/feed/'}
+- {kind: rss, name: Факти ICTV, region: національне, url: 'https://fakty.com.ua/feed/'}
+- {kind: rss, name: Фарватер.Схід, region: Луганська, url: 'https://farvatermedia.com/feed/'}
+- {kind: rss, name: ФастівNews.City, region: Київська, url: 'https://fastivnews.city/rss'}
+- {kind: rss, name: Формат, region: Кіровоградська, url: 'https://format.kr.ua/feed/'}
+- {kind: rss, name: Франківчани, region: Івано-Франківська, url: 'https://frankivchany.if.ua/feed/'}
+- {kind: rss, name: Харків Times, region: Харківська, url: 'https://times.kharkiv.ua/feed/'}
+- {kind: rss, name: Херсон Онлайн, region: Херсонська, url: 'https://khersonline.net/feed/'}
+- {kind: sitemap, name: Херсон-Медіа, region: Херсонська, url: 'https://kherson.media/news-sitemap.xml'}
+- {kind: rss, name: ХМ-ІНСАЙД, region: Хмельницька, url: 'https://www.xm-inside.com/feed/'}
+- {kind: rss, name: Хмарочос, region: Київ, url: 'https://hmarochos.kiev.ua/feed/'}
+- {kind: rss, name: Хмільник Онлайн, region: Вінницька, url: 'https://khmilnyk.online/feed/'}
+- {kind: rss, name: Хронікерс, url: 'https://hronikers.com/feed/'}
+- {kind: rss, name: Хроніки прикордоння, region: Сумська, url: 'https://hlukhiv.media/feed/'}
+- {kind: rss, name: Хутір.news, region: Сумська, url: 'https://hutir.news/feed/'}
+- {kind: rss, name: Хіт FM, region: національне, url: 'https://www.hitfm.ua/podcast/podcast_ranok.xml'}
+- {kind: rss, name: Центр журналистских расследований, url: 'https://investigator.org.ua/feed/'}
+- {kind: rss, name: Центр новин, region: Київ, url: 'https://www.centernews.com.ua/?feed=rss2'}
+- {kind: rss, name: Центр публічних розслідувань, region: Одеська, url: 'https://cpi.org.ua/rss/'}
+- {kind: rss, name: Цукр, region: Сумська, url: 'https://cukr.city/feed/'}
+- {kind: rss, name: Час Дій, region: Рівненська, url: 'https://chasdiy.org/feed/'}
+- {kind: rss, name: Час Дій, region: національне, url: 'https://chasdiy.org/feed/'}
+- {kind: rss, name: Час Чернігівський, region: Чернігівська, url: 'https://cntime.cn.ua/rss.xml'}
+- {kind: rss, name: ЧЕЛАЙН, region: Чернігівська, url: 'https://cheline.com.ua/feed'}
+- {kind: rss, name: Черкаська інформаційна платформа, region: Черкаська, url: 'https://chip-info.com.ua/feed/'}
+- {kind: rss, name: Чернівецький промінь, region: Чернівецька, url: 'https://promin.cv.ua/rss.xml'}
+- {kind: rss, name: Чернівці 24, region: Чернівецька, url: 'https://24.cv.ua/feed/'}
+- {kind: rss, name: Чернігівський портал новин Chernihiv Today, url: 'https://chernihiv.today/feed/'}
+- {kind: rss, name: Читомо, region: національне, url: 'https://chytomo.com/feed/'}
+- {kind: rss, name: Чортків.City, region: Тернопільська, url: 'https://chortkiv.city/rss'}
+- {kind: rss, name: Шелтер, region: національне, url: 'https://shelter.in.ua/rss.xml'}
+- {kind: rss, name: Шостка инфо, region: Сумська, url: 'https://shostka.info/feed/'}
+- {kind: rss, name: Шполяночка, region: Черкаська, url: 'https://shpolyanochka.com.ua/feed/'}
+- {kind: rss, name: Штаб.info, region: національне, url: 'https://shtab.info/feed/'}
+- {kind: rss, name: Щотижневик Аптека, region: національне, url: 'https://www.apteka.ua/feed'}
+- {kind: rss, name: ЮРЛІГА, url: 'https://jurliga.ligazakon.net/rss/'}
+- {kind: rss, name: Ямпіль.INFO, region: Сумська, url: 'https://www.yampil.info/feed'}
+- {kind: rss, name: Є, region: Хмельницька, url: 'https://ye.ua/rss/news.xml'}
+- {kind: rss, name: ІА Контекст-Причорномор'я, region: Одеська, url: 'https://prichernomorie.com.ua/feed/index.xml'}
+- {kind: rss, name: Івано-Франківськ та область, region: Івано-Франківська, url: 'https://ifcity.com.ua/feed/'}
+- {kind: rss, name: Індустріальне Запоріжжя, region: Запорізька, url: 'https://iz.com.ua/feed/'}
+- {kind: rss, name: Інтернет-видання Коло. Останні новини Полтави та Полтавщини, url: 'https://kolo.news/rss/'}
+- {kind: rss, name: Інформатор, region: національне, url: 'https://informator.ua/ua/rss/'}
+- {kind: rss, name: Інформатор Дніпро, region: Дніпропетровська, url: 'https://dp.informator.ua/ua/rss/'}
+- {kind: rss, name: Інформатор Калуш, region: Івано-Франківська, url: 'https://kalush.informator.ua/feed/'}
+- {kind: rss, name: Інформатор Київ, region: Київ, url: 'https://kiev.informator.ua/ua/rss/'}
+- {kind: rss, name: Інформатор Коломия, region: Івано-Франківська, url: 'https://kl.informator.ua/ua/rss/'}
+- {kind: rss, name: Інформатор Кривий Ріг, region: Дніпропетровська, url: 'https://kr.informator.ua/feed/'}
+- {kind: rss, name: Інформатор Нікополь, region: Дніпропетровська, url: 'https://nikopol.informator.ua/feed/'}
+- {kind: rss, name: Інформатор Франківськ, region: Івано-Франківська, url: 'https://if.informator.ua/feed/'}
+- {kind: rss, name: ІНФОРМАЦІЙНИЙ ПОРТАЛ КАЛУША, region: Івано-Франківська, url: 'https://kalush.info/feed'}
+- {kind: rss, name: Інформаційний потік, region: Рівненська, url: 'https://www.infopotik.com.ua/feed/'}
+- {kind: rss, name: Інше ТВ, region: Миколаївська, url: 'https://inshe.tv/feed/'}
+- {kind: rss, name: Ірпінський вісник, url: 'https://visnyk-irpin.com.ua/feed/rss/'}
+- {kind: rss, name: Ірта-fax, region: Луганська, url: 'https://irtafax.com/feed/'}
+- {kind: rss, name: Історична правда, region: національне, url: 'https://www.istpravda.com.ua/rss/'}
+- {kind: rss, name: Ґрати, region: національне, url: 'https://graty.me/rss/all'}

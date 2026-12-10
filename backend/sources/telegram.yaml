@@ -15,3 +15,531 @@
 - {name: LIGA.net, url: liganet}
 - {name: Мінфін, url: minfin_com_ua}
 - {name: Новинарня, url: novynarnia}
+# Каталог 2026-12-10: перевірені канали (≥1000 підписників, активні, українською)
+- {name: "Труха⚡️Україна", url: truexanewsua}
+- {name: "Times of Ukraine: Новини | Україна", url: times_ukraina}
+- {name: "Реальний Київ | Украина", url: kievreal1}
+- {name: "Реальна Війна | Україна | Новини", url: voynareal}
+- {name: "Україна Online: Новини | Політика", url: uaonlii}
+- {name: "УС: Україна, новини, політика, війна", url: u_now}
+- {name: "Телеграмна служба новин - Україна", url: tgsn_ua}
+- {name: "Труха⚡️Київ", url: truexakyiv}
+- {name: "monitor", url: war_monitor}
+- {name: "STERNENKO", url: ssternenko}
+- {name: "Бавовна", url: ukrbavovna}
+- {name: "ТСН новини / ТСН.ua", url: tch_channel}
+- {name: "ППО - News🇺🇦Новини", url: ppo_novunu_ukraine}
+- {name: "ОГо!", url: ogomono}
+- {name: "МАДЯР🇺🇦", url: robert_magyar}
+- {name: "Лебидло", url: lebigaa}
+- {name: "ДТЕК - офіційний канал", url: dtek_ua}
+- {name: "🔊⚠️єРадар | Повітряна тривога | Ракетна небезпека", url: eradarrua}
+- {name: "Ukraine NOW", url: ukrainenow}
+- {name: "Оперативний ЗСУ", url: operativnozsu}
+- {name: "Оповіщення ЦЗ", url: dczloda}
+- {name: "Exilenova+", url: exilenova_plus}
+- {name: "ЦАПЛІЄНКО_UKRAINE FIGHTS", url: tsaplienko}
+- {name: "Івано-Франківськ 24/7📱", url: blacklist2477}
+- {name: "Третій армійський корпус", url: ab3army}
+- {name: "Датаборд", url: databord}
+- {name: "Укрзалізниця", url: ukrzalinfo}
+- {name: "БДСН | Війна 2025 | Новини 🇺🇦", url: bdsn_novyny}
+- {name: "АТ \"Миколаївобленерго\"", url: mk_energy_ua}
+- {name: "Головне управління розвідки МО України", url: diukraine}
+- {name: "ГОНЧАРЕНКО", url: oleksiihoncharenko}
+- {name: "24 Канал | Новини України", url: channel24_ua}
+- {name: "Сергій Ягодзінський", url: sophist_ua}
+- {name: "FEDOROV", url: zedigital}
+- {name: "Суспільне Чернігів", url: suspilnechernihiv}
+- {name: "Львівобленерго💡Новини", url: lvivoblenergo}
+- {name: "Цензор.НЕТ | Новини України та світу, війна та аналітика", url: censor_net}
+- {name: "Absolution Leaks 🇪🇺", url: absolutionleaks}
+- {name: "АТ \"Черкасиобленерго\"", url: pat_cherkasyoblenergo}
+- {name: "⚔️БРАТЧУК", url: bratchuk_sergey}
+- {name: "Скринька Пандори", url: pandoras_box_ua}
+- {name: "ҐРУНТ", url: gruntmedia}
+- {name: "Стугна", url: publicreservestugna}
+- {name: "Суспільне Суми", url: suspilnesumy}
+- {name: "Типовий Краматорськ", url: kramatorsk_news}
+- {name: "Сили Спеціальних Операцій ЗС України", url: ukr_sof}
+- {name: "Львів Сьогодні", url: lviv_city}
+- {name: "Львів Сьогодні", url: lviv_svitlo}
+- {name: "ProKyiv", url: prokyiv_media}
+- {name: "InformNapalm", url: informnapalm}
+- {name: "Дія", url: diia_gov}
+- {name: "Останній Капіталіст ✙", url: ostanniycapitalist}
+- {name: "Спортивна назва", url: sportvukr}
+- {name: "Телебачення Торонто", url: torontotv}
+- {name: "PVP.POLTAVA", url: poltava_pvp}
+- {name: "Підслухано Одеса Новини | Подслушано Одесса Новости", url: odessa_hello}
+- {name: "Радіо Свобода", url: svoboda_radio}
+- {name: "Залізний нардеп", url: yzheleznyak}
+- {name: "Регіоналіті", url: regionality}
+- {name: "Укренерго", url: ukrenergo}
+- {name: "Шрайк Ньюс", url: shrikenews}
+- {name: "Binance Новини", url: binance_ua_official}
+- {name: "Верховна Рада України", url: verkhovnaradaukrainy}
+- {name: "Ukraine context | UC", url: ukraine_context}
+- {name: "Андрій Садовий", url: andriysadovyi}
+- {name: "Wall Street по-українськи", url: wallstreetukr}
+- {name: "РБК-Україна", url: rbc_ua_news}
+- {name: "Мілітарний", url: milinua}
+- {name: "Вінницька міська рада", url: vmroficial}
+- {name: "Богдан Кротевич", url: ein_fruhling_2}
+- {name: "КіберБорошно | CyberBoroshno", url: kiber_boroshno}
+- {name: "Око Гора ✙ Новости и аналитика", url: oko_gora}
+- {name: "Портников", url: portnikov}
+- {name: "🇺🇦 Віталій Дяківнич | Полтавська ОВА", url: poltavskaova}
+- {name: "PEKHNO🇺🇦", url: pekhno_news}
+- {name: "Генеральний штаб ЗСУ", url: generalstaffzsu}
+- {name: "Сєнкевич Online", url: senkevichonline}
+- {name: "DroneBomber✙", url: dronebomber}
+- {name: "Obozrevatel.ua", url: uaobozrevatel}
+- {name: "🇺🇦 Андрій Райкович/ Кіровоградська ОДА (ОВА)", url: kirovogradskaoda}
+- {name: "UKRAINIAN MILITANT", url: ukrainian_militant}
+- {name: "Tkach", url: teletkach}
+- {name: "Піхотинець Хижак🦅🇺🇦", url: lost_generation_88}
+- {name: "Bihus.Info", url: bihusinfo}
+- {name: "Тарас Григорович повідомляє", url: tgp_news}
+- {name: "АТ ''СУМИОБЛЕНЕРГО''💡", url: sumyenergo}
+- {name: "ZN.UA (Дзеркало тижня / Зеркало недели): новини України та світу, аналітика, інтерв'ю | Війна", url: znua_live}
+- {name: "VARTA1 Львів Львівщина", url: varta1}
+- {name: "Факти ICTV", url: fakty_ictv}
+- {name: "✙Resurgam✙", url: resurgammmm}
+- {name: "Суспільне Полтава", url: suspilnepoltava}
+- {name: "Кирило Буданов", url: kyrylo_budanov_official}
+- {name: "Molfar про OSINT", url: molfar_global}
+- {name: "Позивний Каппа", url: kappahimera}
+- {name: "🇺🇦 Іван Федоров | Рада Оборони Запорізької обл.", url: ivan_fedorov_zp}
+- {name: "Forbes Ukraine", url: forbes_ukraine_official}
+- {name: "Данило Гетманцев", url: getmantsevdanil}
+- {name: "Новини Еспресо.TV", url: espresotb}
+- {name: "In Factum", url: in_factum}
+- {name: "Dnipro Osint ⟨ Гарбуз ⟩", url: dniproofficial}
+- {name: "МикВісті", url: nikvesti}
+- {name: "АТ \"Чернігівобленерго\"", url: chernigivoblenergo}
+- {name: "Nord Division", url: norddivision11}
+- {name: "Ростислав Кравець", url: rkravetsua}
+- {name: "3-тя окрема штурмова бригада", url: ab3brigade}
+- {name: "Краматорский пишет", url: kramatorskiy_pishet}
+- {name: "SPRAVDI", url: spravdi}
+- {name: "Олександр Вілкул", url: vilkul}
+- {name: "Соняшник🦅", url: soniah_hub}
+- {name: "CGT", url: cgt_org}
+- {name: "А що сьогодні? - Календар, події, свята, цікаві факти", url: calendarday}
+- {name: "Координаційний штаб з питань поводження з військовополоненими", url: koord_shtab}
+- {name: "Мінцифра", url: mintsyfra}
+- {name: "🇺🇦Олег Кіпер/Одеська ОДА (ОВА)", url: odeskaoda}
+- {name: "Українська Волонтерська Служба", url: volunteercountry}
+- {name: "Ціна держави", url: costukraine}
+- {name: "МОЗ України", url: mozofficial}
+- {name: "КУРС: новини Івано-Франківська і Прикарпаття", url: kurs_if}
+- {name: "✙SLON FM✙", url: slonfmua}
+- {name: "D7 NEWS | Демократична Сокира", url: d7_channel}
+- {name: "Надя Дорофєєва", url: thisisdorofeeva}
+- {name: "Георгій Решетілов | Миколаївська ОВА", url: mykolaiv_ova}
+- {name: "ФК «Динамо» Київ", url: dynamokyiv}
+- {name: "Руслан Осипенко / Чернівецька ОВА", url: chernivetskaoda}
+- {name: "Суспільне Запоріжжя", url: suspilnezaporizhzhya}
+- {name: "110 ОМБр", url: ombr_110}
+- {name: "Суспільне Спорт", url: sportsuspilne}
+- {name: "Бригада \"ХИЖАК\" при Департаменті патрульної поліції.", url: khyzhak_brigade}
+- {name: "OsintFlow ✙", url: osintflow}
+- {name: "Андрющенко Time", url: andriyshtime}
+- {name: "Цифрові в'єтнамки", url: tsyfrovi_vietnamky}
+- {name: "Краматорськ 24", url: kramatorsk24_news}
+- {name: "SOKOLOVA", url: ianina_sokolova}
+- {name: "Exile+", url: exile_plus}
+- {name: "Kyiv City Express", url: kyiv_city_express}
+- {name: "НІП «Тиск»", url: tysknip}
+- {name: "ФК Карпати Львів", url: fc_karpaty_lviv}
+- {name: "Центр протидії корупції_", url: fuckcorruption}
+- {name: "Букви. Війна. Україна", url: bykvu}
+- {name: "Ооо нейромережеве🐱", url: oooneuro}
+- {name: "політ технолога ✙ ▵", url: yaroslavivval}
+- {name: "Сумська обласна військова адміністрація", url: sumy_news_oda}
+- {name: "WAS. Популярна Історія", url: wasmedia_ua}
+- {name: "Гончаренко центри. Освіта та волонтерство", url: goncharenkocentre}
+- {name: "УП. Кляті питання", url: ukr_pravda}
+- {name: "Марʼяна Безугла", url: marybezuhla}
+- {name: "Соціально-Побутовий Журнал «Водограй»", url: mag_vodogray}
+- {name: "Той самий Кухарчук", url: slipiockua}
+- {name: "18000 | Шо там у Черкасах?", url: shotam18000}
+- {name: "🇺🇦 Роман Романюк/ Волинська ОДА (ОВА)", url: volynskaoda}
+- {name: "Повернись живим", url: savelifeua}
+- {name: "ГЛАВКОМ НОВИНИ / glavcom.ua", url: glavcomua}
+- {name: "Спільнота Стерненка", url: sternenkofund}
+- {name: "Фонтан за мільйон Полтава", url: fontan1000000}
+- {name: "✙ Хамелеон", url: xameleon_ua}
+- {name: "Пхеньянська Правда🇺🇦", url: asian_ukraine}
+- {name: "SIGNUM", url: umftteam}
+- {name: "Маріуполь.Спротив 🤫", url: mrplsprotyv}
+- {name: "Суспільне Дніпро", url: suspilnednipro}
+- {name: "Голос Майора ✙", url: voice_of_major}
+- {name: "Викривач", url: investigation_hub}
+- {name: "МОСТ: ХЕРСОН", url: mostks}
+- {name: "Державне бюро розслідувань", url: dbrgovua}
+- {name: "БРОНІК", url: sbronik}
+- {name: "🇺🇦 Львівська обласна військова адміністрація", url: people_of_action}
+- {name: "Микола Калашник", url: mykola_kalashnyk}
+- {name: "24 ОМБр імені короля Данила", url: official24ombr}
+- {name: "Третя світова🪫", url: third_svitova}
+- {name: "База: Дніпро та область", url: bazadnipro}
+- {name: "Телеграф 🇺🇦 Новини України", url: telegraf_ua_channel}
+- {name: "СНІДАНОК ХИМЕРИ", url: khymera_snidanok}
+- {name: "🇺🇦Онищук Світлана / Івано-Франківська ОДА (ОВА)", url: onyshchuksvitlana}
+- {name: "Енергоатом 🇺🇦", url: energoatom_ua}
+- {name: "Командування Повітряних Сил", url: comafua}
+- {name: "ДрукАрмія", url: drukarmy}
+- {name: "Консул про ідеологію ꑭ", url: acrains}
+- {name: "Vae Victis 🇺🇦✙", url: adbestias}
+- {name: "🇺🇦Херcонська ОДА (ОВА)", url: khersonskaoda}
+- {name: "NaftogazUA", url: naftogazua}
+- {name: "Mortis Æterna / Департамент пасивних заходів", url: mortisaeterna}
+- {name: "Записки пасквілянта", url: volodymyrboyko}
+- {name: "🇺🇦Тернопільська ОДА (ОВА)", url: ternopilskaoda}
+- {name: "БОМБАРДИР💣", url: bombardyr_ua}
+- {name: "Підслухано в поліції", url: podslyshenopolice}
+- {name: "Корчинський", url: korchynskiy}
+- {name: "Новосилецький на дивані", url: novosyleckij_tg}
+- {name: "🇺🇦Сергій Тюрін, голова Хмельницької ОДА (ОВА)", url: khmelnytskaoda}
+- {name: "Полтавщина", url: poltava_to}
+- {name: "Фокус: новини, аналітика, статті", url: fastfocus}
+- {name: "СУСПІЛЬНЕ КУЛЬТУРА", url: suspilne_culture}
+- {name: "PMG.ua | Новини", url: pmg_ua}
+- {name: "СКЕЛЯ 425", url: skala425}
+- {name: "Олександр Коваль / Рівненська ОДА", url: oleksandrkoval_rv}
+- {name: "45 окрема артилерійська бригада ЗСУ", url: zsu45oabr}
+- {name: "МОНограм", url: uamonogram}
+- {name: "Odesa.online – новини Одеси", url: odessa_online}
+- {name: "Texty.org.ua", url: textyorgua}
+- {name: "Ми готові. Полтава", url: my_gotovi_poltava}
+- {name: "Про Київ - Новини, Події, Афіша", url: prokyivnews}
+- {name: "Тимур Ткаченко 🇺🇦", url: tkachenkotymur}
+- {name: "Capitalist Invest", url: capitalistinvest}
+- {name: "Прокудін Олександр - Офіційна сторінка", url: olexandrprokudin}
+- {name: "Old School ✙", url: oldschoolpravda}
+- {name: "ꑭ ᴠᴀʟʜöʟʟ ✙", url: vallholl}
+- {name: "Схеми", url: cxemu}
+- {name: "🇺🇦 Міністерство з відновлення, інфраструктури та транспорту України", url: mininfraua}
+- {name: "Мінсоцполітики", url: minsocua}
+- {name: "Українська естетика", url: aesthetic_ua}
+- {name: "Хмарочос 🚲 🚎 🏛 🌳 🤔", url: hmarochos}
+- {name: "Радар Херсон", url: radarkherson}
+- {name: "КОРПУС ХАРТІЯ", url: khartiia}
+- {name: "Шабунін", url: vitaliyshabunin}
+- {name: "🇺🇦Олексій ХАРЧЕНКО Луганська ОВА/OFFICIAL🇺🇦", url: luhanskavtsa}
+- {name: "ПолітБавовна", url: politbavovna}
+- {name: "North Side Group", url: nsdviz}
+- {name: "DC8044 F33d", url: dc8044_info}
+- {name: "ZAXID.NET", url: zaxidnet}
+- {name: "🇺🇦 Наталя Заболотна / Вінницька ОВА", url: nataliazabolotna_vinoda}
+- {name: "Nachtigall", url: solovei_ihor}
+- {name: "LVIV.MEDIA", url: lvivmedia}
+- {name: "1-й механізований батальйон 3 ОШБр", url: firstmehbat}
+- {name: "Юлія Кирієнко", url: kyriienko_press}
+- {name: "Troublemakers & Ultras Action", url: troublemakersukraine}
+- {name: "UNITED24", url: u24_gov_ua}
+- {name: "ADASTRA ✨", url: ad_astra_analytics}
+- {name: "UkrDiaspora", url: ukrdiaspora}
+- {name: "Херсонська МВА (Херсонська міська рада)", url: kherson_miskrada}
+- {name: "DW Україна", url: dw_ukraina}
+- {name: "NMFTE", url: nmfte}
+- {name: "Військово-Морські Сили ЗС України | UA Navy", url: ukrainian_navy}
+- {name: "PolitКраїна", url: politkraina}
+- {name: "Наші Гроші", url: nashigroshiua}
+- {name: "БЕЗПІЛОТНІ СИСТЕМИ #3ОШБр", url: bbs3ab}
+- {name: "Бучанська міська рада", url: bucha_city}
+- {name: "AIN", url: ain_ukraine}
+- {name: "Сергій Корецький | Премʼєр-міністр 🇺🇦", url: koretskyi_official}
+- {name: "Тарас Мельничук: КМУ 🇺🇦 ВРУ", url: tmelnychuk}
+- {name: "First Division", url: firstdivisionofficial}
+- {name: "Державна митна служба України", url: ukrainecustoms}
+- {name: "ЧВК Б.О.М.Ж🫡", url: chvkbomjj}
+- {name: "Хорунжа Служба 3 АК", url: khorunzha3ak}
+- {name: "92 ОШБр ім.Івана Сірка", url: brigada92_war}
+- {name: "Абсолютно надійне джерело", url: absolutely_reliable}
+- {name: "NABU Daily", url: nabudaily}
+- {name: "412 бригада Nemesis | СБС", url: nemesis_412}
+- {name: "Archive artifacts", url: archive_kgb}
+- {name: "МЗС України 🇺🇦", url: ukraine_mfa}
+- {name: "Патронатна служба «Янголи Трійки». Благодійний фонд «Янголи».", url: ab3_angels}
+- {name: "Асоціація родин захисників «Азовсталі»", url: azovstalfamilies}
+- {name: "Деколонізація.Україна", url: decolonizationukraine}
+- {name: "МІНЕНЕРГО", url: energyofukraine}
+- {name: "РАРОГ | 427 бригада СБС", url: rarog_427}
+- {name: "Національна гвардія України | НГУ", url: nationalguardua}
+- {name: "Валентин і думки, які його переслідують про лучших людєй города", url: uaburzhua2}
+- {name: "Вчасно |Донбас| Війна |Україна|", url: vchasnoua}
+- {name: "усрусія 🪖", url: usrusiya}
+- {name: "ЗЕ_БГ✙ 🏴", url: ze_bg1920}
+- {name: "Сибирский Батальон", url: siberianbattalion}
+- {name: "Інквізиція 59 легіону", url: inquisition59}
+- {name: "Інформаційний Носій", url: infonosiy}
+- {name: "КНУ імені Тараса Шевченка", url: knu_ua}
+- {name: "РЕВАНШ: ТАКТИЧНА ГРУПА", url: revanche_tactical_group}
+- {name: "Стояк Кукоби", url: stoyakkukobi}
+- {name: "Європа тут | Європейська правда", url: eurointegrationcomua}
+- {name: "Перехресні стежки", url: ukrainian_art_crossroads}
+- {name: "Угруповання військ \"Південь\"", url: sjtf_odes}
+- {name: "Балістика", url: balistyka}
+- {name: "PETLYARIS DEATH BRIGADE", url: pd_brigade}
+- {name: "Вадим Філашкін / Донецька ОДА (ОВА)", url: vadymfilashkin}
+- {name: "Про Картон", url: pro_carton}
+- {name: "хто такий Юнкер", url: junker_ukr}
+- {name: "ОSІNТ Varta", url: osintvarta}
+- {name: "🇺🇦Віктор Микита", url: zakarpatskaoda}
+- {name: "«Рівне 1» - Новини Рівного", url: rivne1_news}
+- {name: "ICU — інвестиції, капітал, Україна", url: icukraine}
+- {name: "Думська – новини Одеси та України", url: dumskaya_ua}
+- {name: "Зміст. Полтава", url: pl_zmist}
+- {name: "10-та ОГШБр «Едельвейс»", url: edelweiss10tg}
+- {name: "Апостроф | Новини України", url: apostropheua}
+- {name: "Друг Назік", url: druhnazik_ua}
+- {name: "66 ОМБр ім. князя М. Хороброго", url: ombr66}
+- {name: "5 ОКРЕМА ШТУРМОВА КИЇВСЬКА БРИГАДА", url: fifthbrua}
+- {name: "Фенікс", url: feniksdpsu}
+- {name: "Сайт міста Полтава 0532.ua", url: polltava0532ua}
+- {name: "Defense Express", url: defenseexpress_ua}
+- {name: "Потужний Інформатор", url: ukr_informant}
+- {name: "Артан. Спецпідрозділ ГУР МО України", url: artan_gur}
+- {name: "Близький Схід українською", url: middleeastinukrainian}
+- {name: "Олег Григоров | Сумська ОВА", url: hryhorov_oleg}
+- {name: "FCK FAMOUS GROUP", url: fckfamous}
+- {name: "Хорунжа Служба 3 ОШБр", url: khorunzha_sluzhba_ab3}
+- {name: "Бізнес Цензор", url: bizcensor}
+- {name: "Mannerheims son", url: ukr_sisu}
+- {name: "Харківська ОВА", url: kharkivoda}
+- {name: "AviVector", url: avivector}
+- {name: "Андрій Дрозда / П'ємонт", url: piemonte_lviv}
+- {name: "Heretic Camp - MZ/WJ official discography", url: hereticcamp}
+- {name: "Український Свідок", url: ukrwitness}
+- {name: "Український Фонд Стартапів", url: usfofficial}
+- {name: "\"Ніч в Університеті\" / Night stories", url: nighthistory}
+- {name: "Ґвара | Новини Харків та область | Гвара", url: gwaramedia}
+- {name: "Поліція Дніпропетровської області🇺🇦👮", url: gunpvdp}
+- {name: "Біла Варта", url: bila_varta}
+- {name: "КИЇВ | УКРАЇНСЬКИЙ ГІДРОМЕТЦЕНТР", url: uhmc1921}
+- {name: "KibOrg 🇺🇦", url: kiborgnews}
+- {name: "Батальйон БРАТСТВО", url: batalionbratstvo}
+- {name: "Zorya Londonsk", url: zoryalondonsk}
+- {name: "60 окрема механізована Інгулецька бригада (60 ОМБр)", url: omibr_60}
+- {name: "KNU International Relations Office", url: knuiro}
+- {name: "Один твой друг — кум | #УкрТг", url: odindrugqoom}
+- {name: "WORMBUSTERS | 414", url: wormbusters}
+- {name: "Межа・новини IT та огляди", url: mezhamedia}
+- {name: "Забута Спадщина", url: zabutaspadshina}
+- {name: "Веселий піп", url: veseliy_pip}
+- {name: "Kramatorsk Post | Краматорськ | Краматорск | Донецька область", url: kramatorskpost}
+- {name: "«Любарт» 20-та бригада оперативного призначення НГУ", url: lubart_brigade}
+- {name: "Обранці духів ✙", url: obranciduchiv}
+- {name: "Кірич в селі🇺🇦", url: kirychplay}
+- {name: "Перша Президентська бригада НГУ «Буревій»", url: bureviy_brigade}
+- {name: "Левченко", url: levchenko_ua}
+- {name: "Інтерфакс-Україна", url: interfax_uk}
+- {name: "страшно середньовічне", url: so_medieval}
+- {name: "Дмитро Брижинський", url: bryzynskyi}
+- {name: "Головні новини Запоріжжя - 061.ua", url: zaporozhyenews}
+- {name: "✙Над пропастью кринжи✙", url: cringedepartment}
+- {name: "НЕПОТРІБНИЙ КАНАЛ", url: useless_channel_ever}
+- {name: "Департамент активних дій", url: risk_dept}
+- {name: "Playfra - Maps & Analyses", url: playfraosint}
+- {name: "Україна 25", url: ukraine_25}
+- {name: "Літачки та шизопост", url: litaki_schizopost}
+- {name: "Сміливі відновлювати | Brave to Rebuild", url: smylivi}
+- {name: "Безпечний Район", url: bezpechnyi_rayon}
+- {name: "🇺🇦 OSINT Простими Словами | Кібербезпека", url: osint_simple}
+- {name: "Мінветеранів України", url: minveteranivua}
+- {name: "237 ОБ БпС “Apachi”", url: apachi_fpv}
+- {name: "[естéт] газета: канал редакції", url: calendart}
+- {name: "Шанько Ярослав - Офіційна сторінка", url: yaroslavshanko}
+- {name: "Червона Калина", url: chervonakalynabrigade}
+- {name: "7 корпус ДШВ", url: corps7dshv}
+- {name: "Українські Січові Стрільці", url: strilci_sichovi}
+- {name: "Новини Білої Церкви: Еспресо", url: espresobc}
+- {name: "WBC | Ультрас Динамо", url: wbc_kyiv}
+- {name: "Lasar's Group НГУ", url: lasars_group}
+- {name: "ULC - Litcentr", url: litcentr}
+- {name: "Ревізор", url: revizor_odessa}
+- {name: "Знайдено в Україні", url: vkraina}
+- {name: "Мала академія наук України", url: jas_ukraine}
+- {name: "🇺🇦🌐🦉Легіон ГУР МО |DIU Legion", url: diu_legion}
+- {name: "Ситуаційний центр м. Вінниця", url: sczatoryvinnytsia}
+- {name: "Електропоїзд Київ → Жмеринка 2 : Electric Boogaloo", url: ep867}
+- {name: "☦️ Nova Roma ☧", url: newkons}
+- {name: "✙ Churcher ✙", url: churcher_info}
+- {name: "iPress | Міжнародна преса українською", url: ipressuaua}
+- {name: "Катерина Ямщикова | Полтавська міська рада", url: kateryna_yamshchikova}
+- {name: "Мирослав Білецький / Закарпатська ОВА 🇺🇦", url: zakarpat_oda}
+- {name: "Вищий антикорупційний суд (#ВАКС)", url: hcacofficial}
+- {name: "creators.prjctr", url: creators_prjctr}
+- {name: "Олександр Цивінський", url: oleksandrtsyvinskyi}
+- {name: "Академія Футболу Карпати 🦁", url: karpaty_academy}
+- {name: "Майнд пояснює", url: mindua}
+- {name: "Залізний Хрест ✙ △", url: cross_of_iron_ua}
+- {name: "Чернігівський фонтан⛲️", url: chernihiv_fontan}
+- {name: "33 ОШП", url: assaultregiment33}
+- {name: "Окрема думка", url: okremadumka}
+- {name: "Суспільне Волейбол", url: suspilnevolleyball}
+- {name: "Штабний фонд Трійки", url: ab3support}
+- {name: "Поросячі землі #ХрюТҐ", url: svinobot_news}
+- {name: "МТМ ЗАПОРІЖЖЯ", url: tvmtmonline}
+- {name: "Сайт Тернополя 0352.ua", url: ternopil0352}
+- {name: "каска", url: kaskoeb}
+- {name: "Дивогляд 5.UA | 5 канал", url: dv_5ua}
+- {name: "Хакерський кіт", url: hacking_cat}
+- {name: "Nотатки Крука", url: nkruk}
+- {name: "Рубрика | Медіа рішень", url: rubryka}
+- {name: "🐺 ⚔\"HATRED BATTALION\"⚔", url: war_hatred}
+- {name: "БЕБЕХ РОМАН", url: romanbebekh}
+- {name: "Християни для України | ХдУ", url: christiansforukraine}
+- {name: "DEUS EX MACHINA | 3 ОШБр", url: shershen_ua}
+- {name: "Kategorie D", url: kategorie_d}
+- {name: "ІНРІУМ🇺🇦 | RPG, HPI, DND", url: inrium}
+- {name: "Бабай", url: babaico}
+- {name: "MOLOT🔨GROUP", url: molot_group}
+- {name: "Рустем Умєров / Rustem Umerov", url: umerov_rustem}
+- {name: "Кривий Ріг 0564.ua", url: krivojrog0564}
+- {name: "Черкаси сьогодні | Новини Черкас", url: cherkasy_today}
+- {name: "Vertical Team", url: vertical_team}
+- {name: "Темна Академія | Dark Academia 🌚", url: dark_academia_ua}
+- {name: "Шаг за Шагом", url: cent_to_cent}
+- {name: "3 BAT.3 CORPS", url: thirdmechbat}
+- {name: "ЯВ - Язичницький Вісник", url: pagan_visnyk}
+- {name: "Львівський історичний клуб", url: lviv_historical}
+- {name: "СПІП", url: spip_knu}
+- {name: "Transparency International Ukraine", url: fightcorruptor}
+- {name: "dilo.ua 🇺🇦", url: delo_ua}
+- {name: "Полтавська ОВА | Новини", url: poltavskaoda}
+- {name: "Хмельницька АЕС🇺🇦KhNPP", url: khnpp}
+- {name: "Рівненська АЕС", url: rnppofficial}
+- {name: "24MERIDIAN", url: meridiantour}
+- {name: "Night Vision", url: nightvisionworldwide}
+- {name: "Marichka Art channel", url: marichkaart}
+- {name: "LUMIERE", url: lumieregroup}
+- {name: "Новини Миколаєва 0512.ua", url: mykolaiv0512}
+- {name: "PASKUDA BATTALION", url: paskuda_group}
+- {name: "USERGORE", url: usrgr}
+- {name: "𝐌𝐢𝐤 & 𝐁𝐨𝐨𝐤 𝐎𝐛𝐬𝐞𝐬𝐬𝐢𝐨𝐧", url: mikromancehub}
+- {name: "18-й армійський корпус", url: zsuarmycorps18}
+- {name: "StopFake", url: stopfake}
+- {name: "Вбивця Совка", url: kill_sovok}
+- {name: "Sanchez Kladbone 🇺🇦", url: sanchezkladbone}
+- {name: "TransCaspianUA", url: trans_caspian}
+- {name: "Протитанковий батальйон 3 ОШБр", url: ptb_3ab}
+- {name: "🇺🇦Сергій Кривошеєнко / Сумська МВА", url: serhii_kryvosheienko}
+- {name: "Головні новини Харкова 🇺🇦", url: kharkiv057ua}
+- {name: "АЗОВ.ONE", url: azovone}
+- {name: "КП «Бучасервіс»", url: buchaservice}
+- {name: "Нів'євський|Економічна політика без прикрас", url: oleg_nivievskyi}
+- {name: "Поліція Херсонської області", url: khersonpolice}
+- {name: "Вікторович думає", url: viktorovichdumaye}
+- {name: "Залізний бізнес-радар", url: iron_business_radar}
+- {name: "Kavunyak | #УкрТг", url: kavunyak}
+- {name: "Локалізаційна спілка «Little Bit» (LBK Launcher)", url: littlebitua}
+- {name: "25 окрема повітрянодесантна Січеславська бригада", url: si4eslavskabrygada}
+- {name: "ukrain1an ꑭ gayming", url: ukrain1an_gayming}
+- {name: "Рух \"Всі разом!\"", url: vsirazom}
+- {name: "Чернівці 🇺🇦 0372", url: news0372}
+- {name: "KRAKEN - Підрозділ Департаменту активних дій ГУР МОУ", url: kraken_diu}
+- {name: "ЯСТРУБИ | 411 бригада СБС", url: hawks411}
+- {name: "3rd Time: ANALYTICS", url: analyticstu}
+- {name: "БАНКОВА.", url: bankovamedia}
+- {name: "Furankotikku ᛋᛋ 🇪🇺 на дивані", url: furankotikku}
+- {name: "Новини Дніпра від 056.ua", url: dnepr056ua}
+- {name: "Owl’s reading vibes 📚", url: reading_owl}
+- {name: "Анатолій Федорук - Бучанський міський голова", url: anatoliifedoruk}
+- {name: "Бригада «Форпост»", url: kramatorsk11dpsu}
+- {name: "Полум'я наших душ", url: ukrainianmilitaryhonor}
+- {name: "Еспресо Захід", url: espreso_zahid}
+- {name: "119 ОБр ТрО | Свій серед своїх", url: tro119ua}
+- {name: "Ельфійська правда", url: elventruth}
+- {name: "Монолог.здєсь 😁", url: monologue_here}
+- {name: "Валерій Копійка", url: knu_rector}
+- {name: "Танковий батальйон Третьої окремої штурмової бригади", url: tb3army}
+- {name: "Дзеркало медіа", url: dzerkalomedia}
+- {name: "Класичні студії (Антикознавство) в Україні 🇺🇦🏛✍️🦉", url: ua_classical_studies}
+- {name: "Студпарламент ННЦ «Інститут біології та медицини»", url: studentparliamentibm}
+- {name: "Коробочка-2", url: korobo4ka_nnna}
+- {name: "Дія.City", url: city_diia}
+- {name: "Geek Market", url: geekmarketua}
+- {name: "🇺🇦 Запорізька обласна державна адміністрація 🇺🇦", url: zoda_gov_ua_official}
+- {name: "12 зірок", url: xiisterne}
+- {name: "CADET OFFICERS", url: cadetofficers}
+- {name: "dechat", url: lechatdechat}
+- {name: "ЦВО \"Центр Вивчення Окупації\"", url: occupation_research_center}
+- {name: "Київський молодіжний центр", url: kyivyouthcenterr}
+- {name: "полум'я", url: polumyaua}
+- {name: "Читацька штольня📖", url: readingadit}
+- {name: "2-й штурмовий батальйон 3ОШБр", url: scnd2asault}
+- {name: "Paragon Company", url: paragoncompany}
+- {name: "Centuria Київ", url: centuria_kyiv}
+- {name: "Барселонник 🇺🇦 | Барселона Українською", url: barcelonnikua}
+- {name: "Вітер Бронзи", url: bronzeagewinds}
+- {name: "Aliensi UA🇺🇦", url: aliensi_ua}
+- {name: "Тарас Пастух", url: taras_pastukh}
+- {name: "ZMINA | Центр прав людини", url: zmina_ua}
+- {name: "Добробат: Київ", url: kyiv_budbat}
+- {name: "Підрозділ ударних НРК «NC13»", url: nc_13company}
+- {name: "Geek Аукціони", url: geek_auction}
+- {name: "Нахрюкчан (by Anichiva)", url: nahrukchan}
+- {name: "The Elder Scrolls 🇺🇦", url: tes_ua}
+- {name: "БСП «Донбас»", url: bsp_donbas}
+- {name: "Криївка Лінивця | #УкрАрт", url: linyvets}
+- {name: "Новини Волині | Район.in.ua", url: volyn_rayon}
+- {name: "Біблія 🙏 Вірш Дня", url: virshdnya}
+- {name: "📜 Історія України та світу 📖 #Укртґ✙", url: istukrandworld}
+- {name: "НБУ | ТАЛАН - центр фінансових знань", url: talan_nbu}
+- {name: "Поліція Львівської області", url: lviv_region_poluce}
+- {name: "I AM CALLBOY(TRASH)", url: imcallboy666}
+- {name: "Читаємо разом 📚Марина Ніцель", url: maris_reading}
+- {name: "ПАТРІОТИ 1654 | PATRIOTS 1654", url: patriots1654}
+- {name: "salv1a", url: salv1a}
+- {name: "Дія.Бізнес | Полтава", url: diiabusiness_poltava}
+- {name: "ДСНС Львів", url: dsns_lviv}
+- {name: "11 Армійський корпус", url: army_corps_11}
+- {name: "Крамничка Сфен 👽🔞 | #УкрАрт", url: sphenodailensfw}
+- {name: "Олена «Гайка» Толкачова", url: olenatolkachova}
+- {name: "Стріляй/Читай", url: shootandread}
+- {name: "British Armed Forces", url: british_armed_forces}
+- {name: "котлован", url: smertjdlyasvitu}
+- {name: "Укрліт!", url: ukrlit_i_vsjake}
+- {name: "9 окрема бригада безпілотних систем СБС", url: army_9th_sbus}
+- {name: "УКРАЇНСЬКИЙ ТЕОАРТ", url: ua_theoart}
+- {name: "гобіт, гном та Самотня гора | Толкін українською", url: tolkiens_myths}
+- {name: "СПІФ Live", url: spiflive}
+- {name: "УГКЦ в Італії - Апостольський Екзархат", url: esarcatoapostolico}
+- {name: "За Українську Церкву🇺🇦", url: zaukrainskucerkvu}
+- {name: "pole", url: poleporozhnie}
+- {name: "Суспільне Біатлон", url: suspilnebiathlon}
+- {name: "Приходько про Польщу", url: prykhodkopolska}
+- {name: "BORNYAKOV", url: bornyakovalex}
+- {name: "Official ГО «Нашого роду сила»", url: official_volunteer_nrs}
+- {name: "левконій шепіт", url: levkoniy}
+- {name: "Бригада «Гарт»", url: hart_brigade}
+- {name: "/goko_4orta", url: ukroq}
+- {name: "78 окрема десантно-штурмова бригада", url: dshp78}
+- {name: "Kara Labert | Ukrainian writer", url: karalabert}
+- {name: "Гетьманська Грамота ✙", url: hramota1}
+- {name: "Dark Navy", url: drknavy}
+- {name: "КУХАРЧУК ➕ 🇺🇦", url: ruslanstory}
+- {name: "🇺🇦Morra painting asylum🇺🇦", url: marcus_morr}
+- {name: "Центральноєвропейський ф'южн", url: cee_fusion}
+- {name: "ТОПОТ БАТ | ПРОСТІР ДІЯТИ", url: topotbat}
+- {name: "Любов до істини", url: alstr22}
+- {name: "мійФМТП", url: myfitl}
+- {name: "Вайби Середзем'я 🧝‍♀️🇺🇦", url: middle_earth_vibes}
+- {name: "Centuria Кривий Ріг", url: centuria_kr}
+- {name: "Полтава: історія, люди", url: poltavahistorypeople}
+- {name: "Yevstratiy Zoria", url: yevstr}
+- {name: "Star Wars Ukraine🇺🇦", url: star_wars_ukraine}
+- {name: "UA NEWS ZAGREB/Новини Загреба", url: ua_news_zagreb1}
+- {name: "Маруські студії", url: linguistics_study}
+- {name: "Світлотінь | Історія", url: switlotin}
+- {name: "ББПС 125 ОВМБр", url: bbps_125ovmbr}
+- {name: "POSADKA", url: posadka_99}
+- {name: "(шелтер) | новини України та світу", url: shelter_ua}
+- {name: "Shablezub_official", url: shablezub_official}
+- {name: "ВЕТЕРАНСЬКИЙ КОРПУС ХАРКІВЩИНИ", url: veteranskharkiv}
+- {name: "STORAGE 241", url: stirage241}
+- {name: "arteria🫀", url: arteriam}

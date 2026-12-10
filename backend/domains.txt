@@ -1,0 +1,1105 @@
+0312.ua;Сайт Ужгорода 0312.ua;Закарпатська
+032.ua;Сайт Львова 032.ua;Львівська
+03244.com.ua;Сайт Дрогобича 03244.com.ua;Львівська
+03247.com.ua;Сайт Трускавця 03247.com.ua;Львівська
+0332.com.ua;0332.com.ua Новини Луцька;Волинська
+0332.ua;Сайт Луцька 0332.ua;Волинська
+03352.com.ua;03352.com.ua Новини Ковеля;Волинська
+0342.ua;Сайт Івано-Франківська 0342.ua;Івано-Франківська
+0352.ua;Сайт Тернополя 0352.ua;Тернопільська
+0362.com.ua;0362.com.ua Новини Рівного;Рівненська
+0362.ua;Сайт Рівного 0362.ua;Рівненська
+0372.ua;Сайт міста Чернівці 0372;Чернівецька
+0382.com.ua;0382.com.ua Новини Хмельницького;Хмельницька
+0382.ua;Сайт Хмельницького 0382.ua;Хмельницька
+0412.com.ua;0412.com.ua;Житомирська
+0412.ua;Сайт Житомира 0412.ua;Житомирська
+04141.com.ua;Сайт Звягеля 04141.com.ua;Житомирська
+0432.com.ua;0432.com.ua Новини Вінничини;Вінницька
+0432.ua;Сайт Вінниці 0432.ua;Вінницька
+04563.com.ua;Сайт Білої Церкви 04563.com.ua;Київська
+04566.com.ua;Сайт Таращі 04566.com.ua;Київська
+04572.com.ua;Сайт Обухова 04572.com.ua;Київська
+04597.com.ua;Сайт Ірпеня 04597.com.ua;Київська
+04598.com.ua;Сайт Вишневого та Боярки 04598.com.ua;Київська
+0462.com.ua;0462.com.ua Новини Чернігова;Чернігівська
+0462.ua;0462.ua;Чернігівська
+04637.com.ua;Сайт Прилук 04637.com.ua;Чернігівська
+0472.com.ua;0472.com.ua Новини Черкас;Черкаська
+0472.ua;Сайт Черкас 0472.ua;Черкаська
+048.ua;Сайт Одеси 048.ua;Одеська
+04868.com.ua;Сайт Чорноморська 04868.com.ua;Одеська
+0512.com.ua;Сайт Миколаєва 0512.com.ua;Миколаївська
+05134.com.ua;Сайт Вознесенська 05134.com.ua;Миколаївська
+05136.com.ua;Сайт Южноукраїнська 05136.com.ua;Миколаївська
+0522.com.ua;0522.com.ua Новини Кіровоградщини;Кіровоградська
+0522.ua;Сайт Кропивницького 0522.ua;Кіровоградська
+0532.com.ua;0532.com.ua Новини Полтави;Полтавська
+0532.ua;Сайт Полтави 0532.ua;Полтавська
+05361.com.ua;Сайт Лубен 05361.com.ua;Полтавська
+05366.com.ua;Сайт Кременчука 05366.com.ua;Полтавська
+0542.com.ua;0542.com.ua Новини Сумщини;Сумська
+0542.ua;Сайт Сум 0542.ua;Сумська
+05447.com.ua;Сайт Конотопа 05447.com.ua;Сумська
+05453.com.ua;05453 Новини Кролевця;Сумська
+0552.com.ua;0552.com.ua Новини Херсона;Херсонська
+0552.ua;Сайт Херсона 0552.ua;Херсонська
+05537.com.ua;Сайт Скадовська 05537.com.ua;Херсонська
+056.com.ua;056.com.ua Новини Дніпра;Дніпропетровська
+056.ua;Сайт Дніпра 056.ua;Дніпропетровська
+05632.com.ua;Перший Павлоградський;Дніпропетровська
+0564.com.ua;0564.com.ua Новини Кривого Рогу;Дніпропетровська
+0564.ua;Сайт Кривого Рогу 0564.ua;Дніпропетровська
+0566.com.ua;Сайт Нікополя 0566.com.ua;Дніпропетровська
+0569.com.ua;Сайт Самара (Новомосковськ) 0569.com.ua;Дніпропетровська
+057.ua;Сайт міста Харкова 057.ua;Харківська
+05745.com.ua;Сайт Лозової 05745.com.ua;Харківська
+05763.com.ua;Сайт Дергачів 05763.com.ua;Харківська
+061.ua;061.ua;Запорізька
+06137.com.ua;Сайт Приморська 06137.com.ua;Запорізька
+06153.com.ua;Сайт Бердянська 06153.com.ua;Запорізька
+06178.com.ua;Сайт Токмака 06178.com.ua;Запорізька
+0619.com.ua;Сайт Мелітополя 0619.com.ua;Запорізька
+06236.com.ua;Сайт Авдіївки 06236.com.ua;Донецька
+06237.com.ua;Сайт Новогродівки та Селидового 06237.com.ua;Донецька
+06239.com.ua;Сайт Покровська і Мирнограда 06239.com.ua;Донецька
+06252.com.ua;Сайт Єнакієвого 06252.com.ua;Донецька
+06267.com.ua;Сайт Дружківки 06267.com.ua;Донецька
+06272.com.ua;Сайт Костянтинівки 06272.com.ua;Донецька
+06274.com.ua;Сайт Бахмута 06274.com.ua;Донецька
+06278.com.ua;Сайт Курахового і Мар'їнки 06278.com.ua;Донецька
+0629.com.ua;0629.com.ua;Донецька
+0642.ua;Сайт Луганська 0642.ua;Луганська
+06452.com.ua;Сайт Сєвєродонецька 06452.com.ua;Луганська
+1.zt.ua;1.zt.ua;Житомирська
+1043.com.ua;Західний полюс;
+11tv.dp.ua;11 Канал;
+18000.com.ua;18000;Черкаська
+1auto.tv;Перший автомобільний;
+1kr.ua;1kr.ua;Дніпропетровська
+1news.zp.ua;Перший Запорізький;Запорізька
+1plus1.ua;1+1;національне
+1svobodnyi.kh.ua;Перший Вільний;Харківська
+1tv.com.ua;Перший;національне
+24.cv.ua;Чернівці 24;Чернівецька
+24tv.ua;24 канал;національне
+2day.kh.ua;KHARKIV Today;Харківська
+2plus2.ua;2+2;національне
+33kanal.com;33 канал;Вінницька
+34.ua;34 канал (Дніпропетровськ);
+368.media;368.media;
+44.ua;44.ua;Київ
+5.ua;5 канал;національне
+50plus.com.ua;50Plus;національне
+62.ua;62.ua;Донецька
+6262.com.ua;6262;Донецька
+7dniv.rv.ua;7 днів;Рівненська
+acc.cv.ua;А.С.С.;Чернівецька
+acmc.ua;Антикризовий медіа-центр;Донецька
+afisha.kr.ua;Афіша Кропивницький;Кіровоградська
+agrarii-razom.com.ua;Аграрії разом;національне
+agravery.com;Agravery;національне
+agro-business.com.ua;Агробізнес Сьогодні;національне
+agrobusiness.com.ua;;
+agroexpert.ua;Журнал Agroexpert;
+agronews.ua;AgroNews;національне
+agropolit.com;Agropolit;національне
+agroportal.ua;Агропортал;національне
+agropravda.com;АгроПравда;
+agroreview.com;AgroReview;національне
+agrotimes.ua;Agrotimes;національне
+agrovektor.com;;
+agroweek.com;Agroweek;
+ain.capital;AIN.Capital;національне
+ain.ua;AIN.UA;національне
+akzent.zp.ua;Акцент;Запорізька
+alexua.tv;ТРК «ALEX»;
+ampercar.com;AMPERCAR;національне
+antenna.com.ua;Антена;Черкаська
+anticorruption-vymir.com.ua;Антикорупційний вимір;Одеська
+apk-inform.com;АПК-Інформ;національне
+apostrophe.ua;Апостроф;національне
+apteka.ua;Щотижневик Аптека;національне
+armyfm.com.ua;Армія FM;національне
+armyinform.com.ua;АрміяInform;національне
+atn.ua;АТН;Харківська
+atr.ua;ATR;Крим
+auto.24tv.ua;Новини;
+auto.novyny.live;Новини.LIVE;національне
+autocentre.ua;Автоцентр;національне
+autoconsulting.com.ua;Auto-Consulting;Тернопільська
+autodosug.com.ua;Autodosug;Київ
+autogeek.com.ua;Autogeek;національне
+autonews.autoua.net;Автоновини;
+autoportal.ua;Autoportal;національне
+autotheme.info;Автотема;національне
+avtomir.ua;АвтоСвіт;національне
+avtoradio.ua;Авторадіо;
+babel.ua;Бабель;національне
+bahmut.in.ua;Бахмут IN.UA;Донецька
+banker.ua;Банкер;національне
+banosh.com.ua;Банош;Закарпатська
+barnews.city;БарNews.City;Вінницька
+bashtanka.rayon.in.ua;Район.Баштанка;Миколаївська
+bc.espreso.tv;Еспресо: Біла Церква;Київська
+bc.media;bc.media;Київська
+berehove.rayon.in.ua;Район.berehove;Закарпатська
+berezan.in.ua;Березанські відомості;
+berezivka.rayon.in.ua;Район.Березівка;Одеська
+beryslav.rayon.in.ua;Район.Берислав;Херсонська
+bessarabia.ua;БессарабіЯ.UA;Одеська
+bessarabiainform.com;Бессарабія Інформ;Одеська
+bhub.com.ua;Beauty HUB;національне
+bigkyiv.com.ua;Великий Київ;Київ
+bihus.info;Bihus.Info;національне
+bilahata.net;Біла хата;Чернігівська
+bilhorod.rayon.in.ua;Район.Білгород;Одеська
+bilopillia.city;Білопілля.City;Сумська
+bilozerka.info;Bilozerka.info;Херсонська
+bilyayivka.city;Біляївка.City;Одеська
+bit.ua;BIT.UA;національне
+biz.liga.net;Ліга.Бізнес;національне
+biz.ligazakon.net;ЛІГА:ЗАКОН;національне
+biz.nv.ua;NV;Київ
+bk.ridna.ua;Рідна Буковина;Чернівецька
+blik.ua;BLIK;
+bloggers.dp.ua;ДніпроБлогер;Дніпропетровська
+bolgrad.rayon.in.ua;Район.Болград;Одеська
+brd24.com;Бердянськ 24 (Brd24);Запорізька
+brovary.city;Нові Бровари;Київська
+brovary.net.ua;Трибуна;Київська
+btq-tv.com;Boutique TV;
+btu.org.ua;Великий теніс України;національне
+bucha.com.ua;;Київська
+buda.city;Середина-Буда.City;Сумська
+budport.com.ua;Budport;національне
+bug.rayon.in.ua;Район.bug;Миколаївська
+buh.ligazakon.net;Бухгалтер.UA;національне
+bukinfo.com.ua;БукІнфо;Чернівецька
+bukmedia.com.ua;BUK Media;Чернівецька
+bukvy.org;Букви;національне
+business.rayon.in.ua;Бізнес.Район;національне
+businessstory.com.ua;BUSINESS STORY;національне
+businessua.com;Бізнес UA;національне
+businessviews.com.ua;Business Views;національне
+busk.rayon.in.ua;Район.Буськ;Львівська
+bzh.life;БЖ;національне
+c4.com.ua;С4;Чернівецька
+cbn.com.ua;CBN;Кіровоградська
+censor.net;Цензор.НЕТ;національне
+centernews.com.ua;Центр новин;Київ
+cfts.org.ua;ЦТС;національне
+champion.com.ua;Чемпіон;національне
+chas.cv.ua;Час;Чернівецька
+chas.news;Chas.news;національне
+chasdiy.org;Час Дій;Рівненська
+che.cn.ua;Інформаційний портал Чернiгiвщини;Чернігівська
+cheline.com.ua;ЧЕЛАЙН;Чернігівська
+cherkasy.city;Cherkasy.city;Черкаська
+chernihiv.today;Чернігівський портал новин Chernihiv Today;
+chervonograd.city;Червоноград.City;Львівська
+chip-info.com.ua;Черкаська інформаційна платформа;Черкаська
+chortkiv.city;Чортків.City;Тернопільська
+chytomo.com;Читомо;національне
+cikave.ko.net.ua;Карпатський об'єктив;Закарпатська
+city.sumy.ua;Сумський інформаційний портал;Сумська
+ck.ridna.ua;Рідна Черкащина;Черкаська
+cn.com.ua;Столичные новости;
+cntime.cn.ua;Час Чернігівський;Чернігівська
+comments.ua;Коментарі;
+commons.com.ua;Спільне: журнал соціальної критики;
+cosmo.com.ua;Cosmopolitan Україна;
+cossackland.org.ua;Козацький край;
+cpi.org.ua;Центр публічних розслідувань;Одеська
+cs.detector.media;Детектор медіа;національне
+cukr.city;Цукр;Сумська
+cultua.media;Культ UA;
+culturemeter.od.ua;Культурометр;Одеська
+cvnews.cv.ua;Cvnews.cv.ua;Чернівецька
+cxid.media;Точка Сходу;Луганська
+d1.dp.ua;D1;Дніпропетровська
+d1.ua;Телеканал D1;Дніпропетровська
+dancor.sumy.ua;Данкор;Сумська
+day.kyiv.ua;День;національне
+debaty.sumy.ua;Сумські Дебати;Сумська
+defence-ua.com;Defense Express;національне
+delo.ua;Delo.ua;національне
+demydivka.rayon.in.ua;Район.Демидівка;Рівненська
+denzadnem.com.ua;День за днем;Хмельницька
+depo.ua;Депо;національне
+detector.media;Детектор медіа;національне
+dev.ua;dev.ua;національне
+divoche.media;DIVOCHE.MEDIA;національне
+dnepr.express;Дніпро Оперативний;Дніпропетровська
+dnepr.info;Днепр Инфо;Дніпропетровська
+dnipro.media;Dnipro.media;Дніпропетровська
+dnipro.tv;Дніпро TV;Дніпропетровська
+dnpr.com.ua;Дніпровська порадниця;Дніпропетровська
+doba.te.ua;Доба;Тернопільська
+dolynska.city;Долинська.City;Кіровоградська
+dom.tv;Dom.tv;
+donbas24.news;Донбас24;Донецька
+donbass.ua;Донбасс (газета);Донецька
+donkr.dn.ua;Донецький кряж (газета);Донецька
+donpatriot.news;Патріот Донбасу;
+donpress.com;Донпрес;Донецька
+dontimes.news;Донбасс Times;
+dostyp.com.ua;Доступ Медіа (DOSTUP Media);Кіровоградська
+dou.ua;DOU;національне
+dozor.kr.ua;Дозор;Кіровоградська
+dp.informator.ua;Інформатор Дніпро;Дніпропетровська
+dp.ridna.ua;Рідна Дніпропетровщина;Дніпропетровська
+dp.vgorode.ua;Vgorode Дніпро;Дніпропетровська
+drogobych.com;Дрогобицькі оголошення;
+drohobych.city;Дрогобич.City;Львівська
+dsnews.ua;Деловая столица;національне
+dtv.dn.ua;Донеччина TV;
+dubno.rayon.in.ua;Район.Дубно;Рівненська
+dumka.media;Думка;
+dumka.poltava.ua;Полтавська думка;Полтавська
+dumskaya.net;Думская;Одеська
+dv-gazeta.info;Днепр вечерний;Дніпропетровська
+dynamo.kiev.ua;;
+dytyna.media;Dytyna;національне
+dyvys.info;Дивись.info;Львівська
+dzerkalo.media;Дзеркало;Івано-Франківська
+dzvin.media;Дзвін;Черкаська
+eco.rayon.in.ua;Еко.Район;національне
+economics.unian.ua;Новини економіки Актуальні економічні новини України від;
+ecopolitic.com.ua;Екополітика;національне
+elevatorist.com;Elevatorist;національне
+elle.ua;Elle Україна;національне
+en.interfax.com.ua;Інтерфакс-Україна;Київ
+en.lb.ua;Лівий берег;Київ
+english.nv.ua;NV;
+enkorr.ua;Енергореформа;національне
+enovosty.com;Економічні новини;Київ
+epravda.com.ua;Економічна правда;національне
+espreso.tv;Еспресо;національне
+eurointegration.com.ua;Європейська правда;національне
+euromaidanpress.com;Euromaidan Press;
+exo.in.ua;Тижневик ЕХО;Полтавська
+expert.com.ua;HiTechExpert;національне
+expres.online;Експрес;
+fact-news.com.ua;ФАКТ;Запорізька
+fakty.com.ua;Факти ICTV;національне
+fakty.ua;Факти;національне
+farvatermedia.com;Фарватер.Схід;Луганська
+fastivnews.city;ФастівNews.City;Київська
+fbc.biz.ua;Перший бізнесовий;національне
+fbc.net.ua;Перший Діловий Телеканал;
+finance.obozrevatel.com;OBOZ.UA;національне
+finance.ua;Finance.ua;національне
+financy.24tv.ua;24 канал;національне
+finclub.net;Finclub;національне
+firtka.if.ua;Фіртка;Івано-Франківська
+fixygen.ua;Fixygen;національне
+focus.ua;Фокус;національне
+food.obozrevatel.com;OBOZ.UA;національне
+football.konkurent.ua;Конкурент. Футбол;національне
+football.ua;Football.ua;національне
+football24.ua;Футбол 24;національне
+footboom1.com;;
+forbes.ua;Forbes Україна;національне
+format.kr.ua;Формат;Кіровоградська
+frankivchany.if.ua;Франківчани;Івано-Франківська
+freedom.ua;FREEДОМ;національне
+freeradio.com.ua;Вільне радіо;Донецька
+friday.com.ua;П'ятниця (газета);
+frontliner.ua;Frontliner;національне
+fruit-inform.com;АПК-Информ;
+gagadget.com;Gagadget;національне
+galinfo.com.ua;ГалИнфо;Львівська
+galka.if.ua;Галка;Івано-Франківська
+galtv.if.ua;Івано-Франківське обласне телебачення «Галичина»;Івано-Франківська
+galychyna.fm;FM Галичина;
+galychyna.if.ua;Галичина;Івано-Франківська
+gamekombo.com;GameKombo;
+gazeta-misto.te.ua;Місто;Тернопільська
+gazeta.ua;Gazeta.ua;національне
+gdesobiraut.com;GDE;національне
+gk-press.if.ua;Галицький кореспондент;Івано-Франківська
+glas.org.ua;Глас (телеканал);
+glavcom.ua;Главком;національне
+glavnoe.in.ua;Головне in UA;національне
+glavred.info;Главред;національне
+glavred.net;Главред;національне
+global.espreso.tv;Еспресо TV;Київ
+gmk.center;GMK Center;національне
+golos.com.ua;Голос України;національне
+golos.te.ua;Голос;Тернопільська
+golos.zp.ua;Голос Запорожья;Запорізька
+golosinfo.com.ua;Голос-Інфо;
+goloskarpat.info;Голос Карпат;Закарпатська
+golossokal.com.ua;Голос Сокальщини;Львівська
+gordonua.com;ГОРДОН (інтернет-видання);
+gorod.cn.ua;Город Чернигов;Чернігівська
+gorod.dp.ua;Городской сайт Днепра;Дніпропетровська
+gorohiv.rayon.in.ua;Район.Горохів;Волинська
+graty.me;Ґрати;національне
+gre4ka.info;Гречка;Кіровоградська
+greenpost.ua;GreenPost;національне
+grivna.ua;Гривна;Херсонська
+gromada.group;Громада. Груп;Харківська
+gsminfo.com.ua;GSMinfo;національне
+gwaramedia.com;Гвара Медіа;Харківська
+hadashot.kiev.ua;Хадашот;
+hadiach.city;Гадяч.City;Полтавська
+harkiv.novyny.live;Новини.LIVE;Харківська
+harpersbazaar.com.ua;Harper's Bazaar Ukraine;
+haysyn.online;Гайсин Онлайн;Вінницька
+health-ua.com;Здоров'я України;національне
+health-ua.org;Медичний портал «health-ua.org»;
+health.24tv.ua;24 Здоров'я;національне
+healthnews.obozrevatel.com;OBOZ.UA;національне
+henichesk.city;Генічеськ.City;Херсонська
+henichesk.rayon.in.ua;Район.Генічеськ;Херсонська
+highload.tech;Highload;національне
+hirchytsya.com.ua;Hirchytsya.com.ua;Дніпропетровська
+history.rayon.in.ua;Район.Історія;національне
+hitfm.ua;Хіт FM;національне
+hlukhiv.city;Глухів.City;Сумська
+hlukhiv.media;Хроніки прикордоння;Сумська
+hmarochos.kiev.ua;Хмарочос;Київ
+hmh.news;Humanitarian Media Hub;Одеська
+holosameryky.com;Голос Америки;національне
+horodok.city;Городок.City;Хмельницька
+horyn.info;Horyn.info;Рівненська
+hoshcha.rayon.in.ua;Район.hoshcha;Рівненська
+hospodar.ua;Сільський Господар;Тернопільська
+hromadske-uman.com;Громадське Умань;Черкаська
+hromadske.dn.ua;Громадське телебачення Донеччини;
+hromadske.dp.ua;Громадське ТБ Дніпро;
+hromadske.od.ua;Громадське телебачення Одеси;
+hromadske.radio;Громадське радіо;національне
+hromadske.ua;Громадське;національне
+hronikers-cherkasy.com;Hronikers Черкаси;Черкаська
+hronikers-kyiv.com;Hronikers Київ;Київ
+hronikers.com;Хронікерс;
+hutir.news;Хутір.news;Сумська
+i-ua.tv;I-UA.tv;
+i-vin.info;I-VIN.INFO;Вінницька
+ictv.ua;ICTV;національне
+if.informator.ua;Інформатор Франківськ;Івано-Франківська
+if.today;If Today;
+ifcity.com.ua;;Івано-Франківська
+ifnews.org.ua;IfNews;Івано-Франківська
+ildana.tv;ТРК Ільдана;Черкаська
+ilenta.com;iLenta;національне
+ilikenews.com;ILikeNews.com.ua;Вінницька
+imi.org.ua;ІМІ;національне
+incentre.zp.ua;Запорізький центр розслідувань;Запорізька
+incident.obozrevatel.com;OBOZ.UA;Київ
+incrypted.com;Incrypted;національне
+infopotik.com.ua;Інформаційний потік;Рівненська
+inform.zp.ua;Inform.zp;Запорізька
+informator.ua;Інформатор;національне
+informer.od.ua;Informer.od.ua;Одеська
+informnapalm.org;ІнформНапалм;
+inforoom.com.ua;InfoRoom;національне
+inkorr.com;Inkorr;
+inshe.tv;Інше ТВ;Миколаївська
+intent.press;Інтент;Одеська
+inter.ua;Інтер;національне
+interfax.com.ua;Інтерфакс-Україна;національне
+investigator.org.ua;Центр журналистских расследований;
+investory.news;Investory News;національне
+ipc.org.ua;IPC-Південь;Херсонська
+irt.pl.ua;ІРТ-Полтава;Полтавська
+irtafax.com;Ірта-fax;Луганська
+isport.ua;iSport;національне
+istpravda.com.ua;Історична правда;національне
+itc.ua;ITC.ua;національне
+itechua.com;iTechua;національне
+itnet.com.ua;ITnet;національне
+itvmg.com;ITV media group;
+itvua.tv;ITV;Київ
+ivanychi.rayon.in.ua;Район.Іваничі;Волинська
+ivasi.news;Ivasi.news;Одеська
+iz.com.ua;Індустріальне Запоріжжя;Запорізька
+izmail.es;Кур'єр тижня;Одеська
+izmail.rayon.in.ua;Район.Ізмаїл;Одеська
+jewishnews.com.ua;Jewish News;
+jurliga.ligazakon.net;ЮРЛІГА;
+k1.ua;К1;національне
+k2.ua;К2 (телеканал);
+kakhovka.rayon.in.ua;Район.Каховка;Херсонська
+kalush.info;ІНФОРМАЦІЙНИЙ ПОРТАЛ КАЛУША;Івано-Франківська
+kalush.informator.ua;Інформатор Калуш;Івано-Франківська
+kalynivka.city;Калинівка.City;Вінницька
+kamenskoe.city;Kamianske.city;Дніпропетровська
+kamin.rayon.in.ua;Район.Камінь-Каширський;Волинська
+kamyanske.com.ua;Головні спортивні новини Кам'янського;Дніпропетровська
+kanaldim.tv;Дім;національне
+karachun.com.ua;Карачун;Донецька
+karpataljalap.net;Q114005528;
+karpatinfo.net;Q1123637;
+karpatnews.in.ua;Карпатські новини;Закарпатська
+kavun.city;Кавун.Сity;Херсонська
+kg.ua;Кременчуцька газета;Полтавська
+kh.ridna.ua;Рідна Хмельниччина;Хмельницька
+kh.tram.news;ТРАМВАЙ;Харківська
+kh.vgorode.ua;Vgorode Харків;Харківська
+kharkov.news;Новини Харків;Харківська
+kherson-news.net;Херсонський міський портал;Херсонська
+kherson.media;Херсон-Медіа;Херсонська
+kherson.rayon.in.ua;Район.Херсон;Херсонська
+khersondaily.com;Kherson Daily;Херсонська
+khersonline.net;Херсон Онлайн;Херсонська
+khmelnytskyi.today;Портал новин Хмельницького;
+khmilnyk.online;Хмільник Онлайн;Вінницька
+khust.rayon.in.ua;Район.khust;Закарпатська
+kiev.informator.ua;Інформатор Київ;Київ
+kiev.politeka.net;Politeka;національне
+kiev.tram.news;ТРАМВАЙ;Київ
+kiev.vgorode.ua;Vgorode Київ;Київ
+kino.24tv.ua;24 канал;національне
+kirovograd.net;;Кіровоградська
+kissfm.ua;Kiss FM;національне
+kiszo.net;Kárpáti igaz szó;Закарпатська
+kitsman.city;Кіцмань.City;Чернівецька
+kivertsi.rayon.in.ua;Район.Ківерці;Волинська
+kl.informator.ua;Інформатор Коломия;Івано-Франківська
+ko.ridna.ua;Рідна Київщина;Київська
+kolo.news;Інтернет-видання Коло. Останні новини Полтави та Полтавщини;
+kolo.poltava.ua;Коло;Полтавська
+komanda.com.ua;Команда;Київ
+komersant.ua;Комерсант Український;національне
+konkurent.ua;Конкурент;Волинська
+konotop.city;Конотоп.City;Сумська
+konotop.in.ua;Новини міста Конотоп;
+kontrakty.ua;Контракти;національне
+kordon.media;Кордон.Медіа;Сумська
+korets.rayon.in.ua;Район.Корець;Рівненська
+korosten.today;Korosten.today. Оперативні та головні новини Житомирщини;Житомирська
+korrespondent.net;korrespondent.net;
+korydor.in.ua;Коридор;національне
+kosht.media;КОШТ;національне
+kovel.media;Ковель медіа ⚡️ Новини Ковеля;Волинська
+kowel.rayon.in.ua;Район.Ковель;Волинська
+kp.ua;КП в Україні;національне
+kr.informator.ua;Інформатор Кривий Ріг;Дніпропетровська
+kr.ridna.ua;Рідна Кіровоградщина;Кіровоградська
+kramatorsk.info;Kramatorsk.INFO;
+kramatorskpost.com;Kramatorsk Post;Донецька
+kremen.today;Кременчук Today;Полтавська
+kremenchug.ua;Кременчуг Онлайн;Полтавська
+kremenchuk.in.ua;Програма Плюс;
+kremenchuk.tv;Новини Кременчука -;Полтавська
+kremenets.city;Кременець.City;Тернопільська
+krivbass.city;krivbass.city;Дніпропетровська
+krymr.com;Крим.Реалії;Крим
+krymsvitlytsia.com.ua;Кримська Світлиця;Київ
+ks.ridna.ua;Рідна Херсонщина;Херсонська
+kultura.rayon.in.ua;Район.Культура;національне
+kupiansk.city;Куп'янськ.City;Харківська
+kurazh.org;KURAZH;Сумська
+kurkul.com;Куркуль;національне
+kurs.com.ua;Курс України;Тернопільська
+kurs.if.ua;Курс;Івано-Франківська
+kv.com.ua;Київський вісник;Київ
+kyiv.news;Kyiv.News;Київ
+kyiv.novyny.live;Новини.LIVE;Київ
+kyiv.ridna.ua;Рідний Київ;Київ
+kyiv.tsn.ua;ТСН Київ;Київ
+kyiv1.com;Київ 1;Київ
+kyiv24.news;Київ24;Київ
+kyivdaily.com.ua;;
+kyivindependent.com;The Kyiv Independent;національне
+kyivpost.com;Kyiv Post;національне
+kyivregion.info;Київський Регіон;Київська
+kyivschina24.com;Київщина 24/7;Київська
+kyivshchyna.info;Київщина інфо;Київська
+kyivvlada.com.ua;КиївВлада;Київ
+ladyzhyn.today;Поговоримо, Ладижин;Вінницька
+landlord.ua;Landlord;національне
+latifundist.com;Латифундист;національне
+lb.ua;LB.ua;національне
+lcity.dp.ua;Любиме місто;Дніпропетровська
+lebedyn.city;Лебедин Сіті;Сумська
+leopolis.news;Leopolis News;Львівська
+life.karpat.in.ua;Karpat.in.ua;Закарпатська
+life.ko.net.ua;Карпатський об'єктив;Закарпатська
+life.kyiv.ua;Life.kyiv.ua;Київ
+life.nv.ua;;
+life.pravda.com.ua;УП.Життя;національне
+life.stopcor.org;СтопКор;Київ
+lifestyle.24tv.ua;Новини Lifestyle 24;
+liga.net;LIGA.net;національне
+like-news.info;Like позитивні новини;
+likein.ua;LiKE in UA;національне
+liroom.com.ua;Лірум;Київська
+lite.chasdiy.org;Час Дій;національне
+litgazeta.com.ua;Літературна газета;
+liza.ua;Liza.ua;національне
+lmn.in.ua;Львівська мануфактура новин;Львівська
+logist.fm;Logist.FM;національне
+lokachi.rayon.in.ua;Район.Локачі;Волинська
+lokatormedia.online;Локатор медіа;Запорізька
+loungefm.com.ua;Lounge FM;
+lozova.city;Лозова.City;Харківська
+lutsk.rayon.in.ua;Район.Луцьк;Волинська
+lux.fm;Люкс FM;національне
+lv.ridna.ua;Рідна Львівщина;Львівська
+lviv.media;Львів Медіа;Львівська
+lviv.novyny.live;Новини.LIVE;Львівська
+lviv.tram.news;ТРАМВАЙ;Львівська
+lviv.tsn.ua;ТСН Львів;Львівська
+lviv.tv;;Львівська
+lviv.vgorode.ua;Vgorode Львів;Львівська
+lviv.znaj.ua;Znaj.ua;Львівська
+lvivpost.net;Львівська пошта;Львівська
+lypa.com.ua;Тернопільська Липа;Тернопільська
+lyubeshiv.rayon.in.ua;Район. Любешів;Волинська
+lyuboml.rayon.in.ua;Район.Любомль;Волинська
+m1.tv;М1;національне
+m2.tv;M2 (телеканал);Донецька
+magnolia-tv.com;Магнолія-ТВ;
+mahala.com.ua;Махала;Одеська
+manevychi.rayon.in.ua;Район.Маневичі;Волинська
+marieclaire.ua;Marie Claire;національне
+marketer.ua;Marketer;національне
+maximum.fm;Радіо Максимум;Київ
+mayupravo.com;Маю право;
+mc.today;MC.today;національне
+mediadokaz.pl.ua;Медіа Доказ;Полтавська
+mediakolo.sumy.ua;MEDIA-КОЛО СУМСЬКИЙ ПРЕС-КЛУБ;Сумська
+mediaport.ua;MediaPort;Харківська
+medicine.rayon.in.ua;Район.Медицина;національне
+mega.if.ua;MEGA;Івано-Франківська
+megatv.ua;Мега;Київ
+melodiafm.ua;Мелодія FM;національне
+mena.org.ua;Менщина;Чернігівська
+metalportal.com.ua;;
+meydan.fm;Мейдан;Київ
+mezha.city;На межі;Сумська
+mezha.ua;Межа;національне
+mi100.info;Місто;Івано-Франківська
+mif-ua.com;Мистецтво лікування;національне
+mig.com.ua;МИГ;Запорізька
+militarnyi.com;Militarnyi;національне
+milkua.info;Молочна галузь;національне
+mind.ua;Mind;національне
+minfin.com.ua;Мінфін;національне
+mis.dp.ua;МІС;Дніпропетровська
+misto-tv.poltava.ua;Полтавська телевізійна студія «Місто»;
+misto.media;misto.media;Волинська
+mistorichka.media;Місто і річка;Дніпропетровська
+mistosontsia.com.ua;Місто Сонця;Херсонська
+mistosumy.com;MistoSumy.com;Сумська
+mmr.net.ua;MMR;національне
+mmr.ua;MMR;національне
+mobilizatsiya.novyny.live;Новини.LIVE;національне
+mogpod.online;Могилів-Подільський Онлайн;Вінницька
+molbuk.ua;Молодий буковинець;Чернівецька
+moreliudei.media;Море людей;Одеська
+morshyn.rayon.in.ua;Район.Моршин;Львівська
+most.ks.ua;МОСТ;Херсонська
+motorcar.com.ua;Motorcar;національне
+mrpl.city;МРПЛ.СІТІ;Донецька
+ms.detector.media;MediaSapiens;
+mukachevo.net;Мукачево.net;Закарпатська
+mukachevo.rayon.in.ua;Район.Мукачево;Закарпатська
+mukachevo.today;Мукачево Today;
+muzvar.com.ua;Музвар;
+mv.org.ua;Мелітопольські відомості;Запорізька
+mykharkov.info;;Харківська
+mykolaiv.rayon.in.ua;Район.mykolaiv;Миколаївська
+mykyivregion.com.ua;Моя Київщина;Київська
+mynizhyn.com;Mynizhyn.com;Чернігівська
+myrgorod.rayon.in.ua;Район.Миргород;Полтавська
+myvin.com.ua;Моя Вінниця;Вінницька
+nakypilo.ua;Медіа "Накипіло";Харківська
+naparisi.com;NaПарижі;Вінницька
+nashazorya.ucoz.ua;Наша Зоря;
+nashemisto.dp.ua;Наше місто;Дніпропетровська
+nashigroshi.org;Наші гроші;національне
+nauka.media;nauka.media;
+nauka.ua;Nauka.ua;національне
+nday.te.ua;Наш день;Тернопільська
+neformat.com.ua;Neformat;національне
+nefterynok.info;;
+netishyn.city;Нетішин.City;Хмельницька
+newch.tv;Нова Чернігівщина;Чернігівська
+newformat.info;NewFormat;Крим
+news.24tv.ua;Новини 24;
+news.agro-center.com.ua;News Агро-Центр;національне
+news.liga.net;Новини України. Останні новини сьогодні онлайн. Усі свіжі но;
+news.novyny.live;Новини.LIVE;національне
+news.pn;Преступности НЕТ;Миколаївська
+news.telegraf.com.ua;Телеграф;національне
+news.uaportal.com;UAportal;
+news.vn.ua;Новини Вінниці;Вінницька
+newsroom.kh.ua;Newsroom;Харківська
+newsukraine.rbc.ua;РБК-Україна;Київ
+ngl.media;NGL.media;Львівська
+ngp-ua.info;Наша газета плюс;Хмельницька
+niknews.mk.ua;НикНьюс;Миколаївська
+nikopol.city;Нікополь.City;Дніпропетровська
+nikopol.informator.ua;Інформатор Нікополь;Дніпропетровська
+nikvesti.com;МикВісті;Миколаївська
+nizhyn.city;Ніжин.City;Чернігівська
+nmiu.com.ua;NMIU.com.ua;Київська
+nova.net.ua;НОВА;Одеська
+nova.te.ua;Нова Тернопільська газета;Тернопільська
+novadoba.com.ua;Нова Доба;Черкаська
+novezittya.com.ua;Нове життя;Волинська
+novograd.city;Новоград.City;Житомирська
+novosti-n.org;Новости-N;Миколаївська
+novosti.dn.ua;Новини Донбасу;Донецька
+novy.tv;Новий канал;національне
+novynar.city;Новинар.City;Одеська
+novynarnia.com;Новинарня;національне
+novyny.live;НОВИНИ LIVE;національне
+noworries.news;No worries!;національне
+nsn.net.ua;НСН;національне
+nta.ua;NTA;
+ntgazeta.com.ua;ТИЖДЕНЬ;Сумська
+ntktv.ua;Телерадіокомпанія «НТК»;
+ntn.ua;НТН;національне
+nus.org.ua;НУШ;національне
+nv.ua;NV;національне
+nzl.theukrainians.org;НЗЛ;національне
+objectiv.tv;Об'єктив Новини;Харківська
+obozrevatel.com;Обозреватель;національне
+obrii.com.ua;Обрії Ізюмщини;Харківська
+od.ridna.ua;Рідна Одещина;Одеська
+od.tram.news;ТРАМВАЙ;Одеська
+od.vgorode.ua;Vgorode Одеса;Одеська
+odesa.novyny.live;Новини.LIVE;
+odesa.rayon.in.ua;Район.Одеса;Одеська
+odessa-daily.com.ua;;Одеська
+odessa-life.od.ua;Одеське життя;Одеська
+odessa.online;Odesa.Online;Одеська
+odesskiy.com;;Одеська
+odindoma.sumy.ua;Odin Doma Sumy;Сумська
+officiel-online.com;Lofficiel Україна;
+ogo.ua;ОГО;Рівненська
+okhtyrka.net;Охтирський Портал;
+okino.ua;Okino.ua;
+oleksandrivka.rayon.in.ua;Район.Олександрівка;Кіровоградська
+on.od.ua;Одесса News;Одеська
+online.ua;ONLINE.UA;
+open4business.com.ua;Open4Business;національне
+opentv.media;Відкрите ТБ;Дніпропетровська
+orbita.dn.ua;Телекомпанія «Орбіта»;Донецька
+osr.kr.ua;Новини Кіровоградщини;Кіровоградська
+ostro.org;ОстроВ;Донецька
+ostrog.rayon.in.ua;Район.Острог;Рівненська
+osvita.rayon.in.ua;Район.Освіта;національне
+osvita.ua;Освіта.ua;національне
+osvitoria.media;Освіторія;національне
+pechera.info;PECHERA.info;Чернігівська
+pereiaslav.city;Переяслав.City;Київська
+persha.kr.ua;Перша електронна газета;Кіровоградська
+pershij.com.ua;Новини Закарпаття;Закарпатська
+pervomaisk.city;Первомайськ.City;Миколаївська
+petrimazepa.com;Петр и Мазепа;
+pigua.info;;
+pik.net.ua;ПІК;Івано-Франківська
+pika.net.ua;ПІКА;національне
+pixelua.tv;Піксель;
+pl.vgorode.ua;Vgorode Полтава;Полтавська
+planetanovosti.com;Новини Планети;національне
+players.com.ua;Players;національне
+pmg.ua;PMG.ua;Закарпатська
+podiji.karpat.in.ua;Karpat.in.ua;Закарпатська
+podiji.ko.net.ua;Карпатський об'єктив;Закарпатська
+podillyanews.com;Поділля NEWS;Хмельницька
+podilsk.rayon.in.ua;Район.Подільськ;Одеська
+podrobnosti.ua;Подробиці;
+pokrovsk.city;Покровськ.City;Донецька
+polissia.news;Полісся News;Рівненська
+politarena.org;Политарена;
+politarena.ua;Політарена;національне
+politeka.net;Politeka;національне
+politika.org.ua;;
+polonne.city;Полонне.City;Хмельницька
+poltava.cc;Новини Полтавщини;Полтавська
+poltava.to;Полтавщина;Полтавська
+poltava.today;Poltava Today;Полтавська
+poltavawave.com.ua;Полтавська хвиля;Полтавська
+poradnica.com.ua;Порадниця;
+port.today;Port.Today;національне
+portal.lviv.ua;Львівський портал;Львівська
+portaltele.com.ua;Portaltele.com.ua;національне
+pravda-kr.com.ua;Кіровоградська правда;
+pravda.com.ua;Українська правда;національне
+pravda.if.ua;Новини Івано-Франківська та прикарпаття;Івано-Франківська
+pravdatut.ua;ПравдаТУТ;Київ
+pravdatutnews.com;Pravdatutnews;національне
+pravo.ua;Юридична практика;національне
+presspoint.in.ua;ПресПоінт;Вінницька
+priazovka.com;Приазовский рабочий;Донецька
+prichernomorie.com.ua;ІА Контекст-Причорномор'я;Одеська
+prikhist.com;Прихист;Дніпропетровська
+procherk.info;ПроЧерк;Черкаська
+promin.cv.ua;Чернівецький промінь;Чернівецька
+propertytimes.com.ua;Property Times;Закарпатська
+propozitsiya.com;Пропозиція;національне
+prorivne.rv.ua;ПроРівне;Рівненська
+proskurivplus.km.ua;Проскурів;Хмельницька
+proslav.info;Proslav;Київська
+prostomob.com;ProstoMob;національне
+provce.ck.ua;Про все;Черкаська
+pvisti.info;Подільські вісті;Хмельницька
+qirim.news;Qirim Media;Крим
+radio.nakypilo.ua;Радіо «Накипіло»;Харківська
+radiobayraktar.ua;Радіо БАЙРАКТАР;
+radioclub.ua;Radioclub.ua;Чернівецька
+radiokhartia.com;Радіо Хартія;Харківська
+radiolwow.org;Радіо Львів;Львівська
+radiorelax.ua;Radio Relax;
+radioroks.ua;Радіо Рокс;національне
+radioskovoroda.com;Радіо «Сковорода»;
+radiosvoboda.org;Радіо Свобода Україна;національне
+radiotrek.rv.ua;Радіо Трек;Рівненська
+rai.ua;Телерадіокомпанія РАІ;
+railinsider.com.ua;Rail.insider;
+rakhiv.rayon.in.ua;Район.Рахів;Закарпатська
+rama.com.ua;ПАНОРАМА;Сумська
+ratne.rayon.in.ua;Район.Ратне;Волинська
+ratusha.if.ua;Ратуша;Івано-Франківська
+ratusha.lviv.ua;Газета Ратуша;Львівська
+rayon.in.ua;Район.in.ua;національне
+rbc.ua;РБК-Україна;національне
+real-vin.com;Реал;
+realgazeta.com.ua;Реальна газета;Луганська
+realno.net;Реально;Тернопільська
+recovery.win;Вікно відновлення;національне
+reform.energy;Реформа енергетики;національне
+region.dp.ua;Дніпро Регіон;Дніпропетровська
+regionews.ua;RegioNews;Київ
+relocate.to;Relocate.to;національне
+report.if.ua;Репортер;Івано-Франківська
+reporter-ua.com;Репортер;Запорізька
+reporters.media;Reporters;національне
+resh.news;Решетилівщина.UA;Полтавська
+retailers.ua;Retailers;національне
+ria-m.tv;РИА Мелітополь;Запорізька
+ridna.ua;Рідна;національне
+rionews.com.ua;Р.І.О;
+risu.ua;RISU;
+ritm.tv;Ритм TV;
+rivne.media;Рівне Медіа;Рівненська
+rivne.online;Rivne.online;Рівненська
+rivne.rayon.in.ua;Район.Рівне;Рівненська
+rivne1.tv;Рівне 1;Рівненська
+rivnenews.com.ua;Рівненські новини;Рівненська
+rivnepost.rv.ua;Рівне Post;Рівненська
+root-nation.com;Root Nation;національне
+rozdilna.rayon.in.ua;Район.Роздільна;Одеська
+rozhyshche.rayon.in.ua;Район.Рожище;Волинська
+rubryka.com;Рубрика;національне
+rudana.com.ua;Рудана;Дніпропетровська
+rvnews.rv.ua;Rvnews.rv.ua;
+rybalka.net.ua;Telekanal Rybalka;
+sarny.rayon.in.ua;Район.Сарни;Рівненська
+sd.ua;Сєвєродонецьк online;Луганська
+segodnya.ua;Сегодня;національне
+sestry.eu;Sestry;національне
+sfera-tv.com.ua;Сфера-ТВ;Рівненська
+shans.com.ua;Ваш шанс;Сумська
+shatsk.rayon.in.ua;Район.Шацьк;Волинська
+shelter.in.ua;Шелтер;національне
+sheptytskyi.rayon.in.ua;Район.Шептицький;Львівська
+sho.org.ua;Sho.org.ua;Харківська
+shostka.info;Шостка инфо;Сумська
+shotam.info;#ШОТАМ;національне
+showbiz.24tv.ua;Новини шоу бізнесу в Україні та світі;
+shpalta.media;Шпальта;Чернівецька
+shpolyanochka.com.ua;Шполяночка;Черкаська
+shtab.info;Штаб.info;національне
+sichnews.ua;СічНьюз;національне
+sigmatv.com.ua;Сігма;
+skadovsk.city;Скадовськ.City;Херсонська
+skadovsk.rayon.in.ua;Район.Скадовськ;Херсонська
+sknews.net;Суспільний кореспондент;Чернігівська
+slavinfo.dn.ua;Слов'янські Відомості;Донецька
+slavuta.city;Славута.City;Хмельницька
+slavutych.info;SLAVUTYCH.info;Київська
+slidstvo.info;Слідство.Інфо;національне
+slk.kh.ua;Слобідський край;Харківська
+slovoidilo.ua;Слово і діло;національне
+slovopravdy.com.ua;Слово правди;Волинська
+smila.city;Сміла.City;Черкаська
+sobitie.com.ua;Sobitie;Дніпропетровська
+socportal.info;Соцпортал;національне
+soda.zp.ua;SODA;Запорізька
+sonce.tv;Сонце;Київ
+speka.ua;SPEKA;національне
+spilno.tv;Спільнобачення;
+sport-express.ua;СПОРТ-ЕКСПРЕС;
+sport.nv.ua;NV;національне
+sport.rayon.in.ua;Район.in.ua;національне
+sport.rbc.ua;РБК-Україна;національне
+sport.ua;Sport.ua;національне
+sport.unian.ua;Новини спорту. Нові новини України та світу сьогодні;
+sport24.ua;Спорт 24;національне
+sportanalytic.com;Спортивні новини від Sportanalytic.com;
+sportarena.ua;Sportarena;національне
+sportbusiness.media;SportBusiness.Media;національне
+sportnews.24tv.ua;24 канал;національне
+spravzhne.media;Справжнє медіа;Запорізька
+sq.com.ua;SQ;Харківська
+stan.space;СТАН;національне
+starkon.city;Старокостянтинів.City;Хмельницька
+stb.ua;СТБ;національне
+stolica.news;Столиця NEWS;Київ
+stopcor.org;СтопКор;
+stopfake.org;StopFake;національне
+storinka.com.ua;Storinka.com.ua;національне
+stv.detector.media;Детектор медіа;національне
+styler.rbc.ua;РБК-Україна;національне
+subota.online;Субота;Житомирська
+sud.ua;Судово-юридична газета;національне
+sumy.media;Суми Медіа;Сумська
+sumy.today;Суми Today;Сумська
+sumynews.com;sumynews.com;Сумська
+superagronom.com;SuperAgronom;національне
+suspilne.media;Суспільне Новини;національне
+svaliava.rayon.in.ua;Район.Свалява;Закарпатська
+svatove.city;Сватове.City;Луганська
+svesa.online;Свеса.Online;Сумська
+svoboda.te.ua;Свобода;Тернопільська
+sylapravdy.com;Сила правди;Волинська
+tabloid.pravda.com.ua;Українська правда;національне
+te.20minut.ua;20 хвилин. Тернопіль;Тернопільська
+te.ridna.ua;Рідна Тернопільщина;Тернопільська
+techno.24tv.ua;Новини 24;
+techno.nv.ua;NV;національне
+techno.znaj.ua;Znaj.ua;національне
+techtoday.in.ua;TechToday;
+telegazeta.com.ua;ТЕЛЕгазета;Луганська
+telegraf.com.ua;Telegraf;національне
+telegraf.in.ua;Кременчуцький Телеграф;Полтавська
+teleprostir.com;ТелеПростір;
+tenews.org.ua;TeNews;Тернопільська
+ternopoliany.te.ua;Тернополяни;Тернопільська
+terrikon.com;terrikon.com;національне
+tet.tv;ТЕТ;національне
+texno.novyny.live;Новини.LIVE;національне
+texty.org.ua;Тексти;національне
+thebuchacity.com;Thebuchacity;Київська
+thedefender.media;Defender Media;національне
+thegard.city;Гард.City;Миколаївська
+thepage.ua;The Page;національне
+thepharma.media;The Pharma Media;національне
+thepublic.info;ThePublic;національне
+thesis.od.ua;Теза Одещини;Одеська
+theukrainiancapital.com;The Ukrainian Capital;національне
+theukrainians.org;The Ukrainians;
+tiachiv.rayon.in.ua;Район.Тячів;Закарпатська
+timer-odessa.net;Таймер;Одеська
+times.kharkiv.ua;Харків Times;Харківська
+times.od.ua;Times.od.ua;Одеська
+timeua.info;Время (газета);
+tochka.net;Точка;національне
+today.ua;Today.ua;національне
+topgir.com.ua;ТопЖир;національне
+toretsk.city;Торецьк.City;Донецька
+traktorist.ua;Traktorist.ua;національне
+transkarpatia.net;Transkarpatia;Закарпатська
+transport.novyny.live;Новини.LIVE;національне
+travel.24tv.ua;24 канал;національне
+tribun.com.ua;Трибун;Луганська
+tribuna.com;Трибуна;національне
+tribune.com.ua;Трибуна трудящих;
+trostianets.city;Тростянець.City;Сумська
+trueua.info;TrueUA;національне
+trybuna.sumy.ua;Трибуна.Суми;Сумська
+tsn.ua;ТСН;національне
+tulchin.online;Тульчин Онлайн;Вінницька
+turiysk.rayon.in.ua;Район.Турійськ;Волинська
+tv.kyiv24.news;Київ;Київ
+tv.suspilne.media;Перший канал Суспільного Мовлення;національне
+tv4.te.ua;TV-4;
+tv5.zp.ua;TV5;Запорізька
+tv7.ua;ТВ-7;Донецька
+tv7plus.com;TV 7+;Хмельницька
+tvfreedom.io;FREEДOM;Київ
+tvmtm.online;МТМ;
+tvoemisto.tv;Твоє місто;Львівська
+tykyiv.com;ТиКиїв;Київ
+tyzhden.ua;Український тиждень;національне
+u-news.com.ua;U-News;національне
+ua-football.com;UA-Футбол;національне
+ua.korrespondent.net;korrespondent.net;
+ua.krymr.com;Крим.Реалії;Крим
+ua.news;UA.News;національне
+ua.tribuna.com;Tribuna.com;національне
+uacrisis.org;Український кризовий медіа-центр;
+uaenergy.com.ua;UA Energy;національне
+uagolos.com;Голос українською;національне
+uamotors.com.ua;UAMotors;національне
+uaportal.com;UA Portal;національне
+uaprom.info;Uaprom.info;Дніпропетровська
+uareview.com;UaReview;
+uatv.ua;UATV;національне
+uc.kr.ua;Украина-Центр;
+uhl.com.ua;UHL Sport;
+ukr.radio;Українське радіо;національне
+ukragroconsult.com;UkrAgroConsult;національне
+ukrainer.net;Ukraїner;національне
+ukraineworld.org;UkraineWorld;національне
+ukrainianwall.com;Головні новини України та світу;
+ukrainianweek.com;Ukrainian Week;
+ukranews.com;Українські новини;національне
+ukrfootball.ua;UkrFootball;національне
+ukrinform.de;Укрінформ;національне
+ukrinform.es;Укрінформ;національне
+ukrinform.fr;Укрінформ;національне
+ukrinform.jp;Укрінформ;національне
+ukrinform.net;Ukrinform EN;національне
+ukrinform.pl;Укрінформ;національне
+ukrinform.ua;Укрінформ;національне
+ukrlife.tv;UKRLIFE.TV;
+ukrmedia.news;UkrMedia;національне
+ukrmilitary.com;Ukrainian Military Pages;національне
+ukurier.gov.ua;Урядовий кур'єр;національне
+uman.info;Умань інфо;Черкаська
+umj.com.ua;Український медичний часопис;національне
+umoloda.kyiv.ua;Україна молода;
+unian.info;УНІАН EN;національне
+unian.net;УНІАН;національне
+unian.ua;УНІАН;національне
+unn.ua;УНН;національне
+upoltavi.com.ua;У Полтаві;Полтавська
+uprom.info;Український промисловий портал;національне
+usionline.com;Юго-Восток;Одеська
+usm.media;Ukrainian Shipping Magazine;Одеська
+uzhgorod.in;Ужгород.in;Закарпатська
+uzhgorod.net.ua;Ужгород.net;Закарпатська
+uzhhorod.rayon.in.ua;Район.Ужгород;Закарпатська
+v-p-v.com;Все Про Все;Тернопільська
+v-variant.com.ua;Східний Варіант;Донецька
+varash.rayon.in.ua;Район.Вараш;Рівненська
+varianty.lviv.ua;Варіанти;Львівська
+varosh.com.ua;Varosh;Закарпатська
+vasilkov.info;Вечірній Васильків;
+vchasno.news;Вчасні Новини;Донецька
+vchasnoua.com;Вчасно;Донецька
+vchysia.media;Вчися.Медіа;національне
+vctr.media;Vector;національне
+vechirka.com.ua;Вечірня газета;
+vechirniy.kyiv.ua;Вечірній Київ;Київ
+versii.cv.ua;Версії;Чернівецька
+versii.if.ua;Версії;Івано-Франківська
+vestgazeta.com.ua;Вість;Чернігівська
+vesti.dp.ua;Вісті Придніпров’я;Дніпропетровська
+veteran.com.ua;Ветеран;національне
+vezha.ua;Вежа;Вінницька
+vgolos.ua;Останні новини Львова та України;
+vgorode.ua;Vgorode;національне
+vgoru.org;Вгору;Херсонська
+viche.ck.ua;Вісті Черкащини;Черкаська
+vidbudova.zp.ua;Відбудова.Запоріжжя;Запорізька
+vidomo.media;Відомо;Дніпропетровська
+vikka.ua;ТРК ВІККА;Черкаська
+vikna.if.ua;Вікна;Івано-Франківська
+vikna.tv;Вікна-новини;національне
+village.com.ua;The Village Україна;національне
+vilne.org.ua;Вільне життя плюс;
+vilnohirsk.in.ua;Вільногірськ IN.UA;Дніпропетровська
+vinbazar.com;Vinbazar.com;Вінницька
+vinnitsa.info;Вінниця ІНФО;Вінницька
+vinnitsaok.com.ua;Вінниця ОК;Вінницька
+vinnychyna.online;Вінниччина Онлайн;Вінницька
+vinnytsia.name;Екологія, наука й технології;Вінницька
+vinnytsia.today;vinnytsia.today;
+vinrayon.online;Вінницький район Онлайн;Вінницька
+visnyk-irpin.com.ua;Ірпінський вісник;
+visti.ks.ua;Новости Херсона;Херсонська
+vitatv.com.ua;ВІТА;Вінницька
+viva.ua;Viva;національне
+vlasno.info;Власно.інфо;Вінницька
+vn.20minut.ua;20 хвилин. Вінниця;Вінницька
+vo.od.ua;Вечерняя Одесса;
+vo.ridna.ua;Рідна Волинь;Волинська
+vogue.ua;Vogue UA;національне
+voicecrimea.com.ua;Голос Криму;Крим
+volleyball.ua;;
+volnorez.com.ua;Волнорез;Одеська
+volnovakha.city;Волноваха.City;Донецька
+volodymyr.rayon.in.ua;Район. Володимир;Волинська
+volodymyrets.city;Володимирець.City;Рівненська
+volyn.com.ua;Волинь-нова;Волинська
+volyn24.com;Волинь 24;Волинська
+volyninfo.com;Волинь Інфо;Волинська
+volynnews.com;Волинь Online;Волинська
+volynonline.com;Волинь Оnline;Волинська
+volynpost.com;ВолиньPost;Волинська
+volynua.com;Volyn UA;Волинська
+vorskla1930.com.ua;Ворскла;Сумська
+vox.ukraine.org;VoxCheck;національне
+voxukraine.org;VoxUkraine;національне
+voznesensk.rayon.in.ua;Район.voznesensk;Миколаївська
+vpoltave.info;Полтавський портал новин;Полтавська
+vsesvit-journal.com;Всесвіт;
+vsim.ua;Всім;Хмельницька
+vsisumy.com;Всі Суми;Сумська
+vsn.ua;Волинські старожитності;Волинська
+vsviti.com.ua;ВСВІТІ;національне
+vycherpno.ck.ua;Вичерпно;Черкаська
+vyzhivka.rayon.in.ua;Район.Стара Вижівка;Волинська
+wallnews.org;ИА WallNews;Херсонська
+war.obozrevatel.com;OBOZ.UA;
+war.telegraf.com.ua;Телеграф;національне
+wave.rbc.ua;РБК-Україна;національне
+webtv.net.ua;Дитинець;національне
+westnews.if.ua;WestNews.if.ua;Івано-Франківська
+weukraine.tv;Ми — Україна;Київ
+wz.lviv.ua;Високий Замок;Львівська
+xm-inside.com;ХМ-ІНСАЙД;Хмельницька
+xsport.ua;XSPORT;національне
+yampil.info;Ямпіль.INFO;Сумська
+ye.ua;Є;Хмельницька
+yug.odessa.ua;Юг : независимая газета;Одеська
+yug.today;Південь сьогодні;Одеська
+yur-gazeta.com;Юридична газета;національне
+yuzhne.city;Южне.City;Одеська
+z-l.com.ua;Новини України та Світу;Запорізька
+z-polus.info;Західний полюс;
+zabor.zp.ua;ЗаБор;Запорізька
+zaborona.com;Заборона;національне
+zahid.espreso.tv;Еспресо.Захід;Львівська
+zahidfront.com.ua;Західний інформаційний фронт;Тернопільська
+zaholovok.com.ua;Zaholovok.com.ua (Закарпаття. Про головне);Закарпатська
+zakarpatpost.net;Закарпатський Post;Закарпатська
+zakarpattya.net.ua;Закарпаття онлайн;Закарпатська
+zakordon.rayon.in.ua;Район.Закордон;національне
+zakvisnyk.com.ua;Закарпатський Вісник;Закарпатська
+zaporizhzhya.znaj.ua;Znaj.ua;Запорізька
+zaxid.net;ZAXID.NET;Львівська
+zbruc.eu;Збруч;Львівська
+zdorovia.com.ua;Країна Здоров'я;національне
+zemliak.com;Zemliak.com;національне
+zhar.org.ua;ЖАР.INFO;Хмельницька
+zhitomir-online.com;Житомир online;Житомирська
+zhitomir.info;Житомир.info;Житомирська
+zhitomir.today;Житомир Today;Житомирська
+zhmerynka.city;Жмеринка.City;Вінницька
+zhmerynka.online;Жмеринка Онлайн;Вінницька
+zhovtivody.city;Жовті Води. City;Дніпропетровська
+zhzh.info;Житомирська житниця;Житомирська
+zk.ridna.ua;Рідне Закарпаття;Закарпатська
+zk.znaj.ua;Znaj.ua;Закарпатська
+zlatopil.com;Златопіль;Кіровоградська
+zmi.ck.ua;ЗMI.ck.ua;Черкаська
+zmina.info;ZMINA;національне
+zmist.pl.ua;ЗМІСТ;Полтавська
+zn.ua;Дзеркало тижня;національне
+znaimo.com.ua;;
+znaj.ua;Знай;національне
+znamyanka.city;Знам'янка.City;Кіровоградська
+zolochiv.city;Золочів Вечірній;Львівська
+zoomua.tv;Zoom;
+zorilebucovinei.com;Zorile Bucovinei;
+zoryanyy.tv;Зоряний;
+zp.reporter.ua;РЕПОРТЕР;Запорізька
+zp.ridna.ua;Рідна Запоріжжя;Запорізька
+zp.vgorode.ua;Vgorode Запоріжжя;Запорізька
+zprz.city;ZPRZ.CITY;Запорізька
+zt.20minut.ua;20 хвилин Житомир;Житомирська
+zt.ridna.ua;Рідна Житомирщина;Житомирська
+zvistka.top;Звістка;Волинська
