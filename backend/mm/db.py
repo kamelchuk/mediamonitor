@@ -1,5 +1,7 @@
 import asyncio
 
+from sqlalchemy import text
+
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from mm.config import get_settings
@@ -24,7 +26,11 @@ def session() -> AsyncSession:
 
 
 async def init_db() -> None:
+    """Створити таблиці. Кілька сервісів стартують одночасно, тому в Postgres
+    беремо advisory-lock, щоб create_all виконував лише один із них."""
     async with engine().begin() as conn:
+        if conn.dialect.name == "postgresql":
+            await conn.execute(text("SELECT pg_advisory_xact_lock(727274)"))
         await conn.run_sync(Base.metadata.create_all)
 
 
