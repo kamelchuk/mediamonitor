@@ -127,6 +127,8 @@ async def run(bot: Bot) -> None:
     while True:
         try:
             await send_instant(bot)
+            from mm.bot.positions import send_alerts
+            await send_alerts(bot)
             local = datetime.now(tz)
             key = f"{local:%Y-%m-%d}-{local.hour}"
             if local.hour in hours and key != last_digest:

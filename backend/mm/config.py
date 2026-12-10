@@ -39,6 +39,15 @@ class Settings(BaseSettings):
     backfill_concurrency: int = 6
     backfill_host_delay_sec: float = 2.0
     backfill_max_per_site: int = 3000
+    # «Зміна позиції»: витяг заяв і порівняння через Claude API
+    anthropic_api_key: str = ""
+    positions_extract_model: str = "claude-opus-5-5"
+    positions_compare_model: str = "claude-opus-5-5"
+    positions_daily_calls: int = 600     # стеля викликів моделі на добу
+    positions_interval_sec: int = 120
+    positions_backfill_days: int = 90
+    positions_backfill_max: int = 40     # скільки архівних матеріалів аналізувати на нову особу
+    positions_min_gap_days: int = 3      # порівнюємо лише із заявами, старшими за N днів
     digest_hours: str = "9,18"         # години дайджесту (Київ)
     timezone: str = "Europe/Kyiv"
 

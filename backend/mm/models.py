@@ -96,3 +96,84 @@ class Delivery(Base):
     sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
     skipped: Mapped[bool] = mapped_column(Boolean, default=False)  # ліміт тарифу тощо
     feedback: Mapped[int | None] = mapped_column(Integer)  # 1 = 👍, -1 = 👎
+
+
+# ---------- «Зміна позиції і суперечності» ----------
+
+class Person(Base):
+    """Публічна особа, за заявами якої стежимо. Спільна для всіх користувачів."""
+    __tablename__ = "persons"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(200))
+    key: Mapped[str] = mapped_column(String(200), unique=True)  # нормалізоване ім'я
+    query: Mapped[str] = mapped_column(Text)                    # запит у синтаксисі mm.query
+    public: Mapped[bool | None] = mapped_column(Boolean)        # None = ще не перевірено
+    backfill_done: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PersonWatch(Base):
+    __tablename__ = "person_watches"
+    __table_args__ = (UniqueConstraint("user_id", "person_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    person_id: Mapped[int] = mapped_column(ForeignKey("persons.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Statement(Base):
+    """Заява особи, витягнута з матеріалу."""
+    __tablename__ = "statements"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    person_id: Mapped[int] = mapped_column(ForeignKey("persons.id", ondelete="CASCADE"), index=True)
+    mention_id: Mapped[str] = mapped_column(ForeignKey("mentions.id", ondelete="CASCADE"), index=True)
+    quote: Mapped[str] = mapped_column(Text)
+    quote_key: Mapped[str] = mapped_column(String(120), index=True)  # для відсіву передруків
+    direct: Mapped[bool] = mapped_column(Boolean, default=False)     # пряма цитата / власний пост
+    theme: Mapped[str] = mapped_column(String(200))
+    claim: Mapped[str] = mapped_column(Text)
+    stance: Mapped[int] = mapped_column(Integer, default=0)          # −2..+2
+    conditions: Mapped[str | None] = mapped_column(Text)
+    said_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+    compared: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class PositionAlert(Base):
+    """Знайдена можлива зміна позиції або суперечність між двома заявами."""
+    __tablename__ = "position_alerts"
+    __table_args__ = (UniqueConstraint("old_id", "new_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    person_id: Mapped[int] = mapped_column(ForeignKey("persons.id", ondelete="CASCADE"), index=True)
+    old_id: Mapped[int] = mapped_column(ForeignKey("statements.id", ondelete="CASCADE"))
+    new_id: Mapped[int] = mapped_column(ForeignKey("statements.id", ondelete="CASCADE"))
+    verdict: Mapped[str] = mapped_column(String(24))  # position_change | contradiction
+    confidence: Mapped[float] = mapped_column()
+    explanation: Mapped[str] = mapped_column(Text)
+    after_event: Mapped[str | None] = mapped_column(Text)
+    notify: Mapped[bool] = mapped_column(Boolean, default=True)  # False — знайдено в архіві
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class PositionDelivery(Base):
+    __tablename__ = "position_deliveries"
+    __table_args__ = (UniqueConstraint("alert_id", "user_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    alert_id: Mapped[int] = mapped_column(ForeignKey("position_alerts.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    feedback: Mapped[int | None] = mapped_column(Integer)
+
+
+class KV(Base):
+    """Дрібний службовий стан (курсори, лічильники)."""
+    __tablename__ = "kv"
+    key: Mapped[str] = mapped_column(String(100), primary_key=True)
+    value: Mapped[str] = mapped_column(Text)
+
+
+class PersonScan(Base):
+    """Матеріал уже проаналізовано для цієї особи (щоб не платити за повтор)."""
+    __tablename__ = "person_scans"
+    person_id: Mapped[int] = mapped_column(ForeignKey("persons.id", ondelete="CASCADE"), primary_key=True)
+    mention_id: Mapped[str] = mapped_column(ForeignKey("mentions.id", ondelete="CASCADE"), primary_key=True)

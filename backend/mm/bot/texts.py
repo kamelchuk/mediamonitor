@@ -27,6 +27,7 @@ HELP = (
     "<b>Команди</b>\n"
     "/new — нова тема\n/topics — мої теми\n"
     "/search слова — пошук за день, тиждень, місяць, 3 або 12 місяців\n"
+    "/positions — зміна позиції публічних осіб (Профі, Бізнес)\n"
     "/plan — тариф\n/help — ця довідка"
 )
 
@@ -46,6 +47,7 @@ MENU_NEW = "➕ Нова тема"
 MENU_SEARCH = "🔎 Разовий пошук"
 MENU_PLAN = "💳 Тариф"
 MENU_HELP = "❓ Довідка"
+MENU_ALL = {MENU_TOPICS, MENU_NEW, MENU_SEARCH, MENU_PLAN, MENU_HELP}
 
 
 def plans_text(current: str) -> str:
@@ -56,7 +58,9 @@ def plans_text(current: str) -> str:
         lim = f"до {p.daily_notifications} сповіщень/день" if p.daily_notifications else "без ліміту сповіщень"
         price = "0" if p.price_uah == 0 else (f"від {p.price_uah}" if p.code == "agency" else str(p.price_uah))
         lines.append(f"{mark}<b>{p.title}</b> — {price} грн: {p.max_topics} тем, {src}, {lim}, "
-                     f"архів {p.archive_days} дн.")
+                     f"архів {p.archive_days} дн."
+                     + (f", зміна позиції: {p.persons} осіб" if p.persons else ""))
+    lines.append("\nМодуль «Зміна позиції» окремо: +299 грн за 5 осіб.")
     lines.append("\nОплата карткою (Monobank, LiqPay, WayForPay) з'явиться найближчим часом. "
                  "Щоб перейти на платний тариф уже зараз, напишіть нам.")
     return "\n".join(lines)

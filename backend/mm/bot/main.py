@@ -11,6 +11,7 @@ from aiogram.types import BotCommand
 from mm import db
 from mm.bot import notifier
 from mm.bot.handlers import router
+from mm.bot.positions import router as positions_router
 from mm.config import get_settings
 from mm.search import backend
 from mm.services import sync_all_topics
@@ -19,6 +20,7 @@ COMMANDS = [
     BotCommand(command="new", description="Нова тема"),
     BotCommand(command="topics", description="Мої теми"),
     BotCommand(command="search", description="Разовий пошук"),
+    BotCommand(command="positions", description="Зміна позиції"),
     BotCommand(command="plan", description="Тариф"),
     BotCommand(command="help", description="Довідка"),
 ]
@@ -33,6 +35,7 @@ async def run() -> None:
     await sync_all_topics()
     bot = Bot(s.bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher(storage=MemoryStorage())
+    dp.include_router(positions_router)  # раніше за загальний router із fallback
     dp.include_router(router)
     await bot.set_my_commands(COMMANDS)
     asyncio.create_task(notifier.run(bot))

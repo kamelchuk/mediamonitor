@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 
 from mm import db
 from mm.config import get_settings
-from mm.models import Delivery, Mention, Source, Topic, User
+from mm.models import Delivery, Mention, PersonWatch, PositionDelivery, Source, Topic, User
 from mm.plans import get_plan
 from mm.query import build_forms, forms_from_json, forms_to_json, match_tokens, parse
 from mm.search import LocalBackend, TopicSpec, backend
@@ -216,6 +216,8 @@ async def delete_user(tg_id: int) -> None:
         topic_ids = list(await s.scalars(select(Topic.id).where(Topic.user_id == u.id)))
         await s.execute(Delivery.__table__.delete().where(Delivery.topic_id.in_(topic_ids)))
         await s.execute(Topic.__table__.delete().where(Topic.user_id == u.id))
+        await s.execute(PositionDelivery.__table__.delete().where(PositionDelivery.user_id == u.id))
+        await s.execute(PersonWatch.__table__.delete().where(PersonWatch.user_id == u.id))
         await s.delete(u)
         await s.commit()
     for tid in topic_ids:

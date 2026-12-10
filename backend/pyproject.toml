@@ -19,6 +19,7 @@ dependencies = [
   "pyyaml>=6.0",
   "pymorphy3>=2.0",
   "pymorphy3-dicts-uk>=2.4",
+  "anthropic>=2.19",
 ]
 
 [project.optional-dependencies]

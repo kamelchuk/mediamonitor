@@ -19,6 +19,7 @@ class Plan:
     archive_days: int
     kinds: tuple[str, ...]  # які типи джерел входять у тариф
     digests: bool           # дайджести 9:00 / 18:00
+    persons: int = 0        # «Зміна позиції»: скільки осіб можна відстежувати
 
     @property
     def telegram(self) -> bool:
@@ -30,9 +31,9 @@ PLANS: dict[str, Plan] = {
     for p in [
         Plan("start", "Старт", 0, 5, 20, 7, ("media",), digests=False),
         Plan("personal", "Особистий", 149, 10, None, 30, ("media", "telegram"), digests=True),
-        Plan("pro", "Профі", 499, 20, None, 365, ALL_KINDS, digests=True),
-        Plan("business", "Бізнес", 1490, 50, None, 365, ALL_KINDS, digests=True),
-        Plan("agency", "Агенція", 4900, 200, None, 365, ALL_KINDS, digests=True),
+        Plan("pro", "Профі", 499, 20, None, 365, ALL_KINDS, digests=True, persons=2),
+        Plan("business", "Бізнес", 1490, 50, None, 365, ALL_KINDS, digests=True, persons=10),
+        Plan("agency", "Агенція", 4900, 200, None, 365, ALL_KINDS, digests=True, persons=50),
     ]
 }
 

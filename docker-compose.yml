@@ -56,6 +56,10 @@ services:
     <<: *backend
     command: ["python", "-m", "mm.collector.social"]
 
+  positions:
+    <<: *backend
+    command: ["python", "-m", "mm.positions.worker"]
+
   bot:
     <<: *backend
     command: ["python", "-m", "mm.bot.main"]
