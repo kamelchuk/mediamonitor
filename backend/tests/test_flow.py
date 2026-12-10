@@ -89,6 +89,7 @@ async def test_admin_gets_max_plan(setup_db, monkeypatch):
 
 async def test_api_search_and_stats(setup_db):
     from httpx import ASGITransport, AsyncClient
+    from mm.api.main import app
     async with db.session() as s:
         rss = (await s.scalars(select(Source).where(Source.kind == "rss"))).first()
     c = Collector()
