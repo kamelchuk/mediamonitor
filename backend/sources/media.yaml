@@ -21,7 +21,7 @@
 - {name: Апостроф, kind: sitemap, url: "https://apostrophe.ua/pub/sitemaps_ukr/sitemap-google-news.xml"}
 - {name: Gazeta.ua, kind: rss, url: "https://gazeta.ua/rss"}
 - {name: Бабель, kind: rss, url: "https://babel.ua/rss.xml", quality: imi_white}
-- {name: ZAXID.NET, kind: rss, url: "https://zaxid.net/rss/1.xml", region: Львівщина}
+- {name: ZAXID.NET, kind: rss, url: "https://zaxid.net/rss/1.xml", region: Львівська}
 - {name: Інтерфакс-Україна, kind: rss, url: "https://interfax.com.ua/news/general.rss"}
 - {name: Forbes Україна, kind: rss, url: "https://forbes.ua/rss/news.xml"}
 - {name: Kyiv Independent, kind: rss, url: "https://kyivindependent.com/news-archive/rss/"}

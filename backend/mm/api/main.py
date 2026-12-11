@@ -150,7 +150,7 @@ async def showcase() -> dict:
         kinds = dict((await s.execute(select(Source.kind, func.count()).where(
             Source.active.is_(True)).group_by(Source.kind))).all())
         regions = await s.scalar(select(func.count(func.distinct(Source.region))).where(
-            Source.active.is_(True), Source.region.is_not(None))) or 0
+            Source.active.is_(True), Source.region.is_not(None), Source.region != "національне")) or 0
         total = await s.scalar(select(func.count()).select_from(Mention)) or 0
         n_day = await s.scalar(select(func.count()).select_from(Mention).where(
             Mention.published_at >= day, Mention.published_at <= now)) or 0

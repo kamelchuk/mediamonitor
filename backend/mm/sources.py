@@ -59,7 +59,9 @@ async def check_all() -> None:
     await db.init_db()
     c = Collector()
     async with db.session() as s:
-        sources = list(await s.scalars(select(Source)))
+        # соцмережі читає сервіс social через API, тут їх не перевіряємо (інакше вимикались би)
+        sources = list(await s.scalars(select(Source).where(
+            Source.kind.not_in(("bluesky", "threads")))))
 
         async def one(src: Source) -> None:
             src.etag = src.last_modified = None  # інакше 304 рахується як «порожньо»
