@@ -133,7 +133,11 @@ class Backfill:
                             roots.append(urljoin(base + "/", loc))
         except httpx.HTTPError:
             pass
-        return roots or [base + "/sitemap.xml", base + "/sitemap_index.xml"]
+        # стандартні адреси пробуємо завжди: у robots.txt буває зламаний рядок Sitemap
+        for d in (base + "/sitemap.xml", base + "/sitemap_index.xml"):
+            if d not in roots:
+                roots.append(d)
+        return roots
 
     async def article_urls(self, base: str, cutoff: datetime) -> list[tuple[str, datetime | None]]:
         queue = await self.sitemap_roots(base)
