@@ -51,6 +51,7 @@ _DATE = re.compile(r"^(\d{1,2})\s+(" + "|".join(MONTHS_GEN) + r")\s+(\d{4})\s+р
 _CHAIR = re.compile(r"Веде засідання\b.*?\b([" + _UP + r"][" + _UP + r"’'\-]+\s+[" + _UP + r"]\.\s?[" + _UP + r"]\.)")
 _NAME = r"[" + _UP + r"][" + _UP + r"’'\-]+(?:\s[" + _UP + r"][" + _UP + r"’'\-]+)?\s[" + _UP + r"]\.\s?(?:[" + _UP + r"]\.)?"
 _HEAD = re.compile(r"^(ГОЛОВУЮЧИЙ|ГОЛОВУЮЧА|ГОЛОСИ? ІЗ ЗАЛУ|ГОЛОС ІЗ ЗАЛУ|" + _NAME + r")(.*)$", re.DOTALL)
+_ONLY_NAME = re.compile(r"^" + _NAME + r"$")
 _REMARK = re.compile(r"^\((?:[^()]{0,80})\)\.?$")
 _SKIP_SPEAKERS = ("ГОЛОСИ ІЗ ЗАЛУ", "ГОЛОС ІЗ ЗАЛУ", "ГОЛОСИ ІЗ ЗАЛУ")
 
@@ -129,7 +130,7 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
             break
     if day is None:
         return []
-    chair = ""
+    chair, chair_next = "", False
     clock = dtime(10, 0)
     speeches: list[Speech] = []
     cur: dict | None = None
@@ -143,10 +144,17 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
                                        next((x for x in cur["parts"] if len(x.split()) >= 4), cur["parts"][0])))
 
     for p in pars[start:]:
-        cm = _CHAIR.search(p)
-        if cm and p.startswith("Веде засідання"):
-            chair = _WS.sub(" ", cm.group(1))
+        if p.startswith("Веде засідання"):
+            # головують по черзі; прізвище буває в цьому ж абзаці або в наступному
+            cm = _CHAIR.search(p)
+            chair = _WS.sub(" ", cm.group(1)) if cm else ""
+            chair_next = not cm
             continue
+        if chair_next:
+            chair_next = False
+            if _ONLY_NAME.match(p):
+                chair = p
+                continue
         tm = _TIME.match(p)
         if tm:
             clock = dtime(int(tm.group(1)) % 24, int(tm.group(2)), int(tm.group(3) or 0))
@@ -158,7 +166,7 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
             close()
             name, role, text = head
             if name.startswith("ГОЛОВУЮЧ"):
-                name = f"{chair} (головуючий)" if chair else name.capitalize()
+                name = f"{chair} ({name.lower()})" if chair else name.capitalize()
             cur = {"speaker": _WS.sub(" ", name), "role": role, "clock": clock, "parts": [text] if text else []}
         elif cur is not None:
             cur["parts"].append(p)
