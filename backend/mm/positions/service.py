@@ -24,7 +24,7 @@ from mm import db
 from mm.config import get_settings
 from mm.models import (KV, Mention, Person, PersonScan, PersonWatch, PositionAlert,
                        PositionDelivery, Source, Statement, User)
-from mm.plans import ALL_KINDS, get_plan
+from mm.plans import ALL_KINDS, SEARCH_KINDS, get_plan  # noqa: F401
 from mm.positions.llm import LLM, StatementView
 from mm.query import build_forms, matches, parse
 from mm.text import normalize, tokenize
@@ -377,7 +377,7 @@ class Pipeline:
     async def backfill(self, person: Person) -> int:
         """Архів за positions_backfill_days: щоб нові заяви було з чим порівнювати."""
         from mm.services import search_mentions
-        found = await search_mentions(person.query, set(ALL_KINDS),
+        found = await search_mentions(person.query, set(SEARCH_KINDS),
                                       days=self.st.positions_backfill_days,
                                       size=self.st.positions_backfill_max * 3)
         q = parse(person.query)

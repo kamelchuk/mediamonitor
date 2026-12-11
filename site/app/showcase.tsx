@@ -16,7 +16,7 @@ export type Showcase = {
 const API = process.env.NEXT_PUBLIC_API_URL ?? "https://api.mediamonitor.org.ua";
 const KIND: Record<string, [string, string]> = {
   media: ["📰", "Онлайн-ЗМІ"], telegram: ["✈️", "Telegram"], youtube: ["▶️", "YouTube"],
-  bluesky: ["🦋", "Bluesky"], threads: ["🧵", "Threads"],
+  bluesky: ["🦋", "Bluesky"], threads: ["🧵", "Threads"], rada: ["🏛", "Стенограми Ради"],
 };
 const MONTHS = ["січ", "лют", "бер", "квіт", "трав", "черв", "лип", "серп", "вер", "жовт", "лист", "груд"];
 const fmt = (n: number) => n.toLocaleString("uk-UA");

@@ -12,6 +12,7 @@ from aiogram import Bot
 from aiogram.exceptions import TelegramForbiddenError, TelegramRetryAfter
 from sqlalchemy import func, select
 
+from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db
 from mm.bot.cards import mention_card, short_line
 from mm.bot.keyboards import feedback_kb
@@ -127,7 +128,7 @@ async def _collector_last() -> datetime | None:
     """Коли колектор востаннє опитав джерело (backfill і дозбір цю мітку не оновлюють)."""
     async with db.session() as s:
         last = await s.scalar(select(func.max(Source.last_checked)).where(
-            Source.kind.not_in(("bluesky", "threads"))))
+            Source.kind.not_in(VIRTUAL_KINDS)))
     if last is None:
         return None
     return last if last.tzinfo else last.replace(tzinfo=timezone.utc)

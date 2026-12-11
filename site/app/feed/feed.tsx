@@ -5,11 +5,11 @@ import { botTopicLink } from "../lib/bot";
 const API = process.env.NEXT_PUBLIC_API_URL ?? "https://api.mediamonitor.org.ua";
 const KINDS: [string, string, string][] = [
   ["media", "📰", "Онлайн-ЗМІ"], ["telegram", "✈️", "Telegram"], ["youtube", "▶️", "YouTube"],
-  ["bluesky", "🦋", "Bluesky"], ["threads", "🧵", "Threads"],
+  ["bluesky", "🦋", "Bluesky"], ["threads", "🧵", "Threads"], ["rada", "🏛", "Стенограми Ради"],
 ];
 const ICON = Object.fromEntries(KINDS.map(([k, i]) => [k, i]));
 const PERIODS: [number, string][] = [[1, "1 год"], [6, "6 год"], [24, "доба"], [168, "тиждень"]];
-const DEFAULT_KINDS = ["media", "telegram", "youtube", "bluesky", "threads"];
+const DEFAULT_KINDS = ["media", "telegram", "youtube", "bluesky", "threads", "rada"];
 
 type Item = { id: string; url: string; title: string; snippet: string; source: string; source_id: number;
   kind: string; region: string | null; official: boolean; published_at: string; dups: number };

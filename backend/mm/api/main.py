@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy import func, select
 
+from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db, services
 from mm.models import Mention, Source  # noqa: F401
 from mm.morph import suggest_variants
@@ -82,7 +83,7 @@ class SearchOut(BaseModel):
 async def search(q: str = Query(..., max_length=300), days: int = Query(7, ge=1, le=365),
                  limit: int = Query(10, ge=1, le=20)) -> SearchOut:
     """Публічний демо-пошук для сайту: за 1–365 днів, до 20 найсвіжіших результатів."""
-    total, found = await services.search_mentions_total(q, set(services.ALL_KINDS),
+    total, found = await services.search_mentions_total(q, set(services.SEARCH_KINDS),
                                                         days=days, size=limit)
     return SearchOut(total=total, days=days, items=[
         MentionOut(url=m.url, title=m.title, source=src.name, kind=src.media_kind,
@@ -114,7 +115,7 @@ async def sources() -> list[SourceOut]:
     """Публічний каталог джерел моніторингу для сайту."""
     async with db.session() as s:
         rows = await s.scalars(select(Source).where(
-            Source.active.is_(True), Source.kind.not_in(("bluesky", "threads"))).order_by(Source.name))
+            Source.active.is_(True), Source.kind.not_in(VIRTUAL_KINDS)).order_by(Source.name))
         out, seen = [], set()
         for src in rows:
             url = public_url(src)
@@ -218,7 +219,7 @@ async def trends_api() -> dict:
     hero = None
     if top:
         hero = dict(top[0])
-        found = await services.search_mentions(hero["label"], set(services.ALL_KINDS), days=1, size=3)
+        found = await services.search_mentions(hero["label"], set(services.SEARCH_KINDS), days=1, size=3)
         hero["headlines"] = [{"title": m.title[:160], "url": m.url, "source": src.name,
                               "kind": src.media_kind, "published_at": m.published_at.isoformat()}
                              for m, src in found]
@@ -231,7 +232,7 @@ async def trends_api() -> dict:
 # ---------- повна стрічка з фільтрами ----------
 
 KIND_DB = {"media": ("rss", "sitemap"), "telegram": ("telegram",), "youtube": ("youtube",),
-           "bluesky": ("bluesky",), "threads": ("threads",)}
+           "bluesky": ("bluesky",), "threads": ("threads",), "rada": ("rada",)}
 
 
 def _title_key(title: str) -> str:

@@ -13,7 +13,7 @@ from mm.query import build_forms, forms_from_json, forms_to_json, match_tokens, 
 from mm.search import LocalBackend, TopicSpec, backend
 from mm.text import tokenize
 
-from mm.plans import ALL_KINDS  # noqa: E402
+from mm.plans import ALL_KINDS, SEARCH_KINDS, with_implied  # noqa: E402,F401
 ADMIN_PLAN = "agency"
 
 
@@ -56,7 +56,7 @@ async def get_topic(user_id: int, topic_id: int) -> Topic | None:
 def allowed_kinds(user: User, wanted: set[str]) -> set[str]:
     plan = get_plan(user.plan)
     kinds = set(wanted) & set(plan.kinds)
-    return kinds or {"media"}
+    return with_implied(kinds or {"media"})
 
 
 def topic_spec(t: Topic, user: User) -> TopicSpec:

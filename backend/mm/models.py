@@ -44,7 +44,8 @@ class Topic(Base):
 
     @property
     def source_kinds(self) -> set[str]:
-        return {s for s in self.sources.split(",") if s}
+        from mm.plans import with_implied
+        return with_implied({s for s in self.sources.split(",") if s})
 
 
 class Source(Base):

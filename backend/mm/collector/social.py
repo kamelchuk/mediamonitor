@@ -66,7 +66,8 @@ async def ensure_source(kind: str, name: str, active: bool) -> Source:
     async with db.session() as s:
         src = await s.scalar(select(Source).where(Source.url == kind))
         if src is None:
-            src = Source(kind=kind, url=kind, name=name, backfill_done=True)
+            src = Source(kind=kind, url=kind, name=name, backfill_done=True,
+                         quality="official" if kind == "rada" else None)
             s.add(src)
         src.active = active
         await s.commit()
@@ -222,6 +223,9 @@ async def run() -> None:
             log.info("%s enabled", name)
         else:
             log.info("%s disabled (no credentials in .env)", name)
+    from mm.collector.rada import run_rada
+    rada = await ensure_source("rada", "Стенограми Верховної Ради", True)
+    jobs.append(run_rada(c, rada))
     if not jobs:
         while True:  # нічого не налаштовано — чекаємо, не перезапускаючи контейнер
             await asyncio.sleep(3600)

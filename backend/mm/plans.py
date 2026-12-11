@@ -5,8 +5,22 @@ from dataclasses import dataclass
 # Типи джерел. bluesky і threads — пошук за словами по всій мережі.
 ALL_KINDS: tuple[str, ...] = ("media", "telegram", "youtube", "bluesky", "threads")
 KIND_LABELS = {"media": "Онлайн-ЗМІ", "telegram": "Telegram", "youtube": "YouTube",
-               "bluesky": "Bluesky", "threads": "Threads"}
-KIND_ICONS = {"media": "📰", "telegram": "✈️", "youtube": "▶️", "bluesky": "🦋", "threads": "🧵"}
+               "bluesky": "Bluesky", "threads": "Threads", "rada": "Стенограми Ради"}
+KIND_ICONS = {"media": "📰", "telegram": "✈️", "youtube": "▶️", "bluesky": "🦋", "threads": "🧵", "rada": "🏛"}
+# Стенограми пленарних засідань Верховної Ради: офіційне джерело, окремо не обирається,
+# іде разом з онлайн-ЗМІ в кожному тарифі.
+IMPLIED_KINDS = {"media": ("rada",)}
+SEARCH_KINDS: tuple[str, ...] = ALL_KINDS + ("rada",)
+# Джерела без власної адреси для опитування (збираються окремими службами).
+VIRTUAL_KINDS: tuple[str, ...] = ("bluesky", "threads", "rada")
+
+
+def with_implied(kinds: set[str]) -> set[str]:
+    out = set(kinds)
+    for k, extra in IMPLIED_KINDS.items():
+        if k in out:
+            out.update(extra)
+    return out
 
 
 @dataclass(frozen=True)

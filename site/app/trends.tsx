@@ -11,7 +11,7 @@ export type Trends = {
   popular: Record<string, Popular[]>;
 };
 
-const ICON: Record<string, string> = { media: "📰", telegram: "✈️", youtube: "▶️", bluesky: "🦋", threads: "🧵" };
+const ICON: Record<string, string> = { media: "📰", telegram: "✈️", youtube: "▶️", bluesky: "🦋", threads: "🧵", rada: "🏛" };
 const fmt = (n: number) => n.toLocaleString("uk-UA");
 const x = (g: number) => "×" + g.toLocaleString("uk-UA", { maximumFractionDigits: 1 });
 const DAYS = ["нд", "пн", "вт", "ср", "чт", "пт", "сб"];

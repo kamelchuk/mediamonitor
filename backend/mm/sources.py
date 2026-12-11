@@ -13,6 +13,7 @@ import sys
 import yaml
 from sqlalchemy import select
 
+from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db
 from mm.collector.runner import Collector
 from mm.models import Mention, Source
@@ -44,7 +45,7 @@ async def import_files(paths: list[str], prune: bool = False) -> None:
                     updated += 1
         if prune:
             for src in list(await s.scalars(select(Source).where(
-                    Source.url.not_in(seen), Source.kind.not_in(("bluesky", "threads"))))):
+                    Source.url.not_in(seen), Source.kind.not_in(VIRTUAL_KINDS)))):
                 has = await s.scalar(select(Mention.id).where(Mention.source_id == src.id).limit(1))
                 if has:
                     src.active = False
@@ -61,7 +62,7 @@ async def check_all() -> None:
     async with db.session() as s:
         # соцмережі читає сервіс social через API, тут їх не перевіряємо (інакше вимикались би)
         sources = list(await s.scalars(select(Source).where(
-            Source.kind.not_in(("bluesky", "threads")))))
+            Source.kind.not_in(VIRTUAL_KINDS))))
 
         async def one(src: Source) -> None:
             src.etag = src.last_modified = None  # інакше 304 рахується як «порожньо»

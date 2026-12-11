@@ -16,6 +16,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
+from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db
 from mm.filters import is_air_alert
 from mm.config import get_settings
@@ -167,7 +168,7 @@ class Collector:
         now = datetime.now(timezone.utc)
         async with db.session() as s:
             sources = list(await s.scalars(select(Source).where(
-                Source.active.is_(True), Source.kind.not_in(("bluesky", "threads")))))
+                Source.active.is_(True), Source.kind.not_in(VIRTUAL_KINDS))))
             due = [src for src in sources if self.due(src, now)]
             random.shuffle(due)
             results = await asyncio.gather(*(self.process_source(src) for src in due))
