@@ -1,7 +1,7 @@
 import Demo from "./demo";
 import ShowcaseBlock, { type Showcase } from "./showcase";
-
-const BOT = "https://t.me/mediamonitoruabot";
+import TrendsBlock, { type Trends } from "./trends";
+import { BOT } from "./lib/bot";
 
 const plans = [
   { name: "Старт", price: "0", items: ["5 тем", "онлайн-ЗМІ", "до 20 сповіщень на день", "архів 7 днів"] },
@@ -25,6 +25,17 @@ async function getShowcase(): Promise<Showcase | null> {
   }
 }
 
+async function getTrends(): Promise<Trends | null> {
+  const base = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL;
+  if (!base) return null;
+  try {
+    const r = await fetch(`${base}/trends`, { next: { revalidate: 300 } });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 async function getStats(): Promise<Stats | null> {
   const base = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL;
   if (!base) return null;
@@ -39,13 +50,14 @@ async function getStats(): Promise<Stats | null> {
 const fmt = (n?: number) => (typeof n === "number" ? n : 0).toLocaleString("uk-UA");
 
 export default async function Home() {
-  const [stats, showcase] = await Promise.all([getStats(), getShowcase()]);
+  const [stats, showcase, trends] = await Promise.all([getStats(), getShowcase(), getTrends()]);
   return (
     <>
       <header className="top">
         <div className="wrap">
           <a className="brand" href="/"><img src="/logo.svg" alt="" />МедіаМонітор</a>
           <nav className="nav">
+            <a className="link" href="/feed">Стрічка</a>
             <a className="link" href="/sources">Джерела</a>
             <a className="btn btn-primary" href={BOT}>Відкрити бот</a>
           </nav>
@@ -71,12 +83,25 @@ export default async function Home() {
         </div>
       </div>
 
+      {trends && Array.isArray(trends.trending) && (trends.hero || trends.trending.length > 0) && (
+        <section style={{ paddingBottom: 0 }}>
+          <div className="wrap">
+            <h2>Тема дня</h2>
+            <p className="muted" style={{ marginTop: 0 }}>Про що сьогодні пишуть помітно більше, ніж зазвичай. Оновлюється кожні 20 хвилин.</p>
+            <TrendsBlock data={trends} />
+          </div>
+        </section>
+      )}
+
       {showcase && Array.isArray(showcase.daily) && (
         <section>
           <div className="wrap">
             <h2>Що ми бачимо просто зараз</h2>
             <ShowcaseBlock initial={showcase} />
-            <p style={{ marginTop: 16 }}><a href="/sources">Повний каталог джерел →</a></p>
+            <p style={{ marginTop: 16, display: "flex", gap: 24, flexWrap: "wrap" }}>
+              <a href="/feed">Дивитися всю стрічку з фільтрами →</a>
+              <a href="/sources">Повний каталог джерел →</a>
+            </p>
           </div>
         </section>
       )}

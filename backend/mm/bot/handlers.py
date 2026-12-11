@@ -38,9 +38,36 @@ async def _user(obj: Message | CallbackQuery):
 
 # ---------- старт і довідка ----------
 
+def decode_start_topic(args: str | None) -> str | None:
+    """Посилання з сайту «Стежити за темою»: /start t_<base64url(utf-8)>."""
+    import base64
+    if not args or not args.startswith("t_"):
+        return None
+    raw = args[2:]
+    try:
+        q = base64.urlsafe_b64decode(raw + "=" * (-len(raw) % 4)).decode("utf-8").strip()
+    except Exception:  # noqa: BLE001
+        return None
+    return q[:200] if q and parse(q).alts else None
+
+
 @router.message(CommandStart())
-async def start(msg: Message, state: FSMContext) -> None:
+async def start(msg: Message, state: FSMContext, command: CommandObject | None = None) -> None:
     user = await _user(msg)
+    wanted = decode_start_topic(command.args if command else None)
+    if wanted:
+        plan = get_plan(user.plan)
+        active = [t for t in await services.list_topics(user.id) if t.active]
+        if len(active) >= plan.max_topics:
+            await msg.answer(f"На тарифі «{plan.title}» можна до {plan.max_topics} тем. "
+                             "Видаліть зайву тему (/topics) або змініть тариф (/plan).",
+                             reply_markup=kb.main_menu())
+            return
+        await state.clear()
+        await state.set_state(NewTopic.query)
+        await msg.answer(f"Створюємо тему «{html.escape(wanted)}».", reply_markup=kb.main_menu())
+        await _take_query(msg, state, wanted)
+        return
     topics = await services.list_topics(user.id)
     if topics:
         await msg.answer("З поверненням! Меню внизу.", reply_markup=kb.main_menu())
@@ -105,6 +132,10 @@ async def got_query(msg: Message, state: FSMContext) -> None:
     if query.startswith("/") or not parse(query).alts:
         await msg.answer("Не бачу слів для пошуку. Спробуйте ще раз або /cancel.")
         return
+    await _take_query(msg, state, query)
+
+
+async def _take_query(msg: Message, state: FSMContext, query: str) -> None:
     preview, variants = _forms_preview(query)
     await state.update_data(query=query, variants=variants)
     await msg.answer(preview, reply_markup=kb.forms_kb(bool(variants)))

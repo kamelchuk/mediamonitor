@@ -61,3 +61,13 @@ async def test_trending_and_popular(setup_db):
     assert all(t["label"] != "НБУ" for t in top)  # стабільне — не тренд
     pop = await trends.popular(7)
     assert pop[0]["label"] == "НБУ" and pop[0]["n"] == 140
+
+
+def test_start_deeplink_decode():
+    import base64
+    from mm.bot.handlers import decode_start_topic
+    p = "t_" + base64.urlsafe_b64encode("Укренерго".encode()).decode().rstrip("=")
+    assert decode_start_topic(p) == "Укренерго"
+    assert decode_start_topic("t_!!!") is None
+    assert decode_start_topic("abc") is None
+    assert decode_start_topic(None) is None

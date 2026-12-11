@@ -25,6 +25,7 @@ export default async function Sources() {
         <div className="wrap">
           <a className="brand" href="/"><img src="/logo.svg" alt="" />МедіаМонітор</a>
           <nav className="nav">
+            <a className="link" href="/feed">Стрічка</a>
             <a className="link" href="/sources">Джерела</a>
             <a className="btn btn-primary" href="https://t.me/mediamonitoruabot">Відкрити бот</a>
           </nav>
