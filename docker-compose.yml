@@ -60,6 +60,10 @@ services:
     <<: *backend
     command: ["python", "-m", "mm.positions.worker"]
 
+  trends:
+    <<: *backend
+    command: ["python", "-m", "mm.trends"]
+
   bot:
     <<: *backend
     command: ["python", "-m", "mm.bot.main"]

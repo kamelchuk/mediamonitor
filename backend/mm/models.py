@@ -177,3 +177,13 @@ class PersonScan(Base):
     __tablename__ = "person_scans"
     person_id: Mapped[int] = mapped_column(ForeignKey("persons.id", ondelete="CASCADE"), primary_key=True)
     mention_id: Mapped[str] = mapped_column(ForeignKey("mentions.id", ondelete="CASCADE"), primary_key=True)
+
+
+class TermDaily(Base):
+    """Скільки матеріалів за день згадували слово чи ім'я (для «Теми дня»).
+    day — дата за Києвом YYYY-MM-DD або '24h' для ковзної доби."""
+    __tablename__ = "term_daily"
+    day: Mapped[str] = mapped_column(String(10), primary_key=True)
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    label: Mapped[str] = mapped_column(String(120))
+    n: Mapped[int] = mapped_column(Integer)

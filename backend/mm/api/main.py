@@ -90,6 +90,7 @@ async def search(q: str = Query(..., max_length=300), days: int = Query(7, ge=1,
 
 
 class SourceOut(BaseModel):
+    id: int
     kind: str
     name: str
     url: str
@@ -121,7 +122,7 @@ async def sources() -> list[SourceOut]:
             if key in seen:  # у сайту може бути кілька стрічок
                 continue
             seen.add(key)
-            out.append(SourceOut(kind=src.media_kind, name=src.name, url=url, region=src.region))
+            out.append(SourceOut(id=src.id, kind=src.media_kind, name=src.name, url=url, region=src.region))
         return out
 
 
@@ -197,3 +198,149 @@ async def showcase() -> dict:
     }
     _showcase_cache = (time.monotonic(), data)
     return data
+
+
+# ---------- тема дня і популярні теми ----------
+
+_trends_cache: tuple[float, dict] | None = None
+
+
+@app.get("/trends")
+async def trends_api() -> dict:
+    """«Тема дня» (що зростає за добу) і «Найпопулярніші теми» за 1/7/30 днів. Кеш 5 хв."""
+    import time
+
+    from mm import trends
+    global _trends_cache
+    if _trends_cache and time.monotonic() - _trends_cache[0] < 300:
+        return _trends_cache[1]
+    top = await trends.trending(8)
+    hero = None
+    if top:
+        hero = dict(top[0])
+        found = await services.search_mentions(hero["label"], set(services.ALL_KINDS), days=1, size=3)
+        hero["headlines"] = [{"title": m.title[:160], "url": m.url, "source": src.name,
+                              "kind": src.media_kind, "published_at": m.published_at.isoformat()}
+                             for m, src in found]
+    data = {"trending": top, "hero": hero,
+            "popular": {str(d): await trends.popular(d, 10) for d in (1, 7, 30)}}
+    _trends_cache = (time.monotonic(), data)
+    return data
+
+
+# ---------- повна стрічка з фільтрами ----------
+
+KIND_DB = {"media": ("rss", "sitemap"), "telegram": ("telegram",), "youtube": ("youtube",),
+           "bluesky": ("bluesky",), "threads": ("threads",)}
+
+
+def _title_key(title: str) -> str:
+    from mm.text import tokenize
+    return " ".join(tokenize(title)[:10])
+
+
+@app.get("/feed")
+async def feed(q: str = Query("", max_length=300), hours: int = Query(24, ge=1, le=168),
+               kinds: str = Query(""), region: str = Query("", max_length=64),
+               source_id: int | None = None, collapse: bool = True, quotes: bool = False,
+               before: str | None = None, since: str | None = None,
+               limit: int = Query(20, ge=1, le=50)) -> dict:
+    """Стрічка «Щойно знайдено»: фільтри за словами, періодом, типом, областю, джерелом;
+    передруки (однакові заголовки) згортаються; since — лише лічильник нових для автооновлення."""
+    from datetime import datetime, timedelta, timezone
+
+    from sqlalchemy import or_
+
+    from mm.search import LocalBackend
+    from mm.snippet import make_snippet
+    from mm.text import tokenize
+    from mm.query import match_tokens
+
+    now = datetime.now(timezone.utc)
+    start = now - timedelta(hours=hours)
+    wanted = [k for k in kinds.split(",") if k in KIND_DB] or list(KIND_DB)
+    tq = parse(q) if q.strip() else None
+    forms = build_forms(tq) if tq and tq.alts else None
+    b = backend()
+    ids: list[str] | None = None
+    if forms is not None and not isinstance(b, LocalBackend):
+        _, ids = await b.search(tq, forms, set(KIND_DB), since=start, size=2000)
+
+    def base(stmt, with_kinds: bool = True):
+        stmt = stmt.where(Mention.published_at >= start, Mention.published_at <= now)
+        if with_kinds:
+            stmt = stmt.where(Source.kind.in_([k for w in wanted for k in KIND_DB[w]]))
+        if region == "*":
+            stmt = stmt.where(Source.region.is_not(None), Source.region != "національне")
+        elif region:
+            stmt = stmt.where(Source.region == region)
+        if source_id:
+            stmt = stmt.where(Source.id == source_id)
+        if quotes:
+            stmt = stmt.where(or_(*[c.contains(m) for c in (Mention.title, Mention.snippet)
+                                    for m in ("«", "\"", "“")]))
+        if ids is not None:
+            stmt = stmt.where(Mention.id.in_(ids or ["-"]))
+        return stmt
+
+    def local_ok(m: Mention) -> bool:
+        if forms is None or ids is not None:
+            return True
+        return bool(match_tokens(tq, tokenize(f"{m.title}\n{m.snippet or ''}"), forms))
+
+    async with db.session() as s:
+        # лічильники за типами (без фільтра типу), для бокової панелі
+        facets: dict[str, int] = {k: 0 for k in KIND_DB}
+        if forms is None or ids is not None:
+            for k, n in (await s.execute(base(select(Source.kind, func.count()).select_from(Mention)
+                                                  .join(Source), with_kinds=False)
+                                             .group_by(Source.kind))).all():
+                facets["media" if k in ("rss", "sitemap") else k] += n
+        stmt = base(select(Mention, Source).join(Source)).order_by(Mention.published_at.desc())
+        new_count = 0
+        if since:
+            try:
+                t = datetime.fromisoformat(since)
+                new_count = await s.scalar(base(select(func.count()).select_from(Mention).join(Source))
+                                           .where(Mention.published_at > t)) or 0
+            except ValueError:
+                pass
+        if before:
+            try:
+                stmt = stmt.where(Mention.published_at < datetime.fromisoformat(before))
+            except ValueError:
+                pass
+        rows = (await s.execute(stmt.limit(limit * 5 if collapse else limit * 2))).all()
+        if forms is not None and ids is None:  # без OpenSearch — фільтруємо тут
+            rows = [r for r in rows if local_ok(r[0])]
+            for m, src in rows:
+                facets[src.media_kind] += 1
+        total = sum(facets[k] for k in wanted)
+    items: list[dict] = []
+    groups: dict[str, dict] = {}
+    for m, src in rows:
+        key = _title_key(m.title) if collapse else m.id
+        if key in groups:
+            groups[key]["dups"] += 1
+            continue
+        if len(items) >= limit:
+            continue
+        snippet_src = f"{m.title}. {m.snippet or ''}"
+        item = {"id": m.id, "url": m.url, "title": m.title[:200],
+                "snippet": make_snippet(snippet_src, tq, forms) if forms else
+                make_snippet(m.snippet or "", parse(""), {}, width=200),
+                "source": src.name, "source_id": src.id, "kind": src.media_kind,
+                "region": src.region, "official": (src.quality or "") == "official",
+                "published_at": m.published_at.isoformat(), "dups": 0}
+        groups[key] = item
+        items.append(item)
+    return {"total": total, "facets": facets, "items": items, "new": new_count,
+            "next_before": items[-1]["published_at"] if len(items) >= limit else None}
+
+
+@app.get("/regions")
+async def regions() -> list[str]:
+    async with db.session() as s:
+        rows = await s.scalars(select(Source.region).where(
+            Source.active.is_(True), Source.region.is_not(None)).distinct().order_by(Source.region))
+        return [r for r in rows if r and r != "національне"]

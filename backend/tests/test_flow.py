@@ -213,3 +213,22 @@ async def test_stall_alert(setup_db, monkeypatch):
     await notifier.check_stall(bot, admins)
     assert "не відповідає" in bot.sent[-1][1]
     get_settings.cache_clear()
+
+
+async def test_api_feed(setup_db):
+    import mm.api.main as api
+    async with db.session() as s:
+        rss, tg = list(await s.scalars(select(Source).order_by(Source.id)))
+    c = Collector()
+    now = datetime.now(timezone.utc)
+    await c.save_and_match(rss, Item("https://ex.ua/1", "Кличко провів нараду", "Мер Кличко сказав «так»", now), "Мер Кличко сказав «так»")
+    await c.save_and_match(rss, Item("https://ex.ua/2", "Кличко провів нараду", "Передрук", now), "Передрук")
+    await c.save_and_match(tg, Item("https://t.me/testchan/5", "Про погоду", "Сонячно", now), "Сонячно")
+    d = await api.feed(q="", hours=24, kinds="", region="", source_id=None, collapse=True, quotes=False,
+                       before=None, since=None, limit=20)
+    assert d["facets"]["media"] == 2 and d["facets"]["telegram"] == 1
+    assert len(d["items"]) == 2 and any(i["dups"] == 1 for i in d["items"])
+    d = await api.feed(q="Кличко", hours=24, kinds="media", region="", source_id=None, collapse=False,
+                       quotes=True, before=None, since=None, limit=20)
+    assert [i["url"] for i in d["items"]] == ["https://ex.ua/1"] and "<b>" in d["items"][0]["snippet"]
+    await c.http.aclose()
