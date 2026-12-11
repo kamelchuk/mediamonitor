@@ -184,3 +184,23 @@ async def test_api_showcase(setup_db):
     assert data["top_sources"][0]["name"] == "Приклад" and data["latest"][0]["url"] == "https://ex.ua/a"
     assert data["by_kind_day"] == {"media": 1}
     await c.http.aclose()
+
+
+async def test_stall_alert(setup_db, monkeypatch):
+    from datetime import timedelta
+    from mm.config import get_settings
+    from mm.models import Mention
+    monkeypatch.setenv("MM_ADMIN_USERNAMES", "kamelchuk")
+    get_settings.cache_clear()
+    notifier._stall_alerted = False
+    await services.get_or_create_user(555, "kamelchuk", "Ю")
+    async with db.session() as s:
+        src = (await s.scalars(select(Source))).first()
+        old = datetime.now(timezone.utc) - timedelta(hours=2)
+        s.add(Mention(id="x", source_id=src.id, url="u", title="t", published_at=old, collected_at=old))
+        await s.commit()
+    bot = FakeBot()
+    await notifier.check_stall(bot)
+    await notifier.check_stall(bot)  # не повторюємо
+    assert len(bot.sent) == 1 and "зупинився" in bot.sent[0][1]
+    get_settings.cache_clear()

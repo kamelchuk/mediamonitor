@@ -119,6 +119,36 @@ async def send_digests(bot: Bot) -> int:
     return sent
 
 
+STALL_AFTER = timedelta(minutes=30)
+_stall_alerted = False
+
+
+async def check_stall(bot: Bot) -> None:
+    """Якщо нові матеріали не надходять понад 30 хв, попередити адміністраторів у боті."""
+    global _stall_alerted
+    st = get_settings()
+    async with db.session() as s:
+        last = await s.scalar(select(func.max(Mention.collected_at)))
+        if last is None:
+            return
+        last = last if last.tzinfo else last.replace(tzinfo=timezone.utc)
+        stalled = datetime.now(timezone.utc) - last > STALL_AFTER
+        if stalled == _stall_alerted:
+            return
+        names = {x.strip().lstrip("@").lower() for x in st.admin_usernames.split(",") if x.strip()}
+        admins = [u.tg_id for u in await s.scalars(select(User))
+                  if u.tg_id in st.admin_ids or (u.username and u.username.lower() in names)]
+    _stall_alerted = stalled
+    mins = int((datetime.now(timezone.utc) - last).total_seconds() // 60)
+    text = (f"⚠️ Збір зупинився: нових матеріалів немає {mins} хв. Перевірте collector на сервері."
+            if stalled else "✅ Збір відновився, нові матеріали знову надходять.")
+    for tg in admins:
+        try:
+            await _send(bot, tg, text)
+        except TelegramForbiddenError:
+            pass
+
+
 async def run(bot: Bot) -> None:
     st = get_settings()
     tz = ZoneInfo(st.timezone)
@@ -129,6 +159,7 @@ async def run(bot: Bot) -> None:
             await send_instant(bot)
             from mm.bot.positions import send_alerts
             await send_alerts(bot)
+            await check_stall(bot)
             local = datetime.now(tz)
             key = f"{local:%Y-%m-%d}-{local.hour}"
             if local.hour in hours and key != last_digest:
