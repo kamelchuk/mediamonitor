@@ -123,3 +123,77 @@ async def sources() -> list[SourceOut]:
             seen.add(key)
             out.append(SourceOut(kind=src.media_kind, name=src.name, url=url, region=src.region))
         return out
+
+
+# ---------- вітрина головної сторінки ----------
+
+_showcase_cache: tuple[float, dict] | None = None
+
+
+@app.get("/showcase")
+async def showcase() -> dict:
+    """Жива статистика для головної: джерела, обсяги, динаміка, топ джерел, свіжі матеріали.
+    Кешується на 60 с, бо сторінку відкривають усі відвідувачі."""
+    import time
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+
+    from mm.config import get_settings
+    global _showcase_cache
+    if _showcase_cache and time.monotonic() - _showcase_cache[0] < 60:
+        return _showcase_cache[1]
+    now = datetime.now(timezone.utc)
+    day, month = now - timedelta(hours=24), now - timedelta(days=30)
+    tz = ZoneInfo(get_settings().timezone)
+    counts = await services.source_counts()
+    async with db.session() as s:
+        kinds = dict((await s.execute(select(Source.kind, func.count()).where(
+            Source.active.is_(True)).group_by(Source.kind))).all())
+        regions = await s.scalar(select(func.count(func.distinct(Source.region))).where(
+            Source.active.is_(True), Source.region.is_not(None))) or 0
+        total = await s.scalar(select(func.count()).select_from(Mention)) or 0
+        n_day = await s.scalar(select(func.count()).select_from(Mention).where(
+            Mention.published_at >= day, Mention.published_at <= now)) or 0
+        n_month = await s.scalar(select(func.count()).select_from(Mention).where(
+            Mention.published_at >= month, Mention.published_at <= now)) or 0
+        # по типах за добу
+        kind_col = Source.kind
+        by_kind_raw = (await s.execute(select(kind_col, func.count()).join(Mention).where(
+            Mention.published_at >= day, Mention.published_at <= now).group_by(kind_col))).all()
+        by_kind: dict[str, int] = {}
+        for k, n in by_kind_raw:
+            mk = "media" if k in ("rss", "sitemap") else k
+            by_kind[mk] = by_kind.get(mk, 0) + n
+        # динаміка за 30 днів (за київським часом)
+        times = await s.scalars(select(Mention.published_at).where(
+            Mention.published_at >= month, Mention.published_at <= now))
+        daily: dict[str, int] = {}
+        for t in times:
+            t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+            key = t.astimezone(tz).strftime("%Y-%m-%d")
+            daily[key] = daily.get(key, 0) + 1
+        today = now.astimezone(tz).date()
+        days = [(today - timedelta(days=i)).isoformat() for i in range(29, -1, -1)]
+        top = (await s.execute(select(Source.name, Source.kind, func.count().label("n")).join(Mention)
+                               .where(Mention.published_at >= day, Mention.published_at <= now)
+                               .group_by(Source.id, Source.name, Source.kind)
+                               .order_by(func.count().desc()).limit(8))).all()
+        latest = (await s.execute(select(Mention, Source).join(Source).where(
+            Mention.published_at <= now).order_by(Mention.published_at.desc()).limit(8))).all()
+        last = await s.scalar(select(func.max(Mention.collected_at)))
+    data = {
+        "sources": {"media": counts.get("media", 0), "telegram": counts.get("telegram", 0),
+                    "youtube": counts.get("youtube", 0)},
+        "networks": [n for n, k in (("Bluesky", "bluesky"), ("Threads", "threads")) if kinds.get(k)],
+        "regions": regions,
+        "mentions": {"total": total, "day": n_day, "month": n_month},
+        "by_kind_day": by_kind,
+        "daily": [{"date": d, "n": daily.get(d, 0)} for d in days],
+        "top_sources": [{"name": n, "kind": "media" if k in ("rss", "sitemap") else k, "n": c}
+                        for n, k, c in top],
+        "latest": [{"title": m.title[:160], "url": m.url, "source": src.name, "kind": src.media_kind,
+                    "published_at": m.published_at.isoformat()} for m, src in latest],
+        "last_collected_at": last.isoformat() if last else None,
+    }
+    _showcase_cache = (time.monotonic(), data)
+    return data

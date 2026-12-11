@@ -168,3 +168,19 @@ async def test_api_sources(setup_db):
     assert ("media", "https://ex.ua/") in urls and ("telegram", "https://t.me/testchan") in urls
     assert ("youtube", "https://www.youtube.com/channel/UCabc") in urls
     assert sum(1 for i in items if i.url == "https://ex.ua/") == 1
+
+
+async def test_api_showcase(setup_db):
+    import mm.api.main as api
+    api._showcase_cache = None
+    async with db.session() as s:
+        rss = (await s.scalars(select(Source).where(Source.kind == "rss"))).first()
+    c = Collector()
+    now = datetime.now(timezone.utc)
+    await c.save_and_match(rss, Item("https://ex.ua/a", "Новина А", "Текст", now), "Текст")
+    data = await api.showcase()
+    assert data["mentions"]["day"] == 1 and data["mentions"]["total"] == 1
+    assert len(data["daily"]) == 30 and data["daily"][-1]["n"] == 1
+    assert data["top_sources"][0]["name"] == "Приклад" and data["latest"][0]["url"] == "https://ex.ua/a"
+    assert data["by_kind_day"] == {"media": 1}
+    await c.http.aclose()

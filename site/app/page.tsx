@@ -1,4 +1,5 @@
 import Demo from "./demo";
+import ShowcaseBlock, { type Showcase } from "./showcase";
 
 const BOT = "https://t.me/mediamonitoruabot";
 
@@ -9,9 +10,20 @@ const plans = [
   { name: "Бізнес", price: "1 490", items: ["50 тем", "порівняння з конкурентами", "API і вебхуки", "10 користувачів"] },
 ];
 
-export const revalidate = 600; // лічильники оновлюються раз на 10 хвилин
+export const dynamic = "force-dynamic"; // дані з API під час запиту (кеш: вітрина 1 хв, лічильники 10 хв)
 
 type Stats = { media: number; telegram: number; mentions: number };
+
+async function getShowcase(): Promise<Showcase | null> {
+  const base = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL;
+  if (!base) return null;
+  try {
+    const r = await fetch(`${base}/showcase`, { next: { revalidate: 60 } });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
+}
 
 async function getStats(): Promise<Stats | null> {
   const base = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_API_URL;
@@ -27,7 +39,7 @@ async function getStats(): Promise<Stats | null> {
 const fmt = (n?: number) => (typeof n === "number" ? n : 0).toLocaleString("uk-UA");
 
 export default async function Home() {
-  const stats = await getStats();
+  const [stats, showcase] = await Promise.all([getStats(), getShowcase()]);
   return (
     <>
       <header className="top">
@@ -58,6 +70,16 @@ export default async function Home() {
           </div>
         </div>
       </div>
+
+      {showcase && Array.isArray(showcase.daily) && (
+        <section>
+          <div className="wrap">
+            <h2>Що ми бачимо просто зараз</h2>
+            <ShowcaseBlock initial={showcase} />
+            <p style={{ marginTop: 16 }}><a href="/sources">Повний каталог джерел →</a></p>
+          </div>
+        </section>
+      )}
 
       <section>
         <div className="wrap grid">
