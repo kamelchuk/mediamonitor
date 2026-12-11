@@ -231,8 +231,41 @@ class Backfill:
             await asyncio.sleep(600)
 
 
+async def fill_gap(since: datetime, media: bool = False) -> None:
+    """Дозібрати пропущене після простою: python -m mm.collector.backfill gap 2026-12-10T15:00+00:00
+    Telegram гортаємо назад до `since`; з --media так само проходимо sitemap сайтів.
+    Уже відомі матеріали пропускаються, сповіщень про архівне не надсилаємо."""
+    await db.init_db()
+    b = Backfill()
+    kinds = ("telegram", "rss", "sitemap") if media else ("telegram",)
+    async with db.session() as s:
+        todo = list(await s.scalars(select(Source).where(
+            Source.active.is_(True), Source.kind.in_(kinds))))
+    log.info("gap fill since %s: %d sources", since.isoformat(), len(todo))
+    total = 0
+
+    async def one(src: Source) -> None:
+        nonlocal total
+        job = b.telegram if src.kind == "telegram" else b.site
+        async with b.sem:
+            try:
+                saved, _ = await job(src, since)
+                total += saved
+            except Exception as e:  # noqa: BLE001
+                log.warning("gap %s failed: %s", src.url, e)
+    await asyncio.gather(*(one(src) for src in todo))
+    log.info("gap fill done: %d items saved", total)
+
+
 def main() -> None:
+    import sys
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    if len(sys.argv) > 2 and sys.argv[1] == "gap":
+        since = datetime.fromisoformat(sys.argv[2])
+        if since.tzinfo is None:
+            since = since.replace(tzinfo=timezone.utc)
+        asyncio.run(fill_gap(since, media="--media" in sys.argv))
+        return
     asyncio.run(Backfill().run())
 
 
