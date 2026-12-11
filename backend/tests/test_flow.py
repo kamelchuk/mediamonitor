@@ -187,20 +187,29 @@ async def test_api_showcase(setup_db):
 
 
 async def test_stall_alert(setup_db, monkeypatch):
+    import asyncio
     from datetime import timedelta
     from mm.config import get_settings
-    from mm.models import Mention
     monkeypatch.setenv("MM_ADMIN_USERNAMES", "kamelchuk")
     get_settings.cache_clear()
     notifier._stall_alerted = False
     await services.get_or_create_user(555, "kamelchuk", "Ю")
     async with db.session() as s:
-        src = (await s.scalars(select(Source))).first()
-        old = datetime.now(timezone.utc) - timedelta(hours=2)
-        s.add(Mention(id="x", source_id=src.id, url="u", title="t", published_at=old, collected_at=old))
+        for src in await s.scalars(select(Source)):
+            src.last_checked = datetime.now(timezone.utc) - timedelta(hours=2)
         await s.commit()
+    admins = await notifier._admin_ids()
     bot = FakeBot()
-    await notifier.check_stall(bot)
-    await notifier.check_stall(bot)  # не повторюємо
+    await notifier.check_stall(bot, admins)
+    await notifier.check_stall(bot, admins)  # не повторюємо
     assert len(bot.sent) == 1 and "зупинився" in bot.sent[0][1]
+
+    async def hang():
+        await asyncio.sleep(60)
+    notifier._stall_alerted = False
+    monkeypatch.setattr(notifier, "_collector_last", hang)
+    real_wait = asyncio.wait_for
+    monkeypatch.setattr(notifier.asyncio, "wait_for", lambda c, timeout: real_wait(c, 0.05))
+    await notifier.check_stall(bot, admins)
+    assert "не відповідає" in bot.sent[-1][1]
     get_settings.cache_clear()

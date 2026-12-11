@@ -123,33 +123,69 @@ STALL_AFTER = timedelta(minutes=30)
 _stall_alerted = False
 
 
-async def check_stall(bot: Bot) -> None:
-    """Якщо нові матеріали не надходять понад 30 хв, попередити адміністраторів у боті."""
-    global _stall_alerted
-    st = get_settings()
+async def _collector_last() -> datetime | None:
+    """Коли колектор востаннє опитав джерело (backfill і дозбір цю мітку не оновлюють)."""
     async with db.session() as s:
-        last = await s.scalar(select(func.max(Mention.collected_at)))
+        last = await s.scalar(select(func.max(Source.last_checked)).where(
+            Source.kind.not_in(("bluesky", "threads"))))
+    if last is None:
+        return None
+    return last if last.tzinfo else last.replace(tzinfo=timezone.utc)
+
+
+async def _admin_ids() -> list[int]:
+    st = get_settings()
+    names = {x.strip().lstrip("@").lower() for x in st.admin_usernames.split(",") if x.strip()}
+    async with db.session() as s:
+        return [u.tg_id for u in await s.scalars(select(User))
+                if u.tg_id in st.admin_ids or (u.username and u.username.lower() in names)]
+
+
+async def check_stall(bot: Bot, admins: list[int] | None = None) -> None:
+    """Попередити адміністраторів, якщо колектор не опитує джерела понад 30 хв
+    або база не відповідає (наприклад, зависла на блокуванні)."""
+    global _stall_alerted
+    try:
+        last = await asyncio.wait_for(_collector_last(), timeout=20)
         if last is None:
             return
-        last = last if last.tzinfo else last.replace(tzinfo=timezone.utc)
+        mins = int((datetime.now(timezone.utc) - last).total_seconds() // 60)
         stalled = datetime.now(timezone.utc) - last > STALL_AFTER
-        if stalled == _stall_alerted:
-            return
-        names = {x.strip().lstrip("@").lower() for x in st.admin_usernames.split(",") if x.strip()}
-        admins = [u.tg_id for u in await s.scalars(select(User))
-                  if u.tg_id in st.admin_ids or (u.username and u.username.lower() in names)]
+        problem = f"колектор не опитував джерела {mins} хв"
+    except asyncio.TimeoutError:
+        stalled, problem = True, "база даних не відповідає понад 20 с (можливе блокування)"
+    if stalled == _stall_alerted:
+        return
     _stall_alerted = stalled
-    mins = int((datetime.now(timezone.utc) - last).total_seconds() // 60)
-    text = (f"⚠️ Збір зупинився: нових матеріалів немає {mins} хв. Перевірте collector на сервері."
-            if stalled else "✅ Збір відновився, нові матеріали знову надходять.")
-    for tg in admins:
+    text = (f"⚠️ Збір зупинився: {problem}. Перевірте сервер."
+            if stalled else "✅ Збір відновився, джерела знову опитуються.")
+    for tg in admins if admins is not None else _admins_cache:
         try:
             await _send(bot, tg, text)
         except TelegramForbiddenError:
             pass
 
 
+_admins_cache: list[int] = []
+
+
+async def watchdog(bot: Bot) -> None:
+    """Окрема задача: не залежить від циклу розсилки, який теж може зависнути на базі."""
+    global _admins_cache
+    while True:
+        try:
+            _admins_cache = await asyncio.wait_for(_admin_ids(), timeout=20)
+        except Exception:  # noqa: BLE001
+            pass  # лишаємо попередній список
+        try:
+            await check_stall(bot)
+        except Exception:  # noqa: BLE001
+            log.exception("watchdog failed")
+        await asyncio.sleep(120)
+
+
 async def run(bot: Bot) -> None:
+    asyncio.create_task(watchdog(bot))
     st = get_settings()
     tz = ZoneInfo(st.timezone)
     hours = {int(h) for h in st.digest_hours.split(",") if h.strip()}
@@ -159,7 +195,6 @@ async def run(bot: Bot) -> None:
             await send_instant(bot)
             from mm.bot.positions import send_alerts
             await send_alerts(bot)
-            await check_stall(bot)
             local = datetime.now(tz)
             key = f"{local:%Y-%m-%d}-{local.hour}"
             if local.hour in hours and key != last_digest:
