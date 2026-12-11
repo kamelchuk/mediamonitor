@@ -35,6 +35,10 @@ MAX_SITEMAPS = 60            # скільки дочірніх sitemap чита�
 _URL_DATE = re.compile(r"(20\d\d)[-_/.]?(0[1-9]|1[0-2])(?:[-_/.]?(0[1-9]|[12]\d|3[01]))?(?!\d)")
 
 
+_NOT_ARTICLE = re.compile(r"/(category|categories|tag|tags|author|authors|rubric|rubrics|page|topics?)/|/(page/\d+)/?$",
+                          re.IGNORECASE)
+
+
 def url_period_end(url: str) -> datetime | None:
     """Дата з назви дочірньої карти (sitemap-2024-04.xml → кінець квітня 2024)."""
     m = _URL_DATE.search(url.rsplit("/", 1)[-1]) or _URL_DATE.search(url)
@@ -164,6 +168,8 @@ class Backfill:
                     when = e.lastmod or url_period_end(e.loc)
                     if when is None or when >= cutoff:
                         queue.append(e.loc)
+                elif _NOT_ARTICLE.search(urlsplit(e.loc).path):
+                    continue  # рубрики, теги, автори, сторінки списків
                 elif e.lastmod is not None and e.lastmod >= cutoff:
                     if urlsplit(e.loc).netloc.removeprefix("www.") == urlsplit(base).netloc.removeprefix("www."):
                         urls[canonical_url(e.loc)] = e.lastmod
