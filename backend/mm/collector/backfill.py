@@ -14,7 +14,7 @@ import logging
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 from sqlalchemy import select
@@ -128,7 +128,9 @@ class Backfill:
             if r.status_code == 200:
                 for line in r.text.splitlines():
                     if line.lower().startswith("sitemap:"):
-                        roots.append(line.split(":", 1)[1].strip())
+                        loc = line.split(":", 1)[1].strip()
+                        if loc:
+                            roots.append(urljoin(base + "/", loc))
         except httpx.HTTPError:
             pass
         return roots or [base + "/sitemap.xml", base + "/sitemap_index.xml"]
@@ -150,6 +152,9 @@ class Backfill:
             except Exception:  # noqa: BLE001 — зламаний XML
                 continue
             for e in entries:
+                e.loc = urljoin(sm, e.loc.strip())  # відносні адреси в картах сайтів
+                if not e.loc.startswith(("http://", "https://")):
+                    continue
                 if e.is_index:
                     # дочірні карти, свіжіші за межу; без lastmod — за датою в назві
                     when = e.lastmod or url_period_end(e.loc)

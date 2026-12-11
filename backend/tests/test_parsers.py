@@ -64,3 +64,30 @@ def test_url_period_end():
     assert url_period_end("https://x.ua/sitemap-2024-04.xml.gz").month == 4
     assert url_period_end("https://x.ua/sitemaps/2026/12/09.xml") is not None
     assert url_period_end("https://x.ua/sitemap-posts.xml") is None
+
+
+async def test_backfill_relative_sitemaps(monkeypatch):
+    from datetime import datetime, timedelta, timezone
+
+    from mm.collector.backfill import Backfill
+    now = datetime.now(timezone.utc)
+    pages = {
+        "https://ex.ua/robots.txt": "Sitemap: /sitemap-index.xml",
+        "https://ex.ua/sitemap-index.xml": '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            '<sitemap><loc>news.xml</loc></sitemap></sitemapindex>',
+        "https://ex.ua/news.xml": '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            f'<url><loc>/a/1</loc><lastmod>{now.isoformat()}</lastmod></url></urlset>',
+    }
+
+    class R:
+        def __init__(self, url):
+            self.status_code = 200 if url in pages else 404
+            self.text = pages.get(url, "")
+            self.content = self.text.encode()
+    b = Backfill()
+
+    async def get(url):
+        return R(url)
+    monkeypatch.setattr(b, "get", get)
+    urls = await b.article_urls("https://ex.ua", now - timedelta(days=1))
+    assert [u for u, _ in urls] == ["https://ex.ua/a/1"]
