@@ -30,7 +30,8 @@ async def setup_db():
     yield
 
 
-async def test_trending_and_popular(setup_db):
+async def test_trending_and_popular(setup_db, monkeypatch):
+    monkeypatch.setattr(trends, "MIN_SOURCES", 1)
     now = datetime.now(timezone.utc)
     async with db.session() as s:
         src = Source(kind="rss", url="https://ex.ua/rss", name="Приклад")
@@ -61,6 +62,20 @@ async def test_trending_and_popular(setup_db):
     assert all(t["label"] != "НБУ" for t in top)  # стабільне — не тренд
     pop = await trends.popular(7)
     assert pop[0]["label"] == "НБУ" and pop[0]["n"] == 140
+
+
+def test_one_site_is_not_a_topic():
+    titles = ["Симоненко - всі новини на Главред"] * 50 + ["Загинув генерал Сірченко"] * 5
+    counts, _ = count_titles(titles, [1] * 50 + [1, 2, 3, 4, 5])
+    assert term_key("Главред") not in counts
+    assert counts[term_key("Сірченко")] == 5
+
+
+def test_service_pages_excluded():
+    rx = trends._SERVICE_URL
+    assert rx.search("https://glavred.net/rubric/simonenko")
+    assert rx.search("https://www.0352.ua/estate/324619")
+    assert not rx.search("https://www.unian.ua/incidents/valeriy-zaluzhniy-zayaviv")
 
 
 def test_start_deeplink_decode():

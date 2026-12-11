@@ -20,6 +20,7 @@ from sqlalchemy import delete, func, select
 
 from mm import db
 from mm.config import get_settings
+from mm.filters import is_air_alert
 from mm.models import Mention, TermDaily
 
 log = logging.getLogger("mm.trends")
@@ -32,9 +33,15 @@ _ENDINGS = sorted(["ами", "ями", "ові", "еві", "єві", "ого", "
 STOP = {"україн", "укр", "росі", "рф", "рос", "сша", "київ", "києв", "telegram", "youtube", "facebook",
         "instagram", "tiktok", "фото", "відео", "онлайн", "новин", "головн", "сьогодн", "наживо", "live",
         "breaking", "термінов", "важлив", "оновлен", "увага", "дайджест", "добр", "ранок", "вечір",
-        "день", "тиждень", "грудн", "листопад", "січн", "лют", "україни", "x", "pdf", "ii", "iii"}
+        "день", "тиждень", "надіслат", "підписат", "підпис", "читайт", "дивіт", "украин", "ukraine", "facility", "threads", "abc", "змі", "сми", "киев", "россі", "росси", "russia", "грудн", "листопад", "січн", "лют", "україни", "x", "pdf", "ii", "iii"}
 TOP_PER_DAY = 3000
 MIN_PER_DAY = 3
+# Тема — це те, про що пишуть різні видання. Без цього вгору виходили назва сайту
+# в заголовках рубрик («…на Главред») чи оголошення про квартири з одного сайту.
+MIN_SOURCES = 4
+_SERVICE_URL = re.compile(
+    r"https?://[^/]+(/.*)?/(category|categories|tags?|authors?|rubrics?|topics?|page|estate|realty|"
+    r"nerukhomist|ads|ogoloshennya|job|jobs|vacanc\w*|catalog|poster|afisha)/", re.IGNORECASE)
 
 
 @lru_cache(maxsize=200_000)
@@ -70,11 +77,13 @@ def candidates(title: str) -> list[str]:
     return out
 
 
-def count_titles(titles: list[str]) -> tuple[Counter, dict[str, str]]:
-    """Кількість заголовків з кожним терміном і найчастіша форма для показу."""
+def count_titles(titles: list[str], source_ids: list[int] | None = None) -> tuple[Counter, dict[str, str]]:
+    """Кількість заголовків з кожним терміном і найчастіша форма для показу.
+    З source_ids лишаємо тільки терміни щонайменше з MIN_SOURCES різних джерел."""
     counts: Counter = Counter()
+    sources: dict[str, set[int]] = defaultdict(set)
     forms: dict[str, Counter] = defaultdict(Counter)
-    for t in titles:
+    for i, t in enumerate(titles):
         seen = set()
         for w in candidates(t):
             k = term_key(w)
@@ -83,6 +92,11 @@ def count_titles(titles: list[str]) -> tuple[Counter, dict[str, str]]:
             forms[k][w] += 1
             seen.add(k)
         counts.update(seen)
+        if source_ids is not None:
+            for k in seen:
+                sources[k].add(source_ids[i])
+    if source_ids is not None:
+        counts = Counter({k: n for k, n in counts.items() if len(sources[k]) >= MIN_SOURCES})
     labels = {k: f.most_common(1)[0][0] for k, f in forms.items()}
     return counts, labels
 
@@ -104,15 +118,19 @@ def _tz() -> ZoneInfo:
     return ZoneInfo(get_settings().timezone)
 
 
-async def _titles(start: datetime, end: datetime) -> list[str]:
+async def _titles(start: datetime, end: datetime) -> tuple[list[str], list[int]]:
+    """Заголовки й джерела за період, без службових сторінок, оголошень і сигналів тривоги."""
     async with db.session() as s:
-        return list(await s.scalars(select(Mention.title).where(
-            Mention.published_at >= start, Mention.published_at < end)))
+        rows = (await s.execute(select(Mention.title, Mention.source_id, Mention.url).where(
+            Mention.published_at >= start, Mention.published_at < end))).all()
+    kept = [(t, sid) for t, sid, url in rows
+            if not _SERVICE_URL.search(url or "") and not is_air_alert("", t or "")]
+    return [t for t, _ in kept], [sid for _, sid in kept]
 
 
 async def store(day: str, start: datetime, end: datetime) -> int:
-    titles = await _titles(start, end)
-    counts, labels = await asyncio.to_thread(count_titles, titles)
+    titles, source_ids = await _titles(start, end)
+    counts, labels = await asyncio.to_thread(count_titles, titles, source_ids)
     rows = [TermDaily(day=day, key=k[:80], label=labels[k][:120], n=n)
             for k, n in counts.most_common(TOP_PER_DAY) if n >= MIN_PER_DAY]
     async with db.session() as s:
@@ -157,18 +175,24 @@ async def _day_counts(days: list[str], keys: list[str]) -> dict[str, dict[str, i
 
 
 async def trending(limit: int = 8, min_today: int = 15) -> list[dict]:
-    """Що зростає: ковзна доба проти середнього за 7 попередніх повних днів."""
+    """Що зростає: ковзна доба проти середнього за 7 попередніх повних днів.
+    «Звичайний» рівень перераховуємо на нинішній обсяг збору: каталог росте, і без
+    цього будь-яке слово виглядало б як сплеск."""
     today = datetime.now(timezone.utc).astimezone(_tz()).date()
     week = [(today - timedelta(days=i)).isoformat() for i in range(7, 0, -1)]
     async with db.session() as s:
         cur = (await s.execute(select(TermDaily.key, TermDaily.label, TermDaily.n).where(
             TermDaily.day == "24h", TermDaily.n >= min_today))).all()
+        volume = dict((await s.execute(select(TermDaily.day, func.sum(TermDaily.n)).where(
+            TermDaily.day.in_([*week, "24h"])).group_by(TermDaily.day))).all())
     if not cur:
         return []
     hist = await _day_counts(week, [k for k, _, _ in cur])
+    week_volume = sum(int(volume.get(d) or 0) for d in week)
+    scale = int(volume.get("24h") or 0) / week_volume if week_volume else 1 / 7
     scored = []
     for k, label, n in cur:
-        base = sum(hist.get(k, {}).values()) / 7
+        base = sum(hist.get(k, {}).values()) * scale
         score = (n + 5) / (base + 5)
         if score < 1.5:
             continue
