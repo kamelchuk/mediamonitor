@@ -39,10 +39,11 @@ MONTHS_GEN = {"січня": 1, "лютого": 2, "березня": 3, "квіт
 
 _UP = "А-ЯІЇЄҐ"
 _LIST_RE = re.compile(
-    r"(?P<month>" + "|".join(MONTHS_NOM) + r")\s+(?P<year>\d{4})\s+року"
+    r"(?P<month>" + "|".join(MONTHS_NOM) + r")(?:</b>)?,?\s+(?P<year>\d{4})\b"
     r"|href=\"(?P<url>/meeting/stenogr/show/\d+\.html)\"[^>]*>\s*(?P<day>\d{1,2})\s*<",
     re.IGNORECASE)
 _P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
+_BR = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
 _TAG = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
 _TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$")
@@ -61,6 +62,7 @@ class Speech:
     at: datetime           # час за стенограмою (UTC)
     text: str
     n: int                 # порядковий номер виступу в стенограмі
+    lead: str = ""         # перший змістовний абзац: з нього робимо посилання на місце
 
 
 class RadaItem(Item):
@@ -76,11 +78,11 @@ class RadaItem(Item):
 
 
 def _clean(fragment: str) -> str:
-    return _WS.sub(" ", htmlmod.unescape(_TAG.sub(" ", fragment))).replace(" ", " ").strip()
+    return _WS.sub(" ", htmlmod.unescape(_TAG.sub("", _BR.sub(" ", fragment)))).replace(" ", " ").strip()
 
 
 def parse_list(html: str) -> list[tuple[str, date]]:
-    """Список стенограм поточної сесії: календар «Вересень 2026 року» → дні-посилання."""
+    """Список стенограм поточної сесії: календар «<b>Вересень</b>, 2026» → дні-посилання."""
     out: list[tuple[str, date]] = []
     month = year = None
     for m in _LIST_RE.finditer(html):
@@ -137,7 +139,8 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
             text = " ".join(cur["parts"]).strip()
             if len(text) >= MIN_LEN:
                 at = datetime.combine(day, cur["clock"], KYIV).astimezone(timezone.utc)
-                speeches.append(Speech(cur["speaker"], cur["role"], at, text[:TEXT_LEN], len(speeches) + 1))
+                speeches.append(Speech(cur["speaker"], cur["role"], at, text[:TEXT_LEN], len(speeches) + 1,
+                                       next((x for x in cur["parts"] if len(x.split()) >= 4), cur["parts"][0])))
 
     for p in pars[start:]:
         cm = _CHAIR.search(p)
@@ -163,20 +166,32 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
     return speeches
 
 
-def _fragment(text: str, words: int = 8) -> str:
-    """Текстовий фрагмент для адреси: перші слова виступу."""
-    w = re.findall(r"[\w’'\-]+", text)[:words]
-    return quote(" ".join(w), safe="")
+def _fragment(lead: str, before: str = "", words: int = 8) -> str:
+    """Текстовий фрагмент для адреси: перші слова абзацу дослівно, з розділовими знаками
+    (інакше браузер не знайде місце). Якщо такий початок уже був вище — беремо довший."""
+    w = lead.split()
+    n = words
+    while n < min(len(w), 16) and " ".join(w[:n]) in before:
+        n += 1
+    while n > 4 and len(quote(" ".join(w[:n]), safe="")) > 850:  # адреса в базі до 1000 знаків
+        n -= 1
+    return quote(" ".join(w[:n]), safe="").replace("-", "%2D")  # дефіс у фрагменті службовий
 
 
 def speech_items(page_url: str, speeches: list[Speech]) -> list[RadaItem]:
     items = []
+    before = ""
     for s in speeches:
-        first = re.split(r"(?<=[.!?…])\s", s.text, maxsplit=1)[0]
+        first = ""
+        for sentence in re.split(r"(?<=[.!?…])\s", s.text):  # саме «Дякую.» заголовком не годиться
+            first = f"{first} {sentence}".strip()
+            if len(first) >= 60:
+                break
         if len(first) > 150:
             first = first[:147].rsplit(" ", 1)[0] + "…"
         title = f"{s.speaker}: {first}"
-        url = f"{page_url}#:~:text={_fragment(s.text)}"
+        url = f"{page_url}#:~:text={_fragment(s.lead or s.text, before)}"
+        before += " " + s.text
         body = f"{s.speaker}{', ' + s.role if s.role else ''}. {s.text}"
         items.append(RadaItem(url=url, title=title, text=body, published_at=s.at,
                               key=f"{page_url}?speech={s.n}"))

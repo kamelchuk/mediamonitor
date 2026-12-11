@@ -30,3 +30,21 @@ def test_items():
     assert items[1].url.startswith(url + "#:~:text=")
     assert items[1].title.startswith("КРАВЧЕНКО О.С.: Шановний пане Голово")
     assert items[2].text.startswith("ТИЩЕНКО М.М., член Комітету")
+
+
+def test_list_real_markup():
+    """Так календар виглядає на rada.gov.ua: рік після </b>, а вгорі — межі всієї сесії."""
+    html = ('<p>Вересень 2026 року  - Січень 2027 року</p><h5><b>Вересень</b>, 2026</h5><table>'
+            '<a  href="/meeting/stenogr/show/8783.html">1</a></table><h5><b>Грудень</b>, 2026</h5>'
+            '<a  href="/meeting/stenogr/show/8863.html">11</a><h5><b>Січень</b>, 2027</h5>')
+    assert [d for _, d in parse_list(html)] == [date(2026, 9, 1), date(2026, 12, 11)]
+
+
+def test_fragment_is_verbatim():
+    from urllib.parse import unquote
+    html = ("<p>11 грудня 2026 року</p><p>10:00:00</p><p>ТИЩЕНКО М.М.</p><p>Дякую.</p>"
+            "<p>Шановний пане <span>Прем’єр</span>-міністр! Я вимагаю від уряду, щоб " + "було так " * 30 + "</p>")
+    url = speech_items("https://x/1.html", parse_stenogram(html))[0].url
+    frag = url.split("#:~:text=")[1]
+    assert "-" not in frag and "," not in frag
+    assert unquote(frag) == "Шановний пане Прем’єр-міністр! Я вимагаю від уряду, щоб"
