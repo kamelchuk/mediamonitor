@@ -202,6 +202,24 @@ class RadaDay(Base):
     video_checked: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+class RadaSitting(Base):
+    """Окреме засідання (стенограма) дня: ранкове, вечірнє, позачергове."""
+    __tablename__ = "rada_sittings"
+    url: Mapped[str] = mapped_column(String(300), primary_key=True)
+    day: Mapped[str] = mapped_column(String(10), index=True)
+    first_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class RadaVideo(Base):
+    """Усі відео дня на каналі «Рада»: ранкове й вечірнє засідання, частини."""
+    __tablename__ = "rada_videos"
+    video_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    day: Mapped[str] = mapped_column(String(10), index=True)
+    title: Mapped[str] = mapped_column(String(300))
+    dur: Mapped[int | None] = mapped_column(Integer)
+
+
 # ---------- довідник посадовців (нардепи, уряд, Президент, ОП) ----------
 
 class Official(Base):

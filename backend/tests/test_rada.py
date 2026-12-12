@@ -305,3 +305,26 @@ def test_pick_video_old_titles():
     assert pick_video(items, "2020-03-04") == "d"
     assert pick_video(items, "2018-03-21") is None
     assert pick_video(items, "2018-07-11") == "f"
+
+
+def test_videos_several_per_day():
+    from datetime import datetime, timezone
+    from mm.rada_video import locate, pick_videos
+    items = [{"id": "m", "title": "Ранкове пленарне заcідання ВРУ 13.03.2018"},
+             {"id": "e", "title": "Вечірнє пленарне засідання ВРУ 13.03.2018"},
+             {"id": "s1", "title": "Позачергова сесія Верховної Ради України 21.07.2020 ч.1"},
+             {"id": "s2", "title": "Позачергова сесія Верховної Ради України 21.07.2020 ч.2"},
+             {"id": "nd", "title": "Ранкове пленарне засідання Верховної Ради України", "published": "2019-10-29"}]
+    assert pick_videos(items, "2018-03-13") == ["m", "e"]
+    assert pick_videos(items, "2020-07-21") == ["s1", "s2"]
+    assert pick_videos(items, "2019-10-29") == ["nd"]
+    u = timezone.utc
+    sits = [(datetime(2018, 3, 13, 8, 0, tzinfo=u), datetime(2018, 3, 13, 10, 0, tzinfo=u)),
+            (datetime(2018, 3, 13, 13, 0, tzinfo=u), datetime(2018, 3, 13, 15, 0, tzinfo=u))]
+    vids = [("m", items[0]["title"], 7200), ("e", items[1]["title"], 7210)]
+    assert locate(datetime(2018, 3, 13, 14, 0, tzinfo=u), sits, vids) == "https://youtu.be/e?t=3580"
+    assert locate(datetime(2018, 3, 13, 9, 0, tzinfo=u), sits, vids) == "https://youtu.be/m?t=3580"
+    one = [(datetime(2020, 7, 21, 8, 0, tzinfo=u), datetime(2020, 7, 21, 12, 0, tzinfo=u))]
+    parts = [("s2", items[3]["title"], 7200), ("s1", items[2]["title"], 7200)]
+    assert locate(datetime(2020, 7, 21, 11, 0, tzinfo=u), one, parts) == "https://youtu.be/s2?t=3580"
+    assert locate(datetime(2020, 7, 21, 11, 0, tzinfo=u), one, [("s1", items[2]["title"], 600)]) is None

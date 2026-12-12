@@ -317,7 +317,7 @@ async def process_stenogram(c, src, url: str, day: date, notify: bool, refresh: 
         return 0
     span = stenogram_span(page.text, day)
     if span:
-        await note_span(day.isoformat(), *span)
+        await note_span(day.isoformat(), *span, url=url)
     speeches = parse_stenogram(page.text, day)
     who = {}
     for short in {_short_name(sp.speaker)[0] for sp in speeches}:
