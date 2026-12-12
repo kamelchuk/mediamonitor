@@ -290,3 +290,18 @@ def test_alias_and_namesakes():
         assert pick_by_hint(c, "Будь ласка, Юлія Володимирівна, вам слово").official_id == 1792
         assert pick_by_hint(c, "Будь ласка, наступний виступ") is None
     asyncio.run(go())
+
+
+def test_pick_video_old_titles():
+    from mm.rada_video import pick_video
+    items = [{"id": "a", "title": "Ранкове пленарне засідання ВРУ 17.01.2017"},
+             {"id": "b", "title": "Пленарне засідання Верхоної Ради України 5.02.21"},
+             {"id": "c", "title": "Позачергове пленарне засідання ВРУ /04.03.2020/ Част.2"},
+             {"id": "d", "title": "Позачергове пленарне засідання ВРУ /04.03.2020/"},
+             {"id": "e", "title": "21.03.2018 Парламентські слухання. Частина 3."},
+             {"id": "f", "title": "Пленарне засідання Верховної Ради України 11.07.18"}]
+    assert pick_video(items, "2017-01-17") == "a"
+    assert pick_video(items, "2021-02-05") == "b"
+    assert pick_video(items, "2020-03-04") == "d"
+    assert pick_video(items, "2018-03-21") is None
+    assert pick_video(items, "2018-07-11") == "f"

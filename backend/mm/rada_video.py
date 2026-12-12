@@ -21,6 +21,7 @@ log = logging.getLogger("mm.rada")
 
 CHANNEL = "UC5V8mErVFOpcQXEb3y9IMZw"
 UPLOADS = "UU" + CHANNEL[2:]
+PLENARY = "PL_7kofV6sT8NRjSqT25vA1xVoKNcvCPD9"  # плейлист «Пленарні засідання» (з 2017 року; uploads віддає лише 20 000 останніх)
 API = "https://www.googleapis.com/youtube/v3"
 KYIV = ZoneInfo("Europe/Kyiv")
 LEAD = 20
@@ -38,13 +39,19 @@ def parse_duration(iso: str) -> int | None:
 
 
 def pick_video(items: list[dict], day: str) -> str | None:
-    """Відео засідання цього дня: назва з «Пленарне засідання» і датою ДД.ММ.РРРР; трансляція «НАЖИВО» краща."""
+    """Відео засідання цього дня. Назви бувають різні: «Пленарне засідання … 09.12.2026»,
+    «Ранкове пленарне засідання ВРУ 17.01.2017», «… 11.07.18», «Позачергове … /04.03.2020/ Част.2».
+    Перевага: трансляція «НАЖИВО», далі відео без поділу на частини, далі ранкове."""
     y, mo, d = day.split("-")
-    # «9.12.2026» і «09.12.2026»: Рада пише по-різному
-    date_re = re.compile(rf"(?<!\d)0?{int(d)}\.0?{int(mo)}\.{y}(?!\d)")
-    found = [(it["title"], it["id"]) for it in items
-             if "пленарне засідання" in it["title"].lower() and date_re.search(it["title"])]
-    found.sort(key=lambda x: 0 if "наживо" in x[0].lower() else 1)
+    date_re = re.compile(rf"(?<!\d)0?{int(d)}\.0?{int(mo)}\.(?:{y}|{y[2:]})(?!\d)")
+    found = []
+    for it in items:
+        low = it["title"].lower()
+        if "засідан" not in low or "слухан" in low or not date_re.search(it["title"]):
+            continue
+        part = bool(re.search(r"част", low))
+        found.append(((0 if "наживо" in low else 1, part, 0 if "ранков" in low else 1), it["id"]))
+    found.sort(key=lambda x: x[0])
     return found[0][1] if found else None
 
 
@@ -97,12 +104,12 @@ async def note_span(day: str, first: datetime, last: datetime) -> None:
         await s.commit()
 
 
-async def _uploads(http, auth: dict, oldest: str, max_pages: int) -> list[dict]:
+async def _uploads(http, auth: dict, oldest: str, max_pages: int, playlist: str = UPLOADS) -> list[dict]:
     """Відео каналу від найновіших, доки не дійдемо до дня oldest (1 одиниця квоти на сторінку з 50)."""
     items: list[dict] = []
     page_token = None
     for _ in range(max_pages):
-        params = {"part": "snippet", "playlistId": UPLOADS, "maxResults": 50}
+        params = {"part": "snippet", "playlistId": playlist, "maxResults": 50}
         if page_token:
             params["pageToken"] = page_token
         r = await http.get(f"{API}/playlistItems", params=params, headers=auth)
@@ -113,7 +120,7 @@ async def _uploads(http, auth: dict, oldest: str, max_pages: int) -> list[dict]:
                   for it in page]
         page_token = data.get("nextPageToken")
         last_day = page[-1]["snippet"].get("publishedAt", "")[:10] if page else ""
-        if not page_token or (last_day and last_day < oldest):
+        if not page_token or (playlist == UPLOADS and last_day and last_day < oldest):
             break
     return items
 
@@ -169,8 +176,7 @@ async def find_videos(http, key: str, max_age_days: int = 14) -> int:
 
 
 async def find_videos_archive(http, key: str, max_pages: int = 1500) -> dict[str, int]:
-    """Разовий прохід усім каналом для старих засідань: ~1 одиниця квоти на 50 відео
-    (весь канал — кілька сотень одиниць із 10 000 денних), плюс 1 на 50 знайдених відео."""
+    """Разовий прохід плейлистом засідань для старих днів: 1 одиниця квоти на 50 відео, плюс 1 на 50 знайдених."""
     if not key:
         return {"days": 0, "found": 0, "videos": 0}
     async with db.session() as s:
@@ -178,7 +184,8 @@ async def find_videos_archive(http, key: str, max_pages: int = 1500) -> dict[str
     if not todo:
         return {"days": 0, "found": 0, "videos": 0}
     auth = {"X-Goog-Api-Key": key}
-    items = await _uploads(http, auth, min(d.day for d in todo), max_pages)
+    # плейлист «Пленарні засідання» цілком (~20 одиниць); свіжі дні знаходить find_videos з uploads
+    items = await _uploads(http, auth, "", max_pages, PLENARY)
     found = await _assign(todo, items, http, auth)
     stats = {"days": len(todo), "found": found, "videos": len(items)}
     log.info("rada videos archive: %s", stats)
