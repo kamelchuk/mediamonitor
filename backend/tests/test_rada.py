@@ -208,3 +208,34 @@ def test_kmu_team_real_markup():
             'Міністр соціальної політики, сім&#039;ї та єдності України </span> </li></ul>')
     assert parse_kmu_team(html) == [("Корецький Сергій Федорович", "Прем'єр-міністр України"),
                                     ("Улютін Денис Валерійович", "Міністр соціальної політики, сім'ї та єдності України")]
+
+
+def test_socials_import():
+    import asyncio
+    from mm import db
+    from mm.models import OfficialPost, OfficialSocial
+    from mm.officials import build, read_socials, store, store_socials
+    from sqlalchemy import select
+
+    mps9 = ("id,full_name,first_name,second_name,last_name,date_begin,date_end,party_name,photo,anketa_url\n"
+            "21253,Пашковський Максим Ігорович,Максим,Ігорович,Пашковський,29.08.2019,,,,\n")
+    f1 = ("категорія,особа,посада,партія (за даними Ради),rada_id,wikidata,платформа,url,впевненість,джерела,примітки\n"
+          "Нардеп IX,Пашковський Максим Ігорович,нардеп,,21253,Q1,Facebook,https://www.facebook.com/m.p,висока,Wikidata,\n"
+          "Установа,Офіс Президента,,,,,Facebook,https://facebook.com/op,висока,,\n")
+    f3 = ("категорія,особа,посади (за Wikidata),останній рік на посаді (орієнтовно),wikidata,платформа,url,впевненість,джерела,примітки\n"
+          "Посадовець (чинний або колишній),Іванов Іван Іванович,міністр,2020,Q2,X,https://x.com/ivanov,середня,Wikidata,\n"
+          "Окупаційні «посади» / колаборанти,Зрадник Петро Петрович,гауляйтер,2024,Q3,Telegram,https://t.me/z,середня,,\n")
+    rows = read_socials([f1, f3])
+    assert [r["name"] for r in rows] == ["Пашковський Максим Ігорович", "Іванов Іван Іванович"]
+
+    async def go():
+        await db.init_db()
+        for _ in range(2):  # повторний імпорт не дублює і не губить посад
+            await store(build({9: mps9}, None, None, None, [], []))
+            assert await store_socials(rows) == 2
+        async with db.session() as s:
+            soc = list(await s.scalars(select(OfficialSocial)))
+            posts = list(await s.scalars(select(OfficialPost).where(OfficialPost.source == "socials")))
+        assert len(soc) == 2 and {x.official_id for x in soc} >= {21253}
+        assert len(posts) == 1 and posts[0].title == "міністр"
+    asyncio.run(go())

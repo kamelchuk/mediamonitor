@@ -249,3 +249,15 @@ class SpeechSpeaker(Base):
     mention_id: Mapped[str] = mapped_column(String(40), primary_key=True)
     official_id: Mapped[int] = mapped_column(Integer, index=True)
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class OfficialSocial(Base):
+    """Офіційні акаунти посадовців у соцмережах (mm/data/socials/*.csv)."""
+    __tablename__ = "official_socials"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    official_id: Mapped[int] = mapped_column(Integer, index=True)
+    platform: Mapped[str] = mapped_column(String(40))
+    url: Mapped[str] = mapped_column(String(500))
+    confidence: Mapped[str] = mapped_column(String(20))  # висока | середня
+    sources: Mapped[str | None] = mapped_column(String(300))
+    wikidata: Mapped[str | None] = mapped_column(String(20))
