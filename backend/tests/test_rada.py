@@ -194,3 +194,17 @@ def test_span_ignores_scheduled_hour():
     html = "<p>11 грудня 2026 року, 10 година</p><p>10:02:31</p><p>ГОЛОВУЮЧИЙ. Добрий день.</p><p>11:23:57</p>"
     first, last = stenogram_span(html, date(2026, 12, 11))
     assert first.isoformat() == "2026-12-11T08:02:31+00:00" and last.isoformat() == "2026-12-11T09:23:57+00:00"
+
+
+def test_kmu_team_real_markup():
+    """Так рядок уряду виглядає на kmu.gov.ua: апостроф закодовано (&#039;), ПІБ і посада — окремими блоками."""
+    from mm.officials import parse_kmu_team
+    html = ('<ul class="row"> <li class="team-item text-center col-md-3 col-sm-4 col-xs-6"> <span class="photo" '
+            'style="background-image: url(https://www.kmu.gov.ua/storage/app/resources/resize/145_145_0_0_auto/a.png);">'
+            '</span> <a href="/profile/sergii-koretskyi" class="team-item-link" aria-label="Корецький Сергій Федорович"> '
+            'Корецький Сергій Федорович </a><br> <span class="employment"> Прем&#039;єр-міністр України </span> </li>'
+            '<li class="team-item text-center col-md-3 col-sm-4 col-xs-6"> <a href="/profile/x" class="team-item-link" '
+            'aria-label="Улютін Денис Валерійович"> Улютін Денис Валерійович </a><br> <span class="employment"> '
+            'Міністр соціальної політики, сім&#039;ї та єдності України </span> </li></ul>')
+    assert parse_kmu_team(html) == [("Корецький Сергій Федорович", "Прем'єр-міністр України"),
+                                    ("Улютін Денис Валерійович", "Міністр соціальної політики, сім'ї та єдності України")]

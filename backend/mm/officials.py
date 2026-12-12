@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import csv
+import html as htmlmod
 import hashlib
 import io
 import logging
@@ -158,7 +159,7 @@ _KMU_ROW = re.compile(r"([А-ЯІЇЄҐ][а-яіїєґ'’\-]+\s+[А-ЯІЇЄҐ]
 
 def parse_kmu_team(html: str) -> list[tuple[str, str]]:
     """Склад уряду зі сторінки kmu.gov.ua/uryad-ta-organi-vladi/team: (ПІБ, посада)."""
-    text = re.sub(r"<[^>]+>", "\n", html)
+    text = htmlmod.unescape(re.sub(r"<[^>]+>", "\n", html))  # «Прем&#039;єр-міністр»
     text = re.sub(r"[ \t ]+", " ", text)
     text = re.sub(r"\n\s*\n+", "\n", text)
     out: list[tuple[str, str]] = []
