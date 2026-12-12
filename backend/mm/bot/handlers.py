@@ -12,6 +12,7 @@ from mm import services
 from mm.bot import keyboards as kb
 from mm.bot import texts
 from mm.bot.cards import short_line
+from mm.rada_video import video_links
 from mm.morph import suggest_variants
 from mm.plans import ALL_KINDS, KIND_LABELS, get_plan, min_plan_for
 from mm.query import build_forms, parse
@@ -231,7 +232,8 @@ async def mode_cb(cb: CallbackQuery, state: FSMContext) -> None:
             + ("Нові згадки надсилатиму одразу." if mode == "instant"
                else "Дайджест — о 9:00 і 18:00."))
     if found:
-        text += "\n\nОстанні згадки за 7 днів:\n" + "\n".join(short_line(m, s) for m, s in found)
+        videos = await video_links(list(found))
+        text += "\n\nОстанні згадки за 7 днів:\n" + "\n".join(short_line(m, s, videos.get(m.id)) for m, s in found)
     else:
         text += "\n\nЗа останні 7 днів згадок не знайшов — повідомлю, щойно з'являться."
     await cb.message.answer(text, disable_web_page_preview=True, reply_markup=kb.main_menu())
@@ -286,13 +288,14 @@ async def topic_cb(cb: CallbackQuery) -> None:
 
 # ---------- пошук за період ----------
 
-def _results_text(title: str, days: int, total: int, found) -> str:
+async def _results_text(title: str, days: int, total: int, found) -> str:
     period = services.PERIODS.get(days, f"{days} дн.")
     head = f"🔎 <b>{html.escape(title)}</b> — за {period}: знайдено {texts.num(total)}"
     if not found:
         return head + "\nЗгадок немає."
     more = f"\n…показано {len(found)} найсвіжіших" if total > len(found) else ""
-    return head + "\n\n" + "\n".join(short_line(m, s) for m, s in found) + more
+    videos = await video_links(list(found))
+    return head + "\n\n" + "\n".join(short_line(m, s, videos.get(m.id)) for m, s in found) + more
 
 
 async def _ask_period(msg: Message, state: FSMContext, query: str) -> None:
@@ -345,7 +348,7 @@ async def period_cb(cb: CallbackQuery, state: FSMContext) -> None:
         query, title, kinds = topic.query, topic.title, topic.source_kinds
     await cb.answer("Шукаю…")
     total, found = await services.search_mentions_total(query, kinds, days=days, size=10)
-    await cb.message.answer(_results_text(title, days, total, found), disable_web_page_preview=True)
+    await cb.message.answer(await _results_text(title, days, total, found), disable_web_page_preview=True)
 
 
 # ---------- тариф і відгуки ----------

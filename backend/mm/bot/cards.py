@@ -19,7 +19,7 @@ def fmt_dt(dt: datetime) -> str:
 
 
 def mention_card(m: Mention, src: Source, q: TopicQuery, forms: FormsMap,
-                 topic_title: str | None = None) -> str:
+                 topic_title: str | None = None, video: str | None = None) -> str:
     icon = KIND_ICONS.get(src.media_kind, "📰")
     parts = []
     if topic_title:
@@ -29,9 +29,12 @@ def mention_card(m: Mention, src: Source, q: TopicQuery, forms: FormsMap,
     if snip and src.media_kind == "media" or len(m.title) < len(m.snippet or ""):
         parts.append(snip)
     parts.append(f"{icon} {html.escape(src.name)} · {fmt_dt(m.published_at)}")
+    if video:
+        parts.append(f'▶️ <a href="{html.escape(video)}">Дивитися у відео засідання</a>')
     return "\n".join(parts)
 
 
-def short_line(m: Mention, src: Source) -> str:
+def short_line(m: Mention, src: Source, video: str | None = None) -> str:
+    tail = f' · <a href="{html.escape(video)}">▶️ відео</a>' if video else ""
     return (f'• <a href="{html.escape(m.url)}">{html.escape(m.title[:120])}</a> '
-            f"— {html.escape(src.name)}, {fmt_dt(m.published_at)}")
+            f"— {html.escape(src.name)}, {fmt_dt(m.published_at)}{tail}")

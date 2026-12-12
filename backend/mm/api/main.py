@@ -335,6 +335,10 @@ async def feed(q: str = Query("", max_length=300), hours: int = Query(24, ge=1, 
                 "published_at": m.published_at.isoformat(), "dups": 0}
         groups[key] = item
         items.append(item)
+    from mm.rada_video import video_links
+    vids = await video_links([(m, src) for m, src in rows if m.id in {i["id"] for i in items}])
+    for it in items:
+        it["video"] = vids.get(it["id"])
     return {"total": total, "facets": facets, "items": items, "new": new_count,
             "next_before": items[-1]["published_at"] if len(items) >= limit else None}
 

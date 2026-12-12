@@ -22,6 +22,9 @@ from sqlalchemy import select
 
 from mm import db
 from mm.collector.parsers import Item, doc_id
+from mm.config import get_settings
+from mm.models import RadaDay
+from mm.rada_video import find_videos, note_span
 
 log = logging.getLogger("mm.rada")
 
@@ -174,6 +177,16 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
     return speeches
 
 
+def stenogram_span(html: str, day: date) -> tuple[datetime, datetime] | None:
+    """Перша й остання позначки часу стенограми (UTC)."""
+    times = [_TIME.match(p) for p in (_clean(x) for x in _P_RE.findall(html))]
+    times = [dtime(int(m.group(1)) % 24, int(m.group(2)), int(m.group(3) or 0)) for m in times if m]
+    if not times:
+        return None
+    to = lambda t: datetime.combine(day, t, KYIV).astimezone(timezone.utc)  # noqa: E731
+    return to(min(times)), to(max(times))
+
+
 def _fragment(lead: str, before: str = "", words: int = 8) -> str:
     """Текстовий фрагмент для адреси: перші слова абзацу дослівно, з розділовими знаками
     (інакше браузер не знайде місце). Якщо такий початок уже був вище — беремо довший."""
@@ -222,7 +235,8 @@ async def collect_once(c, src, days_notify: int = 2) -> int:
         recent = (today - day).days <= days_notify
         async with db.session() as s:
             has_any = await s.scalar(select(Mention.id).where(Mention.id == doc_id(f"{url}?speech=1")))
-        if has_any and not recent:
+            has_span = await s.get(RadaDay, day.isoformat()) is not None
+        if has_any and not recent and (has_span or (today - day).days > 14):
             continue  # стару стенограму вже зібрано; свіжі перечитуємо — Рада дописує їх протягом дня
         try:
             page = await c.http.get(url)
@@ -230,6 +244,9 @@ async def collect_once(c, src, days_notify: int = 2) -> int:
         except Exception as e:  # noqa: BLE001
             log.warning("rada %s: %s", url, e)
             continue
+        span = stenogram_span(page.text, day)
+        if span:
+            await note_span(day.isoformat(), *span)
         items = speech_items(url, parse_stenogram(page.text, day))
         if not items:
             continue
@@ -249,6 +266,10 @@ async def run_rada(c, src) -> None:
     while True:
         try:
             await collect_once(c, src)
+            try:
+                await find_videos(c.http, get_settings().youtube_api_key)
+            except Exception as e:  # noqa: BLE001
+                log.warning("rada videos: %s", type(e).__name__)  # без тексту: у ньому може бути ключ
             async with db.session() as s:
                 from mm.models import Source
                 row = await s.get(Source, src.id)

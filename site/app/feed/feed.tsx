@@ -12,7 +12,7 @@ const PERIODS: [number, string][] = [[1, "1 год"], [6, "6 год"], [24, "д�
 const DEFAULT_KINDS = ["media", "telegram", "youtube", "bluesky", "threads", "rada"];
 
 type Item = { id: string; url: string; title: string; snippet: string; source: string; source_id: number;
-  kind: string; region: string | null; official: boolean; published_at: string; dups: number };
+  kind: string; region: string | null; official: boolean; published_at: string; dups: number; video?: string | null };
 type Resp = { total: number; facets: Record<string, number>; items: Item[]; new: number; next_before: string | null };
 type Src = { id: number; name: string; kind: string; region: string | null };
 type F = { q: string; hours: number; kinds: string[]; region: string; regional: boolean;
@@ -274,6 +274,7 @@ export default function Feed() {
                       <span>{ICON[m.kind] ?? ""} {m.source}</span>
                       {m.region && <span className="fd-tag">{m.region}</span>}
                       {m.official && <span className="fd-tag">офіційне</span>}
+                      {m.video && <a className="fd-dup" href={m.video} target="_blank" rel="noopener nofollow">▶️ Дивитися у відео</a>}
                       {m.dups > 0 && <span className="fd-dup">+ ще {fmt(m.dups)} {m.dups === 1 ? "передрук" : m.dups < 5 ? "передруки" : "передруків"}</span>}
                     </div>
                   </div>

@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     fetch_full_text: bool = True       # тягнути повний текст статті для індексу
     notify_interval_sec: int = 20
     # Bluesky: окремий акаунт + App Password (Settings → Privacy and security → App passwords)
+    youtube_api_key: str = ""  # YouTube Data API v3: час відео засідань Ради
     bsky_handle: str = ""
     bsky_app_password: str = ""
     bsky_pds: str = "https://bsky.social"

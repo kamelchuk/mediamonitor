@@ -188,3 +188,15 @@ class TermDaily(Base):
     key: Mapped[str] = mapped_column(String(80), primary_key=True)
     label: Mapped[str] = mapped_column(String(120))
     n: Mapped[int] = mapped_column(Integer)
+
+
+class RadaDay(Base):
+    """День пленарного засідання: проміжок за позначками часу стенограми і відео трансляції
+    на каналі «Рада» (для посилань на потрібну хвилину)."""
+    __tablename__ = "rada_days"
+    day: Mapped[str] = mapped_column(String(10), primary_key=True)  # YYYY-MM-DD за Києвом
+    first_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    video_id: Mapped[str | None] = mapped_column(String(20))
+    video_dur: Mapped[int | None] = mapped_column(Integer)  # секунд
+    video_checked: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

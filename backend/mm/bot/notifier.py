@@ -15,6 +15,7 @@ from sqlalchemy import func, select
 from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db
 from mm.bot.cards import mention_card, short_line
+from mm.rada_video import video_links
 from mm.bot.keyboards import feedback_kb
 from mm.config import get_settings
 from mm.models import Delivery, Mention, Source, Topic, User
@@ -59,6 +60,7 @@ async def send_instant(bot: Bot) -> int:
     async with db.session() as s:
         rows = (await s.execute(_pending("instant").limit(500))).all()
         quota: dict[int, int] = {}
+        videos = await video_links([(m, src) for _, _, _, m, src in rows])
         for d, t, u, m, src in rows:
             pub = m.published_at if m.published_at.tzinfo else m.published_at.replace(tzinfo=timezone.utc)
             plan = get_plan(u.plan)
@@ -82,7 +84,7 @@ async def send_instant(bot: Bot) -> int:
             q = parse(t.query)
             forms = build_forms(q, forms_from_json(t.forms_json))
             try:
-                ok = await _send(bot, u.tg_id, mention_card(m, src, q, forms, t.title) + tail,
+                ok = await _send(bot, u.tg_id, mention_card(m, src, q, forms, t.title, videos.get(m.id)) + tail,
                                  reply_markup=feedback_kb(d.id))
             except TelegramForbiddenError:
                 u.blocked = True
@@ -105,7 +107,9 @@ async def send_digests(bot: Bot) -> int:
             by_topic[row[1].id].append(row)
         for items in by_topic.values():
             t, u = items[0][1], items[0][2]
-            lines = [short_line(m, src) for _, _, _, m, src in items[-DIGEST_MAX:]]
+            shown = items[-DIGEST_MAX:]
+            videos = await video_links([(m, src) for _, _, _, m, src in shown])
+            lines = [short_line(m, src, videos.get(m.id)) for _, _, _, m, src in shown]
             more = len(items) - len(lines)
             text = (f"🗞 <b>Дайджест: {html.escape(t.title)}</b> — {len(items)} згадок\n\n"
                     + "\n".join(lines) + (f"\n…і ще {more}" if more > 0 else ""))

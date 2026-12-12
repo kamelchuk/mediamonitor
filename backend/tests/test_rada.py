@@ -63,3 +63,27 @@ def test_chair_changes():
     sp = parse_stenogram(html)
     assert [s.speaker for s in sp] == ["СТЕФАНЧУК Р.О. (головуючий)", "КОНДРАТЮК О.К. (головуюча)",
                                        "КОРНІЄНКО О.С. (головуючий)"]
+
+
+def test_span_and_video_link():
+    from datetime import datetime, timezone
+    from mm.collector.rada import stenogram_span
+    from mm.models import RadaDay
+    from mm.rada_video import parse_duration, pick_video, video_url
+
+    first, last = stenogram_span(HTML, date(2026, 12, 11))
+    assert first.isoformat() == "2026-12-11T08:02:31+00:00"
+    assert last.isoformat() == "2026-12-11T08:19:55+00:00"
+    assert parse_duration("PT1H22M9S") == 4929 and parse_duration("P0D") is None
+    items = [{"id": "crVA--w8HZs", "title": "Пленарне засідання Верховної Ради України 11.12.2026"},
+             {"id": "eKWDE7Ub9Qo", "title": "НАЖИВО. Пленарне засідання Верховної Ради України 11.12.2026"},
+             {"id": "x", "title": "Година запитань до Уряду 11.12.2026"}]
+    assert pick_video(items, "2026-12-11") == "eKWDE7Ub9Qo"
+    assert pick_video(items, "2026-12-10") is None
+    d = RadaDay(day="2026-12-11", first_at=datetime(2026, 12, 11, 8, 2, 31, tzinfo=timezone.utc),
+                last_at=datetime(2026, 12, 11, 9, 23, 57, tzinfo=timezone.utc), video_id="eKWDE7Ub9Qo",
+                video_dur=4929)
+    at = datetime(2026, 12, 11, 8, 47, 31, tzinfo=timezone.utc)
+    assert video_url(d, at) == "https://youtu.be/eKWDE7Ub9Qo?t=2680"
+    d.video_dur = 9000  # відео обрізано інакше — без хвилини
+    assert video_url(d, at) == "https://youtu.be/eKWDE7Ub9Qo"
