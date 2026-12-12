@@ -348,6 +348,7 @@ class Resolved:
     role: str
     first_name: str = ""
     last_name: str = ""
+    second_name: str = ""
 
 
 async def _index() -> dict[str, list[tuple[Official, list[OfficialPost]]]]:
@@ -394,7 +395,8 @@ async def candidates(short: str, on: date) -> list[Resolved]:
     cands = idx.get(key_from_short(short), [])
     day = on.isoformat()
     active = [(o, ps) for o, ps in cands if any(_active(p, day) for p in ps if p.kind in KIND_ORDER)]
-    return [Resolved(o.id, o.full_name, role_on(ps, day), o.first_name, o.last_name)
+    return [Resolved(o.id, o.full_name, role_on(ps, day), o.first_name, o.last_name,
+                     o.second_name)
             for o, ps in (active if active else cands)]
 
 
@@ -410,12 +412,13 @@ def _stem(word: str) -> str:
 
 
 def pick_by_hint(cands: list[Resolved], hint: str) -> Resolved | None:
-    """Розрізнити тезок з однаковими ініціалами за текстом поруч («Слово надається Тимошенко Юлії…»):
-    у підказці мають бути і прізвище, і ім'я рівно одного кандидата."""
+    """Розрізнити тезок з однаковими ініціалами за текстом поруч («Слово надається Тимошенко Юлії…»,
+    «Будь ласка, Юлія Володимирівна»): ім'я і ще прізвище або по батькові рівно одного кандидата."""
     low = hint.lower()
-    hits = [r for r in cands if r.first_name and r.last_name
-            and re.search(rf"\b{re.escape(_stem(r.last_name))}", low)
-            and re.search(rf"\b{re.escape(_stem(r.first_name))}", low)]
+
+    def has(word: str) -> bool:
+        return bool(word) and re.search(rf"\b{re.escape(_stem(word))}", low) is not None
+    hits = [r for r in cands if has(r.first_name) and (has(r.last_name) or has(r.second_name))]
     return hits[0] if len(hits) == 1 else None
 
 

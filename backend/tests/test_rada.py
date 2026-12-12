@@ -287,5 +287,6 @@ def test_alias_and_namesakes():
         c = await candidates("ТИМОШЕНКО Ю.В.", date(2017, 3, 1))
         assert pick_by_hint(c, "Слово надається Тимошенко Юлії Володимирівні").official_id == 1792
         assert pick_by_hint(c, "Будь ласка, Юрій Тимошенко").official_id == 18141
+        assert pick_by_hint(c, "Будь ласка, Юлія Володимирівна, вам слово").official_id == 1792
         assert pick_by_hint(c, "Будь ласка, наступний виступ") is None
     asyncio.run(go())

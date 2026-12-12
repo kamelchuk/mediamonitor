@@ -8,6 +8,7 @@
   python -m mm.collector.rada once       — один прохід по поточній сесії
   python -m mm.collector.rada archive 2014-01-01 [2026-12-31] [--refresh] — архів за період (без сповіщень);
       --refresh оновлює вже зібрані виступи (повне ім'я й посада промовця)
+  python -m mm.collector.rada videos     — разово знайти відео каналу «Рада» для всіх старих засідань
 """
 from __future__ import annotations
 
@@ -462,6 +463,9 @@ def main() -> None:
         src = await ensure_source("rada", "Стенограми Верховної Ради", True)
         if len(sys.argv) > 1 and sys.argv[1] == "once":
             await collect_once(c, src)
+        elif len(sys.argv) > 1 and sys.argv[1] == "videos":
+            from mm.rada_video import find_videos_archive
+            print(await find_videos_archive(c.http, get_settings().youtube_api_key))
         elif len(sys.argv) > 2 and sys.argv[1] == "archive":
             args = [a for a in sys.argv[2:] if not a.startswith("--")]
             await archive(c, src, date.fromisoformat(args[0]),
