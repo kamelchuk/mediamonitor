@@ -96,3 +96,37 @@ def test_pick_video_date_without_leading_zero():
              {"id": "other", "title": "НАЖИВО. Пленарне засідання Верховної Ради України 19.12.2026"}]
     assert pick_video(items, "2026-12-09") == "live"
     assert pick_video(items, "2026-12-19") == "other"
+
+
+def test_officials_resolve():
+    import asyncio
+    from mm import db
+    from mm.collector.rada import parse_stenogram, speech_items
+    from mm.officials import build, key_from_short, parse_kmu_team, resolve, store
+
+    assert key_from_short("КРАВЧЕНКО О. С.") == "кравченко о.с."
+    mps9 = ("id,full_name,first_name,second_name,last_name,date_begin,date_end,party_name,photo,anketa_url\n"
+            "21253,Тищенко Микола Миколайович,Микола,Миколайович,Тищенко,29.08.2019,,Слуга народу,,\n"
+            "100,Стефанчук Руслан Олексійович,Руслан,Олексійович,Стефанчук,29.08.2019,,Слуга народу,,\n")
+    team = "<div><h3>Кравченко Олександр Сергійович</h3><p>Міністр економіки України</p></div>"
+    assert parse_kmu_team(team) == [("Кравченко Олександр Сергійович", "Міністр економіки України")]
+    ass = "mp_id,assistant_fullname,assistant_type_id\n21253,Іваненко Іван Іванович,4\n"
+    types = "id,name\n4,На громадських засадах\n"
+    b = build({9: mps9}, None, ass, types, [], parse_kmu_team(team))
+
+    async def go():
+        await db.init_db()
+        await store(b)
+        r = await resolve("ТИЩЕНКО М.М.", date(2026, 12, 11))
+        assert r and r.full_name == "Тищенко Микола Миколайович" and r.role == "народний депутат"
+        k = await resolve("КРАВЧЕНКО О.С.", date(2026, 12, 11))
+        assert k and k.role == "Міністр економіки України"
+        assert await resolve("НЕВІДОМИЙ А.Б.", date(2026, 12, 11)) is None
+        sp = parse_stenogram(HTML)
+        who = {"КРАВЧЕНКО О.С.": k, "ТИЩЕНКО М.М.": r,
+               "СТЕФАНЧУК Р.О.": await resolve("СТЕФАНЧУК Р.О.", date(2026, 12, 11))}
+        items = speech_items("https://www.rada.gov.ua/meeting/stenogr/show/8863.html", sp, who)
+        assert items[0].title.startswith("Стефанчук Руслан Олексійович (головуючий): ")
+        assert items[1].title.startswith("Кравченко Олександр Сергійович (Міністр економіки України): ")
+        assert "КРАВЧЕНКО О.С." in items[1].text and items[1].official_id == k.official_id
+    asyncio.run(go())

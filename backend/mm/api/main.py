@@ -335,7 +335,13 @@ async def feed(q: str = Query("", max_length=300), hours: int = Query(24, ge=1, 
                 "published_at": m.published_at.isoformat(), "dups": 0}
         groups[key] = item
         items.append(item)
+    from mm.models import SpeechSpeaker
     from mm.rada_video import video_links
+    async with db.session() as s2:
+        spk = dict((await s2.execute(select(SpeechSpeaker.mention_id, SpeechSpeaker.official_id).where(
+            SpeechSpeaker.mention_id.in_([i["id"] for i in items])))).all()) if items else {}
+    for it in items:
+        it["official_id"] = spk.get(it["id"])
     vids = await video_links([(m, src) for m, src in rows if m.id in {i["id"] for i in items}])
     for it in items:
         it["video"] = vids.get(it["id"])
@@ -349,3 +355,78 @@ async def regions() -> list[str]:
         rows = await s.scalars(select(Source.region).where(
             Source.active.is_(True), Source.region.is_not(None)).distinct().order_by(Source.region))
         return [r for r in rows if r and r != "національне"]
+
+
+
+# ---------- довідник посадовців і досьє ----------
+
+@app.get("/officials")
+async def officials_list(q: str = Query("", max_length=100), current: bool = True, limit: int = Query(50, ge=1, le=500)) -> list[dict]:
+    """Пошук посадовців за прізвищем; current — лише чинні (нардепи IX без date_end, уряд, Президент)."""
+    from mm.models import Official, OfficialPost
+    async with db.session() as s:
+        stmt = select(Official)
+        if q.strip():
+            stmt = stmt.where(func.lower(Official.full_name).contains(q.strip().lower()))
+        offs = list(await s.scalars(stmt.order_by(Official.full_name).limit(2000)))
+        posts: dict[int, list] = {}
+        if offs:
+            for p in await s.scalars(select(OfficialPost).where(OfficialPost.official_id.in_([o.id for o in offs]))):
+                posts.setdefault(p.official_id, []).append(p)
+    out = []
+    for o in offs:
+        ps = posts.get(o.id, [])
+        now = [p for p in ps if p.date_end is None and p.kind in ("mp", "cabinet", "president", "op")
+               and (p.kind != "mp" or p.convocation == 9)]
+        if current and not now:
+            continue
+        faction = next((p.title for p in ps if p.kind == "faction"), None)
+        out.append({"id": o.id, "full_name": o.full_name, "photo": o.photo,
+                    "role": (now[0].title if now else (ps[0].title if ps else "")), "faction": faction})
+        if len(out) >= limit:
+            break
+    return out
+
+
+@app.get("/officials/{oid}")
+async def official_card(oid: int) -> dict:
+    from fastapi import HTTPException
+
+    from mm.models import Assistant, Official, OfficialPost, SpeechSpeaker
+    async with db.session() as s:
+        o = await s.get(Official, oid)
+        if o is None:
+            raise HTTPException(404, "not found")
+        posts = list(await s.scalars(select(OfficialPost).where(OfficialPost.official_id == oid)))
+        assistants = list(await s.scalars(select(Assistant).where(Assistant.official_id == oid)
+                                          .order_by(Assistant.kind, Assistant.full_name)))
+        n_speeches = await s.scalar(select(func.count()).select_from(SpeechSpeaker)
+                                    .where(SpeechSpeaker.official_id == oid)) or 0
+        first_sp = await s.scalar(select(func.min(SpeechSpeaker.at)).where(SpeechSpeaker.official_id == oid))
+        rows = (await s.execute(select(Mention, Source).join(Source).join(
+            SpeechSpeaker, SpeechSpeaker.mention_id == Mention.id).where(SpeechSpeaker.official_id == oid)
+            .order_by(Mention.published_at.desc()).limit(10))).all()
+    from mm.rada_video import video_links
+    vids = await video_links(rows)
+    speeches = [{"id": m.id, "title": m.title, "url": m.url, "published_at": m.published_at.isoformat(),
+                 "video": vids.get(m.id)} for m, _ in rows]
+    # згадки в медіа: за повним ім'ям і за «Ім'я Прізвище»
+    q = f'"{o.full_name}", "{o.first_name} {o.last_name}"' if o.first_name else o.full_name
+    total, found = await services.search_mentions_total(q, set(services.SEARCH_KINDS), days=30, size=10)
+    mentions = [{"title": m.title, "url": m.url, "source": src.name, "kind": src.media_kind,
+                 "published_at": m.published_at.isoformat()} for m, src in found]
+    kind_order = {"president": 0, "cabinet": 1, "op": 2, "mp": 3, "faction": 4, "committee": 5, "rada": 6}
+    posts.sort(key=lambda p: (p.date_end is not None, kind_order.get(p.kind, 9), -(p.convocation or 0)))
+    by_kind: dict[str, int] = {}
+    for a in assistants:
+        by_kind[a.kind] = by_kind.get(a.kind, 0) + 1
+    return {
+        "id": o.id, "full_name": o.full_name, "photo": o.photo, "anketa_url": o.anketa_url, "birthday": o.birthday,
+        "posts": [{"kind": p.kind, "title": p.title, "date_begin": p.date_begin, "date_end": p.date_end,
+                   "convocation": p.convocation, "district": p.district, "party": p.party} for p in posts],
+        "assistants": {"total": len(assistants), "by_kind": by_kind,
+                       "items": [{"full_name": a.full_name, "kind": a.kind} for a in assistants],
+                       "source": "https://data.rada.gov.ua/open/data/mps-skl9"},
+        "speeches": {"total": n_speeches, "since": first_sp.isoformat() if first_sp else None, "latest": speeches},
+        "mentions": {"total_30d": total, "latest": mentions, "query": q},
+    }

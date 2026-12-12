@@ -6,10 +6,12 @@
 
   python -m mm.collector.rada            — збирати постійно (служба social запускає це сама)
   python -m mm.collector.rada once       — один прохід по поточній сесії
+  python -m mm.collector.rada archive 2014-01-01 [2026-12-31] — архів за період (без сповіщень)
 """
 from __future__ import annotations
 
 import asyncio
+import time
 import html as htmlmod
 import logging
 import re
@@ -75,6 +77,7 @@ class RadaItem(Item):
     def __init__(self, url: str, title: str, text: str, published_at: datetime, key: str):
         super().__init__(url=url, title=title, text=text, published_at=published_at)
         self._key = key
+        self.official_id: int | None = None
 
     @property
     def id(self) -> str:  # type: ignore[override]
@@ -99,6 +102,13 @@ def parse_list(html: str) -> list[tuple[str, date]]:
                 continue
     seen: set[str] = set()
     return [x for x in out if not (x[0] in seen or seen.add(x[0]))]
+
+
+def parse_sessions(html: str) -> list[str]:
+    """Сторінки сесій (/meeting/stenogr/НОМЕР), на які посилається головна сторінка стенограм."""
+    urls = re.findall(r'href="(/meeting/stenogr/\d+)/?"', html)
+    seen: set[str] = set()
+    return [urljoin(BASE, u) for u in urls if not (u in seen or seen.add(u))]
 
 
 def _split_head(par: str) -> tuple[str, str, str] | None:
@@ -199,9 +209,11 @@ def _fragment(lead: str, before: str = "", words: int = 8) -> str:
     return quote(" ".join(w[:n]), safe="").replace("-", "%2D")  # дефіс у фрагменті службовий
 
 
-def speech_items(page_url: str, speeches: list[Speech]) -> list[RadaItem]:
+def speech_items(page_url: str, speeches: list[Speech], who: dict | None = None) -> list[RadaItem]:
+    """who: «КРАВЧЕНКО О.С.» → mm.officials.Resolved (повне ім'я й посада), якщо впізнали."""
     items = []
     before = ""
+    who = who or {}
     for s in speeches:
         first = ""
         for sentence in re.split(r"(?<=[.!?…])\s", s.text):  # саме «Дякую.» заголовком не годиться
@@ -210,16 +222,99 @@ def speech_items(page_url: str, speeches: list[Speech]) -> list[RadaItem]:
                 break
         if len(first) > 150:
             first = first[:147].rsplit(" ", 1)[0] + "…"
-        title = f"{s.speaker}: {first}"
+        short, chair = _short_name(s.speaker)
+        r = who.get(short)
+        if r:
+            label = r.full_name + (" (головуючий)" if chair else f" ({r.role})" if r.role else "")
+            body_head = f"{r.full_name}{', ' + r.role if r.role else ''} ({short}{', головуючий' if chair else ''})"
+        else:
+            label, body_head = s.speaker, s.speaker
+        title = f"{label}: {first}"
         url = f"{page_url}#:~:text={_fragment(s.lead or s.text, before)}"
         before += " " + s.text
-        body = f"{s.speaker}{', ' + s.role if s.role else ''}. {s.text}"
-        items.append(RadaItem(url=url, title=title, text=body, published_at=s.at,
-                              key=f"{page_url}?speech={s.n}"))
+        body = f"{body_head}{', ' + s.role if s.role else ''}. {s.text}"
+        it = RadaItem(url=url, title=title, text=body, published_at=s.at, key=f"{page_url}?speech={s.n}")
+        it.official_id = r.official_id if r else None
+        items.append(it)
     return items
 
 
+def _short_name(speaker: str) -> tuple[str, bool]:
+    chair = speaker.endswith("(головуючий)") or speaker.endswith("(головуюча)")
+    return speaker.replace("(головуючий)", "").replace("(головуюча)", "").strip(), chair
+
+
 # ---------- збір ----------
+
+async def process_stenogram(c, src, url: str, day: date, notify: bool) -> int:
+    """Завантажити одну стенограму й зберегти нові виступи. Повертає кількість нових."""
+    from mm.models import Mention, SpeechSpeaker
+    from mm.officials import resolve
+
+    try:
+        page = await c.http.get(url)
+        page.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        log.warning("rada %s: %s", url, e)
+        return 0
+    span = stenogram_span(page.text, day)
+    if span:
+        await note_span(day.isoformat(), *span)
+    speeches = parse_stenogram(page.text, day)
+    who = {}
+    for short in {_short_name(sp.speaker)[0] for sp in speeches}:
+        if re.search(r"\.\s?[А-ЯІЇЄҐ]?\.?$", short):
+            try:
+                who[short] = await resolve(short, day)
+            except Exception as e:  # noqa: BLE001
+                log.warning("resolve %s: %s", short, e)
+    items = speech_items(url, speeches, {k: v for k, v in who.items() if v})
+    if not items:
+        return 0
+    async with db.session() as s:
+        known = set(await s.scalars(select(Mention.id).where(Mention.id.in_([i.id for i in items]))))
+    saved = 0
+    for it in items:
+        if it.id in known:
+            continue
+        await c.save_and_match(src, it, it.text, notify=notify)
+        saved += 1
+    links = [{"mention_id": it.id, "official_id": it.official_id, "at": it.published_at}
+             for it in items if it.official_id and it.id not in known]
+    if links:
+        async with db.session() as s:
+            for row in links:
+                await s.merge(SpeechSpeaker(**row))
+            await s.commit()
+    return saved
+
+
+async def archive(c, src, since: date, until: date | None = None) -> int:
+    """Архів стенограм за період: усі сесії з головної сторінки стенограм. Без сповіщень."""
+    r = await c.http.get(LIST_URL)
+    r.raise_for_status()
+    sessions = parse_sessions(r.text)
+    listing = parse_list(r.text)
+    for url in sessions:
+        try:
+            page = await c.http.get(url)
+            page.raise_for_status()
+            listing += parse_list(page.text)
+        except Exception as e:  # noqa: BLE001
+            log.warning("rada session %s: %s", url, e)
+        await asyncio.sleep(1.2)
+    until = until or datetime.now(KYIV).date()
+    todo = sorted({(u, d) for u, d in listing if since <= d <= until}, key=lambda x: x[1])
+    log.info("rada archive: %d sessions, %d stenograms %s..%s", len(sessions), len(todo), since, until)
+    total = 0
+    for i, (url, day) in enumerate(todo, 1):
+        total += await process_stenogram(c, src, url, day, notify=False)
+        if i % 25 == 0:
+            log.info("rada archive: %d/%d stenograms, %d new speeches", i, len(todo), total)
+        await asyncio.sleep(1.5)
+    log.info("rada archive done: %d stenograms, %d new speeches", len(todo), total)
+    return total
+
 
 async def collect_once(c, src, days_notify: int = 2) -> int:
     """Пройти всі стенограми поточної сесії; нові виступи зберегти.
@@ -238,32 +333,23 @@ async def collect_once(c, src, days_notify: int = 2) -> int:
             has_span = await s.get(RadaDay, day.isoformat()) is not None
         if has_any and not recent and (has_span or (today - day).days > 14):
             continue  # стару стенограму вже зібрано; свіжі перечитуємо — Рада дописує їх протягом дня
-        try:
-            page = await c.http.get(url)
-            page.raise_for_status()
-        except Exception as e:  # noqa: BLE001
-            log.warning("rada %s: %s", url, e)
-            continue
-        span = stenogram_span(page.text, day)
-        if span:
-            await note_span(day.isoformat(), *span)
-        items = speech_items(url, parse_stenogram(page.text, day))
-        if not items:
-            continue
-        async with db.session() as s:
-            known = set(await s.scalars(select(Mention.id).where(Mention.id.in_([i.id for i in items]))))
-        for it in items:
-            if it.id in known:
-                continue
-            await c.save_and_match(src, it, it.text, notify=recent)
-            saved += 1
+        saved += await process_stenogram(c, src, url, day, notify=recent)
         await asyncio.sleep(2)
     log.info("rada: %d stenograms listed, %d new speeches", len(listing), saved)
     return saved
 
 
 async def run_rada(c, src) -> None:
+    from mm.officials import import_all
+    last_import = 0.0
     while True:
+        if time.monotonic() - last_import > 24 * 3600 or not last_import:
+            try:
+                await import_all(c.http)
+                last_import = time.monotonic()
+            except Exception as e:  # noqa: BLE001
+                log.warning("officials import failed: %s", e)
+                last_import = time.monotonic() - 23 * 3600  # повторити за годину
         try:
             await collect_once(c, src)
             try:
@@ -298,6 +384,9 @@ def main() -> None:
         src = await ensure_source("rada", "Стенограми Верховної Ради", True)
         if len(sys.argv) > 1 and sys.argv[1] == "once":
             await collect_once(c, src)
+        elif len(sys.argv) > 2 and sys.argv[1] == "archive":
+            await archive(c, src, date.fromisoformat(sys.argv[2]),
+                          date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else None)
         else:
             await run_rada(c, src)
 

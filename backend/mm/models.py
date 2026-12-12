@@ -200,3 +200,52 @@ class RadaDay(Base):
     video_id: Mapped[str | None] = mapped_column(String(20))
     video_dur: Mapped[int | None] = mapped_column(Integer)  # секунд
     video_checked: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# ---------- довідник посадовців (нардепи, уряд, Президент, ОП) ----------
+
+class Official(Base):
+    """Посадова особа. Для нардепів id — ідентифікатор Ради (однаковий в усіх скликаннях),
+    для решти — від 10 000 000 (див. mm.officials)."""
+    __tablename__ = "officials"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    full_name: Mapped[str] = mapped_column(String(200))
+    last_name: Mapped[str] = mapped_column(String(80))
+    first_name: Mapped[str] = mapped_column(String(80), default="")
+    second_name: Mapped[str] = mapped_column(String(80), default="")
+    key: Mapped[str] = mapped_column(String(100), index=True)  # «кравченко о.с.»
+    photo: Mapped[str | None] = mapped_column(String(300))
+    anketa_url: Mapped[str | None] = mapped_column(String(300))
+    birthday: Mapped[str | None] = mapped_column(String(10))
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class OfficialPost(Base):
+    __tablename__ = "official_posts"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    official_id: Mapped[int] = mapped_column(ForeignKey("officials.id", ondelete="CASCADE"), index=True)
+    source: Mapped[str] = mapped_column(String(20))   # mps7 | mps8 | mps9 | posts9 | kmu | manual
+    kind: Mapped[str] = mapped_column(String(20))     # mp | faction | committee | cabinet | president | op
+    title: Mapped[str] = mapped_column(String(400))
+    date_begin: Mapped[str | None] = mapped_column(String(10))  # YYYY-MM-DD
+    date_end: Mapped[str | None] = mapped_column(String(10))
+    convocation: Mapped[int | None] = mapped_column(Integer)
+    district: Mapped[str | None] = mapped_column(String(300))
+    party: Mapped[str | None] = mapped_column(String(300))
+
+
+class Assistant(Base):
+    """Помічники-консультанти чинних нардепів (відкриті дані Ради, щоденний знімок)."""
+    __tablename__ = "mp_assistants"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    official_id: Mapped[int] = mapped_column(Integer, index=True)
+    full_name: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(120))
+
+
+class SpeechSpeaker(Base):
+    """Хто виголосив виступ зі стенограми (для досьє)."""
+    __tablename__ = "speech_speakers"
+    mention_id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    official_id: Mapped[int] = mapped_column(Integer, index=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
