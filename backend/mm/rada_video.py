@@ -25,6 +25,7 @@ API = "https://www.googleapis.com/youtube/v3"
 KYIV = ZoneInfo("Europe/Kyiv")
 LEAD = 20
 TOLERANCE = 180
+MAX_PAGES = 8  # 400 відео — приблизно два тижні каналу
 _DUR = re.compile(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$")
 
 
@@ -110,11 +111,25 @@ async def find_videos(http, key: str, max_age_days: int = 14) -> int:
         return 0
     # ключ у заголовку, не в адресі: httpx пише адреси запитів у журнал сервісу
     auth = {"X-Goog-Api-Key": key}
-    r = await http.get(f"{API}/playlistItems", params={"part": "snippet", "playlistId": UPLOADS,
-                                                       "maxResults": 50}, headers=auth)
-    r.raise_for_status()
-    items = [{"id": it["snippet"]["resourceId"]["videoId"], "title": it["snippet"]["title"]}
-             for it in r.json().get("items", [])]
+    # канал викладає ~20 відео на день: одна сторінка (50) — це 2–3 дні, тож гортаємо,
+    # доки не дійдемо до найстаршого потрібного дня (не більше MAX_PAGES, по 1 одиниці квоти)
+    oldest = min(d.day for d in todo)
+    items: list[dict] = []
+    page_token = None
+    for _ in range(MAX_PAGES):
+        params = {"part": "snippet", "playlistId": UPLOADS, "maxResults": 50}
+        if page_token:
+            params["pageToken"] = page_token
+        r = await http.get(f"{API}/playlistItems", params=params, headers=auth)
+        r.raise_for_status()
+        data = r.json()
+        page = data.get("items", [])
+        items += [{"id": it["snippet"]["resourceId"]["videoId"], "title": it["snippet"]["title"]}
+                  for it in page]
+        page_token = data.get("nextPageToken")
+        last_day = page[-1]["snippet"].get("publishedAt", "")[:10] if page else ""
+        if not page_token or (last_day and last_day < oldest):
+            break
     picks = {d.day: pick_video(items, d.day) for d in todo}
     ids = [v for v in picks.values() if v]
     durs: dict[str, int | None] = {}
