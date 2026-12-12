@@ -34,7 +34,7 @@ MANUAL = Path(__file__).parent / "data" / "officials.yaml"
 SOCIALS_DIR = Path(__file__).parent / "data" / "socials"
 SKIP_CATEGORIES = ("Установа", "Окупаційні")  # акаунти органів і «посади» окупантів не імпортуємо
 SYNTHETIC_BASE = 10_000_000
-KIND_ORDER = {"president": 0, "cabinet": 1, "op": 2, "mp": 3}
+KIND_ORDER = {"president": 0, "speaker": 1, "cabinet": 2, "op": 3, "mp": 4}
 
 
 def norm(s: str) -> str:

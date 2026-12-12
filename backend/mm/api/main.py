@@ -376,7 +376,7 @@ async def officials_list(q: str = Query("", max_length=100), current: bool = Tru
     out = []
     for o in offs:
         ps = posts.get(o.id, [])
-        now = [p for p in ps if p.date_end is None and p.kind in ("mp", "cabinet", "president", "op")
+        now = [p for p in ps if p.date_end is None and p.kind in ("mp", "speaker", "cabinet", "president", "op")
                and (p.kind != "mp" or p.convocation == 9)]
         if current and not now:
             continue
@@ -417,7 +417,7 @@ async def official_card(oid: int) -> dict:
     total, found = await services.search_mentions_total(q, set(services.SEARCH_KINDS), days=30, size=10)
     mentions = [{"title": m.title, "url": m.url, "source": src.name, "kind": src.media_kind,
                  "published_at": m.published_at.isoformat()} for m, src in found]
-    kind_order = {"president": 0, "cabinet": 1, "op": 2, "mp": 3, "faction": 4, "committee": 5, "rada": 6}
+    kind_order = {"president": 0, "speaker": 1, "cabinet": 2, "op": 3, "mp": 4, "faction": 5, "committee": 6, "rada": 7}
     posts.sort(key=lambda p: (p.date_end is not None, kind_order.get(p.kind, 9), -(p.convocation or 0)))
     by_kind: dict[str, int] = {}
     for a in assistants:
