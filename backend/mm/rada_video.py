@@ -39,9 +39,10 @@ def parse_duration(iso: str) -> int | None:
 def pick_video(items: list[dict], day: str) -> str | None:
     """Відео засідання цього дня: назва з «Пленарне засідання» і датою ДД.ММ.РРРР; трансляція «НАЖИВО» краща."""
     y, mo, d = day.split("-")
-    date_s = f"{d}.{mo}.{y}"
+    # «9.12.2026» і «09.12.2026»: Рада пише по-різному
+    date_re = re.compile(rf"(?<!\d)0?{int(d)}\.0?{int(mo)}\.{y}(?!\d)")
     found = [(it["title"], it["id"]) for it in items
-             if "пленарне засідання" in it["title"].lower() and date_s in it["title"]]
+             if "пленарне засідання" in it["title"].lower() and date_re.search(it["title"])]
     found.sort(key=lambda x: 0 if "наживо" in x[0].lower() else 1)
     return found[0][1] if found else None
 
@@ -107,8 +108,10 @@ async def find_videos(http, key: str, max_age_days: int = 14) -> int:
                                                              else d.video_checked.replace(tzinfo=timezone.utc)) > timedelta(minutes=50)]
     if not todo:
         return 0
+    # ключ у заголовку, не в адресі: httpx пише адреси запитів у журнал сервісу
+    auth = {"X-Goog-Api-Key": key}
     r = await http.get(f"{API}/playlistItems", params={"part": "snippet", "playlistId": UPLOADS,
-                                                       "maxResults": 50, "key": key})
+                                                       "maxResults": 50}, headers=auth)
     r.raise_for_status()
     items = [{"id": it["snippet"]["resourceId"]["videoId"], "title": it["snippet"]["title"]}
              for it in r.json().get("items", [])]
@@ -116,7 +119,7 @@ async def find_videos(http, key: str, max_age_days: int = 14) -> int:
     ids = [v for v in picks.values() if v]
     durs: dict[str, int | None] = {}
     if ids:
-        r = await http.get(f"{API}/videos", params={"part": "contentDetails", "id": ",".join(ids), "key": key})
+        r = await http.get(f"{API}/videos", params={"part": "contentDetails", "id": ",".join(ids)}, headers=auth)
         r.raise_for_status()
         durs = {it["id"]: parse_duration(it["contentDetails"].get("duration", "")) for it in r.json().get("items", [])}
     found = 0

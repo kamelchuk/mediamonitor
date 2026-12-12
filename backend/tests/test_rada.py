@@ -87,3 +87,12 @@ def test_span_and_video_link():
     assert video_url(d, at) == "https://youtu.be/eKWDE7Ub9Qo?t=2680"
     d.video_dur = 9000  # відео обрізано інакше — без хвилини
     assert video_url(d, at) == "https://youtu.be/eKWDE7Ub9Qo"
+
+
+def test_pick_video_date_without_leading_zero():
+    from mm.rada_video import pick_video
+    items = [{"id": "rec", "title": "Пленарне засідання Верховної Ради України 09.12.2026"},
+             {"id": "live", "title": "НАЖИВО. Пленарне засідання Верховної Ради України 9.12.2026"},
+             {"id": "other", "title": "НАЖИВО. Пленарне засідання Верховної Ради України 19.12.2026"}]
+    assert pick_video(items, "2026-12-09") == "live"
+    assert pick_video(items, "2026-12-19") == "other"
