@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db
-from mm.filters import is_air_alert
+from mm.filters import is_air_alert, is_junk
 from mm.config import get_settings
 from mm.collector.parsers import (Item, extract_article_text, parse_feed, parse_news_sitemap,
                                   parse_telegram_page)
@@ -134,6 +134,8 @@ class Collector:
     async def save_and_match(self, src: Source, item: Item, text: str, notify: bool = True) -> None:
         if is_air_alert(item.title, text):
             return  # сигнали тривоги й прольоти ракет/БпЛА не індексуємо (mm.filters)
+        if is_junk(item.url, item.title):
+            return  # рубрики, теги, автори, музичний довідник Lux FM, оголошення 0352.ua
         doc = Doc(id=item.id, source_id=src.id, kind=src.media_kind, url=item.url,
                   title=item.title, text=text, published_at=item.published_at)
         b = backend()

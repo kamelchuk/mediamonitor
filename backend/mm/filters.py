@@ -2,11 +2,16 @@
 рух ракет і БпЛА (короткі пости моніторингових каналів). Новини про наслідки
 атак (загиблі, руйнування, заяви посадовців) лишаються.
 
+Також не індексуємо службові сторінки, що не є матеріалами (is_junk): рубрики,
+теги й сторінки авторів, музичний довідник Люкс FM і оголошення нерухомості 0352.ua.
+
 Очищення вже зібраного: python -m mm.filters purge [--dry-run]
 """
 from __future__ import annotations
 
 import re
+
+from urllib.parse import unquote, urlsplit
 
 from mm.text import normalize
 
@@ -60,8 +65,38 @@ def is_air_alert(title: str, text: str) -> bool:
     return bool(_THREAT.search(body) or _MOVING.search(body))
 
 
+# рубрики, теги, сторінки авторів і сторінки списків (як _NOT_ARTICLE у backfill)
+_LISTING = re.compile(r"/(category|categories|tag|tags|author|authors|rubric|rubrics)/(?P<rest>.*)$|/page/\d+/?$",
+                      re.IGNORECASE)
+# kolo.news/category/vlada/49794 — це стаття з номером у рубриці, а не сама рубрика
+_ARTICLE_ID = re.compile(r"^[^/]+/+\d{4,}/?$")
+_JUNK_SITES = (
+    ("lux", re.compile(r"^(www\.)?lux\.fm$", re.I), re.compile(r"^(/[a-z]{2})?/music/", re.I)),
+    ("0352", re.compile(r"^(www\.)?0352\.ua$", re.I), re.compile(r"^/estate/", re.I)),
+)
+
+
+def junk_kind(url: str) -> str | None:
+    """Чому сторінка не є матеріалом: 'listing', 'lux', '0352' або None."""
+    if not url or not url.startswith("http"):
+        return None
+    parts = urlsplit(url)
+    host, path = parts.netloc.lower(), unquote(parts.path)
+    for kind, h, p in _JUNK_SITES:
+        if h.match(host) and p.match(path):
+            return kind
+    m = _LISTING.search(path)
+    if m and not (m.group("rest") and _ARTICLE_ID.match(m.group("rest"))):
+        return "listing"
+    return None
+
+
+def is_junk(url: str, title: str = "") -> bool:
+    return junk_kind(url) is not None
+
+
 async def purge(dry_run: bool = False) -> int:
-    """Прибрати вже зібрані сигнали тривоги з бази й пошукового індексу."""
+    """Прибрати вже зібрані сигнали тривоги та службові сторінки з бази й пошукового індексу."""
     from sqlalchemy import delete, select
 
     from mm import db
@@ -70,16 +105,33 @@ async def purge(dry_run: bool = False) -> int:
 
     await db.init_db()
     ids: list[str] = []
+    found: dict[str, int] = {}
+    samples: dict[str, list[str]] = {}
     async with db.session() as s:
         last = ""
         while True:  # частинами, щоб не тримати довгу транзакцію
-            rows = (await s.execute(select(Mention.id, Mention.title, Mention.snippet)
+            rows = (await s.execute(select(Mention.id, Mention.title, Mention.snippet, Mention.url)
                                     .where(Mention.id > last).order_by(Mention.id).limit(5000))).all()
             if not rows:
                 break
             last = rows[-1][0]
-            ids += [i for i, t, sn in rows if is_air_alert(t or "", sn or "")]
-    print(f"Знайдено сигналів тривоги/прольотів: {len(ids)}")
+            for i, t, sn, u in rows:
+                kind = junk_kind(u or "") or ("alert" if is_air_alert(t or "", sn or "") else None)
+                if kind:
+                    ids.append(i)
+                    found[kind] = found.get(kind, 0) + 1
+                    if len(samples.setdefault(kind, [])) < 2000:
+                        samples[kind].append(f"{(t or '')[:70]} | {u}")
+    print(f"Знайдено сигналів тривоги/прольотів: {found.get('alert', 0)}")
+    print(f"Знайдено рубрик/тегів/авторів: {found.get('listing', 0)}")
+    print(f"Знайдено сторінок музики Люкс FM: {found.get('lux', 0)}")
+    print(f"Знайдено оголошень 0352.ua: {found.get('0352', 0)}")
+    if dry_run:
+        import random
+        for kind, lst in samples.items():
+            print(f"--- приклади: {kind}")
+            for line in random.sample(lst, min(10, len(lst))):
+                print("  " + line)
     if dry_run or not ids:
         return len(ids)
     b = backend()

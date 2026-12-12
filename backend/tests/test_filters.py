@@ -54,3 +54,33 @@ def test_live_signals_are_dropped():
         "☄️ Загроза застосування балістичного озброєння з півночі!",
     ):
         assert is_air_alert("", text), text
+
+
+from mm.filters import junk_kind  # noqa: E402
+
+
+def test_junk_pages():
+    junk = {
+        "https://euromaidanpress.com/tags/sanctions-evasion/": "listing",
+        "https://ukrfootball.ua/tag/kubok-ukrayini/": "listing",
+        "https://glavred.net/rubric/chm-2015": "listing",
+        "https://hromadske.ua/ru/authors/diana-podzihun": "listing",
+        "https://slovopravdy.com.ua/category/temy/viyna/": "listing",
+        "https://lux.fm/ru/music/antitila_artist72": "lux",
+        "https://www.0352.ua/estate/323846": "0352",
+    }
+    for url, kind in junk.items():
+        assert junk_kind(url) == kind, url
+
+
+def test_articles_are_not_junk():
+    for url in [
+        "https://kolo.news/category/vlada/49794",
+        "https://vchysia.media/topic/yak-pratsiuye-systema-otsiniuvannia-360-dosvid-pedahohiv",
+        "https://www.0352.ua/news/4012345",
+        "https://lux.fm/ru/novosti-ukrainy-i-mira-segodnya_n123",
+        "https://www.pravda.com.ua/news/2026/12/11/7500000/",
+        "https://t.me/kyivoda/12345",
+        "",
+    ]:
+        assert junk_kind(url) is None, url
