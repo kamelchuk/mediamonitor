@@ -280,7 +280,7 @@ def speech_items(page_url: str, speeches: list[Speech], who: dict | None = None)
         if len(first) > 150:
             first = first[:147].rsplit(" ", 1)[0] + "…"
         short, chair = _short_name(s.speaker)
-        r = who.get(short)
+        r = who.get((short, s.n)) or who.get(short)
         if r:
             label = r.full_name + (" (головуючий)" if chair else f" ({r.role})" if r.role else "")
             body_head = f"{r.full_name}{', ' + r.role if r.role else ''} ({short}{', головуючий' if chair else ''})"
@@ -306,7 +306,7 @@ def _short_name(speaker: str) -> tuple[str, bool]:
 async def process_stenogram(c, src, url: str, day: date, notify: bool, refresh: bool = False) -> int:
     """Завантажити одну стенограму й зберегти нові виступи. Повертає кількість нових."""
     from mm.models import Mention, SpeechSpeaker
-    from mm.officials import resolve
+    from mm.officials import candidates, pick_by_hint
 
     try:
         page = await c.http.get(url)
@@ -322,9 +322,19 @@ async def process_stenogram(c, src, url: str, day: date, notify: bool, refresh: 
     for short in {_short_name(sp.speaker)[0] for sp in speeches}:
         if re.search(r"\.\s?[А-ЯІЇЄҐ]?\.?$", short):
             try:
-                who[short] = await resolve(short, day)
+                cands = await candidates(short, day)
             except Exception as e:  # noqa: BLE001
                 log.warning("resolve %s: %s", short, e)
+                continue
+            if len(cands) == 1:
+                who[short] = cands[0]
+            elif len(cands) > 1:  # тезки: дивимось, кого назвав головуючий перед виступом
+                for i, sp in enumerate(speeches):
+                    if _short_name(sp.speaker)[0] == short:
+                        hint = f"{speeches[i - 1].text[-400:] if i else ''} {sp.role}"
+                        r = pick_by_hint(cands, hint)
+                        if r:
+                            who[(short, sp.n)] = r
     items = speech_items(url, speeches, {k: v for k, v in who.items() if v})
     if not items:
         return 0

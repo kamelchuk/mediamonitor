@@ -5,7 +5,7 @@ import Assistants from "./assistants";
 
 type Post = { kind: string; title: string; date_begin: string | null; date_end: string | null; convocation: number | null; district: string | null; party: string | null };
 type Card = {
-  id: number; full_name: string; photo: string | null; anketa_url: string | null; birthday: string | null;
+  id: number; full_name: string; photo: string | null; anketa_url: string | null; birthday: string | null; aliases?: string[];
   posts: Post[];
   socials?: { platform: string; url: string; confidence: string; sources: string | null }[];
   assistants: { total: number; by_kind: Record<string, number>; items: { full_name: string; kind: string }[]; source: string };
@@ -44,6 +44,7 @@ export default async function Person({ params }: { params: Promise<{ id: string 
           {c.photo ? <img className="ps-photo" src={c.photo.replace("http://", "https://")} alt={c.full_name} /> : <div className="ps-photo ps-ph" aria-hidden>👤</div>}
           <div>
             <h1 style={{ margin: "0 0 6px" }}>{c.full_name}</h1>
+            {c.aliases && c.aliases.length > 0 && <p className="muted" style={{ margin: "0 0 6px" }}>Раніше: {c.aliases.join(", ")}</p>}
             {current.map((p) => <div key={p.title} className="ps-role">{p.title}</div>)}
             {mp?.district && <div className="muted">{mp.district}</div>}
             {mp?.party && <div className="muted">Партія: {mp.party}</div>}

@@ -398,6 +398,8 @@ async def official_card(oid: int) -> dict:
         if o is None:
             raise HTTPException(404, "not found")
         posts = list(await s.scalars(select(OfficialPost).where(OfficialPost.official_id == oid)))
+        aliases = [p.title for p in posts if p.kind == "alias"]
+        posts = [p for p in posts if p.kind != "alias"]
         socials = list(await s.scalars(select(OfficialSocial).where(OfficialSocial.official_id == oid)
                                        .order_by(OfficialSocial.platform)))
         assistants = list(await s.scalars(select(Assistant).where(Assistant.official_id == oid)
@@ -424,6 +426,7 @@ async def official_card(oid: int) -> dict:
         by_kind[a.kind] = by_kind.get(a.kind, 0) + 1
     return {
         "id": o.id, "full_name": o.full_name, "photo": o.photo, "anketa_url": o.anketa_url, "birthday": o.birthday,
+        "aliases": aliases,
         "posts": [{"kind": p.kind, "title": p.title, "date_begin": p.date_begin, "date_end": p.date_end,
                    "convocation": p.convocation, "district": p.district, "party": p.party} for p in posts],
         "socials": [{"platform": x.platform, "url": x.url, "confidence": x.confidence, "sources": x.sources}

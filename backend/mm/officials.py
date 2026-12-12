@@ -34,7 +34,8 @@ MANUAL = Path(__file__).parent / "data" / "officials.yaml"
 SOCIALS_DIR = Path(__file__).parent / "data" / "socials"
 SKIP_CATEGORIES = ("Установа", "Окупаційні")  # акаунти органів і «посади» окупантів не імпортуємо
 SYNTHETIC_BASE = 10_000_000
-KIND_ORDER = {"president": 0, "speaker": 1, "cabinet": 2, "op": 3, "mp": 4}
+KIND_ORDER = {"president": 0, "speaker": 1, "cabinet": 2, "op": 3, "mp": 4, "other": 5}
+ALIAS = "alias"  # пост-псевдонім: title — попереднє ПІБ (зміна прізвища), за яким шукаємо у стенограмах
 
 
 def norm(s: str) -> str:
@@ -136,6 +137,9 @@ def build(mps: dict[int, str], posts9: str | None, assistants9: str | None, type
             officials.setdefault(oid, {"id": oid, "full_name": name, "last_name": last, "first_name": first,
                                        "second_name": second, "key": key, "photo": person.get("photo"),
                                        "anketa_url": None, "birthday": None})
+        for alias in person.get("aliases", []) or []:
+            posts.append({"official_id": oid, "source": "manual", "kind": ALIAS, "title": norm(alias),
+                          "date_begin": None, "date_end": None, "convocation": None, "district": None, "party": None})
         for p in person.get("posts", []):
             posts.append({"official_id": oid, "source": "kmu" if (name, p["title"]) in set(cabinet) else "manual",
                           "kind": p["kind"], "title": p["title"],
@@ -262,7 +266,8 @@ async def store_socials(rows: list[dict]) -> int:
         by_id = {o.id: o for o in offs}
         by_name: dict[str, list[Official]] = {}
         for o in offs:
-            by_name.setdefault(o.full_name.lower(), []).append(o)
+            for k in _name_keys(o):
+                by_name.setdefault(k, []).append(o)
         await s.execute(delete(OfficialSocial))
         await s.execute(delete(OfficialPost).where(OfficialPost.source == "socials"))
         has_posts = set(await s.scalars(select(OfficialPost.official_id).distinct()))
@@ -270,8 +275,7 @@ async def store_socials(rows: list[dict]) -> int:
         for r in rows:
             oid = r["rada_id"] if r["rada_id"] in by_id else None
             if oid is None:
-                cands = by_name.get(r["name"].lower(), [])
-                oid = cands[0].id if len(cands) == 1 else None
+                oid = _match_name(by_name, r["name"])
             if oid is None:  # посадовець без даних Ради: створюємо запис для досьє
                 oid = synthetic_id(r["name"])
                 if oid not in by_id:
@@ -280,15 +284,52 @@ async def store_socials(rows: list[dict]) -> int:
                                  key=make_key(last, first, second))
                     s.add(o)
                     by_id[oid] = o
-                    by_name.setdefault(r["name"].lower(), []).append(o)
+                    for k in _name_keys(o):
+                        by_name.setdefault(k, []).append(o)
             if r["post"] and oid not in has_posts:  # для тих, про кого більше нічого не знаємо
                 s.add(OfficialPost(official_id=oid, source="socials", kind="other", title=r["post"][:400]))
                 has_posts.add(oid)
             s.add(OfficialSocial(official_id=oid, platform=r["platform"], url=r["url"], confidence=r["confidence"],
                                  sources=r["sources"], wikidata=r["wikidata"]))
             n += 1
+        await s.flush()
+        await _drop_orphans(s)
         await s.commit()
     return n
+
+
+def _name_keys(o: Official) -> set[str]:
+    """Ключі для пошуку за ПІБ у будь-якому порядку слів: «Прізвище Ім'я По батькові», «Ім'я Прізвище»."""
+    keys = {norm(o.full_name).lower()}
+    if o.last_name and o.first_name:
+        keys.add(f"{o.first_name} {o.last_name}".lower())
+        keys.add(f"{o.last_name} {o.first_name}".lower())
+        if o.second_name:
+            keys.add(f"{o.first_name} {o.second_name} {o.last_name}".lower())
+    return keys
+
+
+def _match_name(by_name: dict[str, list[Official]], name: str) -> int | None:
+    """Однозначний збіг; серед кандидатів перевага справжнім записам (не синтетичним)."""
+    cands = {o.id: o for o in by_name.get(norm(name).lower(), [])}
+    if len(cands) > 1:
+        real = [i for i in cands if i < SYNTHETIC_BASE]
+        if len(real) == 1:
+            return real[0]
+    return next(iter(cands)) if len(cands) == 1 else None
+
+
+async def _drop_orphans(s) -> None:
+    """Прибрати синтетичні записи без постів і соцмереж (дублікати з попередніх імпортів)."""
+    from mm.models import SpeechSpeaker
+    used = set(await s.scalars(select(OfficialPost.official_id).distinct()))
+    used |= set(await s.scalars(select(OfficialSocial.official_id).distinct()))
+    used |= set(await s.scalars(select(SpeechSpeaker.official_id).distinct().where(
+        SpeechSpeaker.official_id >= SYNTHETIC_BASE)))
+    orphans = [i for i in await s.scalars(select(Official.id).where(Official.id >= SYNTHETIC_BASE)) if i not in used]
+    if orphans:
+        await s.execute(delete(Official).where(Official.id.in_(orphans)))
+        log.info("officials: removed %d orphan duplicates", len(orphans))
 
 
 def socials_from_files() -> list[dict]:
@@ -305,6 +346,8 @@ class Resolved:
     official_id: int
     full_name: str
     role: str
+    first_name: str = ""
+    last_name: str = ""
 
 
 async def _index() -> dict[str, list[tuple[Official, list[OfficialPost]]]]:
@@ -317,7 +360,14 @@ async def _index() -> dict[str, list[tuple[Official, list[OfficialPost]]]]:
             posts.setdefault(p.official_id, []).append(p)
     idx: dict[str, list] = {}
     for o in offs.values():
-        idx.setdefault(o.key, []).append((o, posts.get(o.id, [])))
+        ps = posts.get(o.id, [])
+        keys = {o.key}
+        for p in ps:
+            if p.kind == ALIAS:
+                last, first, second = split_name(p.title)
+                keys.add(make_key(last, first, second))
+        for k in keys:
+            idx.setdefault(k, []).append((o, ps))
     _CACHE["idx"] = idx
     return idx
 
@@ -338,19 +388,35 @@ def role_on(posts: list[OfficialPost], on: str) -> str:
     return p.title
 
 
-async def resolve(short: str, on: date) -> Resolved | None:
-    """«КРАВЧЕНКО О.С.» на дату → повне ім'я і посада. None, якщо не впізнали однозначно."""
+async def candidates(short: str, on: date) -> list[Resolved]:
+    """Усі, хто підходить під «КРАВЧЕНКО О.С.» на дату (чинні на посаді, якщо такі є)."""
     idx = await _index()
     cands = idx.get(key_from_short(short), [])
-    if not cands:
-        return None
     day = on.isoformat()
     active = [(o, ps) for o, ps in cands if any(_active(p, day) for p in ps if p.kind in KIND_ORDER)]
-    pick = active if active else cands
-    if len(pick) != 1:
-        return None
-    o, ps = pick[0]
-    return Resolved(o.id, o.full_name, role_on(ps, day))
+    return [Resolved(o.id, o.full_name, role_on(ps, day), o.first_name, o.last_name)
+            for o, ps in (active if active else cands)]
+
+
+async def resolve(short: str, on: date) -> Resolved | None:
+    """«КРАВЧЕНКО О.С.» на дату → повне ім'я і посада. None, якщо не впізнали однозначно."""
+    pick = await candidates(short, on)
+    return pick[0] if len(pick) == 1 else None
+
+
+def _stem(word: str) -> str:
+    w = word.lower()
+    return w[:-1] if len(w) > 3 else w
+
+
+def pick_by_hint(cands: list[Resolved], hint: str) -> Resolved | None:
+    """Розрізнити тезок з однаковими ініціалами за текстом поруч («Слово надається Тимошенко Юлії…»):
+    у підказці мають бути і прізвище, і ім'я рівно одного кандидата."""
+    low = hint.lower()
+    hits = [r for r in cands if r.first_name and r.last_name
+            and re.search(rf"\b{re.escape(_stem(r.last_name))}", low)
+            and re.search(rf"\b{re.escape(_stem(r.first_name))}", low)]
+    return hits[0] if len(hits) == 1 else None
 
 
 def main() -> None:

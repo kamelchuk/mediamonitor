@@ -238,3 +238,54 @@ def test_kmu_team_real_markup():
             'Міністр соціальної політики, сім&#039;ї та єдності України </span> </li></ul>')
     assert parse_kmu_team(html) == [("Корецький Сергій Федорович", "Прем'єр-міністр України"),
                                     ("Улютін Денис Валерійович", "Міністр соціальної політики, сім'ї та єдності України")]
+
+
+def test_socials_reversed_name_and_orphans():
+    import asyncio
+    from mm import db
+    from mm.models import Official, OfficialSocial
+    from mm.officials import build, read_socials, store, store_socials, synthetic_id
+    from sqlalchemy import select
+
+    mps9 = ("id,full_name,first_name,second_name,last_name,date_begin,date_end,party_name,photo,anketa_url\n"
+            "100,Стефанчук Руслан Олексійович,Руслан,Олексійович,Стефанчук,29.08.2019,,,,\n")
+    head = "категорія,особа,посади (за Wikidata),wikidata,платформа,url,впевненість,джерела\n"
+    rows = read_socials([head + "Посадовець,Руслан Стефанчук,голова,Q1,X,https://x.com/rs,висока,W\n"])
+
+    async def go():
+        await db.init_db()
+        await store(build({9: mps9}, None, None, None, [], []))
+        async with db.session() as s:  # дублікат від попереднього імпорту
+            s.add(Official(id=synthetic_id("Руслан Стефанчук"), full_name="Руслан Стефанчук", last_name="Руслан",
+                           first_name="Стефанчук", second_name="", key="руслан с."))
+            await s.commit()
+        assert await store_socials(rows) == 1
+        async with db.session() as s:
+            soc = list(await s.scalars(select(OfficialSocial)))
+            dup = await s.get(Official, synthetic_id("Руслан Стефанчук"))
+        assert [x.official_id for x in soc] == [100] and dup is None
+    asyncio.run(go())
+
+
+def test_alias_and_namesakes():
+    import asyncio
+    from mm import db
+    from mm.officials import build, candidates, pick_by_hint, resolve, store
+
+    mps8 = ("id,full_name,first_name,second_name,last_name,date_begin,date_end,party_name,photo,anketa_url\n"
+            "1792,Тимошенко Юлія Володимирівна,Юлія,Володимирівна,Тимошенко,27.11.2014,29.08.2019,,,\n"
+            "18141,Тимошенко Юрій Володимирович,Юрій,Володимирович,Тимошенко,27.11.2014,29.08.2019,,,\n"
+            "21134,Сірко Юлія Леонідівна,Юлія,Леонідівна,Сірко,27.11.2014,29.08.2019,,,\n")
+    manual = [{"name": "Сірко Юлія Леонідівна", "aliases": ["Клименко Юлія Леонідівна"]}]
+
+    async def go():
+        await db.init_db()
+        await store(build({8: mps8}, None, None, None, manual, []))
+        r = await resolve("КЛИМЕНКО Ю.Л.", date(2017, 3, 1))
+        assert r and r.official_id == 21134 and r.full_name == "Сірко Юлія Леонідівна"
+        assert await resolve("ТИМОШЕНКО Ю.В.", date(2017, 3, 1)) is None
+        c = await candidates("ТИМОШЕНКО Ю.В.", date(2017, 3, 1))
+        assert pick_by_hint(c, "Слово надається Тимошенко Юлії Володимирівні").official_id == 1792
+        assert pick_by_hint(c, "Будь ласка, Юрій Тимошенко").official_id == 18141
+        assert pick_by_hint(c, "Будь ласка, наступний виступ") is None
+    asyncio.run(go())
