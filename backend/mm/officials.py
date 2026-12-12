@@ -20,7 +20,7 @@ from sqlalchemy import delete, select
 
 from mm import db
 from mm.config import get_settings
-from mm.models import Assistant, Official, OfficialPost
+from mm.models import Assistant, Official, OfficialPost, OfficialSocial
 
 log = logging.getLogger("mm.officials")
 
@@ -30,6 +30,8 @@ POSTS9 = f"{OGD}/skl9/mp-posts_full.csv"
 ASSISTANTS9 = f"{OGD}/skl9/mp-assistants.csv"
 ASSISTANT_TYPES9 = f"{OGD}/skl9/mp-assistant_dict.csv"
 MANUAL = Path(__file__).parent / "data" / "officials.yaml"
+SOCIALS_DIR = Path(__file__).parent / "data" / "socials"
+SKIP_CATEGORIES = ("Установа", "Окупаційні")  # акаунти органів і «посади» окупантів не імпортуємо
 SYNTHETIC_BASE = 10_000_000
 KIND_ORDER = {"president": 0, "cabinet": 1, "op": 2, "mp": 3}
 
@@ -198,8 +200,9 @@ async def import_all(http) -> dict[str, int]:
     manual = yaml.safe_load(MANUAL.read_text(encoding="utf-8")) or []
     b = build(mps, posts9, ass9, types9, manual, cabinet)
     await store(b)
+    socials = await store_socials(socials_from_files())
     stats = {"officials": len(b.officials), "posts": len(b.posts), "assistants": len(b.assistants),
-             "cabinet": len(cabinet)}
+             "cabinet": len(cabinet), "socials": socials}
     log.info("officials imported: %s", stats)
     return stats
 
@@ -224,6 +227,71 @@ async def store(b: Bundle) -> None:
             s.add_all([Assistant(**a) for a in b.assistants])
         await s.commit()
     _CACHE.clear()
+
+
+# ---------- соцмережі ----------
+
+def read_socials(texts: list[str]) -> list[dict]:
+    rows = []
+    for text in texts:
+        rows += _rows(text)
+    out, seen = [], set()
+    for r in rows:
+        cat, name, url = r.get("категорія", ""), norm(r.get("особа", "")), (r.get("url") or "").strip()
+        if not name or not url.startswith("http") or cat.startswith(SKIP_CATEGORIES):
+            continue
+        key = (name.lower(), url.rstrip("/").lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        rid = (r.get("rada_id") or "").strip()
+        out.append({"name": name, "rada_id": int(rid) if rid.isdigit() else None, "url": url,
+                    "platform": (r.get("платформа") or "").strip() or "інше",
+                    "confidence": (r.get("впевненість") or "").strip() or "середня",
+                    "sources": (r.get("джерела") or "")[:300] or None,
+                    "wikidata": (r.get("wikidata") or "").strip() or None,
+                    "post": (r.get("посада") or r.get("посади (за Wikidata)") or "").strip()})
+    return out
+
+
+async def store_socials(rows: list[dict]) -> int:
+    """Повністю замінює таблицю соцмереж: файли — єдине джерело, імпорт можна повторювати."""
+    async with db.session() as s:
+        offs = list(await s.scalars(select(Official)))
+        by_id = {o.id: o for o in offs}
+        by_name: dict[str, list[Official]] = {}
+        for o in offs:
+            by_name.setdefault(o.full_name.lower(), []).append(o)
+        await s.execute(delete(OfficialSocial))
+        await s.execute(delete(OfficialPost).where(OfficialPost.source == "socials"))
+        has_posts = set(await s.scalars(select(OfficialPost.official_id).distinct()))
+        n = 0
+        for r in rows:
+            oid = r["rada_id"] if r["rada_id"] in by_id else None
+            if oid is None:
+                cands = by_name.get(r["name"].lower(), [])
+                oid = cands[0].id if len(cands) == 1 else None
+            if oid is None:  # посадовець без даних Ради: створюємо запис для досьє
+                oid = synthetic_id(r["name"])
+                if oid not in by_id:
+                    last, first, second = split_name(r["name"])
+                    o = Official(id=oid, full_name=r["name"], last_name=last, first_name=first, second_name=second,
+                                 key=make_key(last, first, second))
+                    s.add(o)
+                    by_id[oid] = o
+                    by_name.setdefault(r["name"].lower(), []).append(o)
+            if r["post"] and oid not in has_posts:  # для тих, про кого більше нічого не знаємо
+                s.add(OfficialPost(official_id=oid, source="socials", kind="other", title=r["post"][:400]))
+                has_posts.add(oid)
+            s.add(OfficialSocial(official_id=oid, platform=r["platform"], url=r["url"], confidence=r["confidence"],
+                                 sources=r["sources"], wikidata=r["wikidata"]))
+            n += 1
+        await s.commit()
+    return n
+
+
+def socials_from_files() -> list[dict]:
+    return read_socials([p.read_text(encoding="utf-8-sig") for p in sorted(SOCIALS_DIR.glob("*.csv"))])
 
 
 # ---------- визначення промовця ----------

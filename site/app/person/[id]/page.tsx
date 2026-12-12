@@ -7,6 +7,7 @@ type Post = { kind: string; title: string; date_begin: string | null; date_end: 
 type Card = {
   id: number; full_name: string; photo: string | null; anketa_url: string | null; birthday: string | null;
   posts: Post[];
+  socials?: { platform: string; url: string; confidence: string; sources: string | null }[];
   assistants: { total: number; by_kind: Record<string, number>; items: { full_name: string; kind: string }[]; source: string };
   speeches: { total: number; since: string | null; latest: { id: string; title: string; url: string; published_at: string; video: string | null }[] };
   mentions: { total_30d: number; query: string; latest: { title: string; url: string; source: string; kind: string; published_at: string }[] };
@@ -86,6 +87,19 @@ export default async function Person({ params }: { params: Promise<{ id: string 
             </section>
           </div>
           <div>
+            {c.socials && c.socials.length > 0 && (
+              <section className="td-card ps-sec">
+                <h3>Офіційні соцмережі</h3>
+                <ul className="ps-plain">
+                  {c.socials.map((x) => (
+                    <li key={x.url}>
+                      <a href={x.url} target="_blank" rel="noopener nofollow">{x.platform}: {x.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</a>
+                      <small>{x.confidence === "висока" ? "підтверджено" : "ймовірно, потребує перевірки"}{x.sources ? ` · ${x.sources}` : ""}</small>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             {isMp && <Assistants data={c.assistants} />}
             {groups.length > 0 && (
               <section className="td-card ps-sec">

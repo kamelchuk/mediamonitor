@@ -392,12 +392,14 @@ async def officials_list(q: str = Query("", max_length=100), current: bool = Tru
 async def official_card(oid: int) -> dict:
     from fastapi import HTTPException
 
-    from mm.models import Assistant, Official, OfficialPost, SpeechSpeaker
+    from mm.models import Assistant, Official, OfficialPost, OfficialSocial, SpeechSpeaker
     async with db.session() as s:
         o = await s.get(Official, oid)
         if o is None:
             raise HTTPException(404, "not found")
         posts = list(await s.scalars(select(OfficialPost).where(OfficialPost.official_id == oid)))
+        socials = list(await s.scalars(select(OfficialSocial).where(OfficialSocial.official_id == oid)
+                                       .order_by(OfficialSocial.platform)))
         assistants = list(await s.scalars(select(Assistant).where(Assistant.official_id == oid)
                                           .order_by(Assistant.kind, Assistant.full_name)))
         n_speeches = await s.scalar(select(func.count()).select_from(SpeechSpeaker)
@@ -424,6 +426,8 @@ async def official_card(oid: int) -> dict:
         "id": o.id, "full_name": o.full_name, "photo": o.photo, "anketa_url": o.anketa_url, "birthday": o.birthday,
         "posts": [{"kind": p.kind, "title": p.title, "date_begin": p.date_begin, "date_end": p.date_end,
                    "convocation": p.convocation, "district": p.district, "party": p.party} for p in posts],
+        "socials": [{"platform": x.platform, "url": x.url, "confidence": x.confidence, "sources": x.sources}
+                    for x in sorted(socials, key=lambda x: (x.confidence != "висока", x.platform))],
         "assistants": {"total": len(assistants), "by_kind": by_kind,
                        "items": [{"full_name": a.full_name, "kind": a.kind} for a in assistants],
                        "source": "https://data.rada.gov.ua/open/data/mps-skl9"},
