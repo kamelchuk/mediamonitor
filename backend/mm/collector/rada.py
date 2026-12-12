@@ -41,17 +41,27 @@ MONTHS_GEN = {"січня": 1, "лютого": 2, "березня": 3, "квіт
               "липня": 7, "серпня": 8, "вересня": 9, "жовтня": 10, "листопада": 11, "грудня": 12}
 
 _UP = "А-ЯІЇЄҐ"
+# День з кількома засіданнями (ранкове й вечірнє, «продовження», «Урочисте засідання»): число дня —
+# посилання-заглушка class="sel_day", а самі стенограми — у спливному списку з підписами.
 _LIST_RE = re.compile(
     r"(?P<month>" + "|".join(MONTHS_NOM) + r")(?:</b>)?,?\s+(?P<year>\d{4})\b"
-    r"|href=\"(?P<url>/meeting/stenogr/show/\d+\.html)\"[^>]*>\s*(?P<day>\d{1,2})\s*<",
+    r"|class=\"sel_day\"[^>]*>\s*(?P<selday>\d{1,2})\s*<"
+    r"|href=\"(?P<url>/meeting/stenogr/show/\d+\.html)\"[^>]*>\s*(?P<label>[^<]*?)\s*<",
     re.IGNORECASE)
+_SESSION_RE = re.compile(r"href=\"(/meeting/stenogr/\d+)/?\"")
 _P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
 _BR = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
 _TAG = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
 _TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$")
-_DATE = re.compile(r"^(\d{1,2})\s+(" + "|".join(MONTHS_GEN) + r")\s+(\d{4})\s+року", re.IGNORECASE)
+# «05 лютого 2014 року, 10.25 година» — у старих стенограмах першої позначки часу немає, лише ця
+_DATE = re.compile(r"^(\d{1,2})\s+(" + "|".join(MONTHS_GEN) + r")\s+(\d{4})\s+року"
+                   r"(?:,\s*(\d{1,2})(?:[.:](\d{2}))?\s+годин)?", re.IGNORECASE)
 _CHAIR = re.compile(r"Веде засідання\b.*?\b([" + _UP + r"][" + _UP + r"’'\-]+\s+[" + _UP + r"]\.\s?[" + _UP + r"]\.)")
+# до 2015 року ініціали стоять перед прізвищем: «В.В.РИБАК», «О.В. ТУРЧИНОВ»
+_INV = r"([" + _UP + r"]\.\s?[" + _UP + r"]\.)\s?([" + _UP + r"][" + _UP + r"’'\-]+)(?![" + _UP + r"а-яіїєґ])"
+_CHAIR_INV = re.compile(r"Веде засідання\b.*?(?<![" + _UP + r"а-яіїєґ])" + _INV)
+_ONLY_INV = re.compile(r"^" + _INV + r"$")
 _NAME = r"[" + _UP + r"][" + _UP + r"’'\-]+(?:\s[" + _UP + r"][" + _UP + r"’'\-]+)?\s[" + _UP + r"]\.\s?(?:[" + _UP + r"]\.)?"
 _HEAD = re.compile(r"^(ГОЛОВУЮЧИЙ|ГОЛОВУЮЧА|ГОЛОСИ? ІЗ ЗАЛУ|ГОЛОС ІЗ ЗАЛУ|" + _NAME + r")(.*)$", re.DOTALL)
 _ONLY_NAME = re.compile(r"^" + _NAME + r"$")
@@ -86,19 +96,62 @@ def _clean(fragment: str) -> str:
 
 
 def parse_list(html: str) -> list[tuple[str, date]]:
-    """Список стенограм поточної сесії: календар «<b>Вересень</b>, 2026» → дні-посилання."""
+    """Список стенограм сесії: календар «<b>Вересень</b>, 2026» → дні-посилання.
+
+    Звичайний день — посилання з числом. День із кількома засіданнями — число без стенограми
+    (class="sel_day") і спливний список «Засідання 08», «Засідання 08 (продовження)»: їх датуємо цим числом.
+    """
     out: list[tuple[str, date]] = []
-    month = year = None
+    month = year = sel_day = None
     for m in _LIST_RE.finditer(html):
         if m.group("month"):
-            month, year = MONTHS_NOM[m.group("month").lower()], int(m.group("year"))
+            month, year, sel_day = MONTHS_NOM[m.group("month").lower()], int(m.group("year")), None
+        elif m.group("selday"):
+            sel_day = int(m.group("selday"))
         elif month and year:
+            label = m.group("label")
+            day = int(label) if label.isdigit() else sel_day if label else None
+            if day is None:
+                continue
             try:
-                out.append((urljoin(BASE, m.group("url")), date(year, month, int(m.group("day")))))
+                out.append((urljoin(BASE, m.group("url")), date(year, month, day)))
             except ValueError:
                 continue
     seen: set[str] = set()
     return [x for x in out if not (x[0] in seen or seen.add(x[0]))]
+
+
+def parse_sessions(html: str) -> list[str]:
+    """Сторінки всіх сесій усіх скликань (/meeting/stenogr/НОМЕР) з головної сторінки стенограм."""
+    seen: set[str] = set()
+    return [u for u in (urljoin(BASE, m.group(1)) for m in _SESSION_RE.finditer(html))
+            if not (u in seen or seen.add(u))]
+
+
+def _chair_name(p: str, whole: bool = False) -> str:
+    """Прізвище головуючого з абзацу «Веде засідання …» (або абзацу з самим прізвищем), як «РИБАК В.В.»."""
+    if whole:
+        if _ONLY_NAME.match(p):
+            return _WS.sub(" ", p)
+        m = _ONLY_INV.match(p)
+    else:
+        m = _CHAIR.search(p)
+        if m:
+            return _WS.sub(" ", m.group(1))
+        m = _CHAIR_INV.search(p)
+    return f"{m.group(2)} {m.group(1).replace(' ', '')}" if m else ""
+
+
+def _opening(p: str) -> tuple[date, dtime | None] | None:
+    """Рядок дати засідання: день і, якщо вказано, година відкриття («10.25 година»)."""
+    m = _DATE.match(p)
+    if not m:
+        return None
+    day = date(int(m.group(3)), MONTHS_GEN[m.group(2).lower()], int(m.group(1)))
+    at = None
+    if m.group(4) and int(m.group(4)) < 24 and int(m.group(5) or 0) < 60:
+        at = dtime(int(m.group(4)), int(m.group(5) or 0))
+    return day, at
 
 
 def _split_head(par: str) -> tuple[str, str, str] | None:
@@ -125,16 +178,17 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
     pars = [p for p in pars if p]
     day = fallback_day
     start = 0
+    clock = dtime(10, 0)
     for i, p in enumerate(pars[:400]):
-        m = _DATE.match(p)
-        if m:
-            day = date(int(m.group(3)), MONTHS_GEN[m.group(2).lower()], int(m.group(1)))
+        op = _opening(p)
+        if op:
+            day, opened = op
+            clock = opened or clock
             start = i + 1
             break
     if day is None:
         return []
     chair, chair_next = "", False
-    clock = dtime(10, 0)
     speeches: list[Speech] = []
     cur: dict | None = None
 
@@ -149,14 +203,14 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
     for p in pars[start:]:
         if p.startswith("Веде засідання"):
             # головують по черзі; прізвище буває в цьому ж абзаці або в наступному
-            cm = _CHAIR.search(p)
-            chair = _WS.sub(" ", cm.group(1)) if cm else ""
-            chair_next = not cm
+            chair = _chair_name(p)
+            chair_next = not chair
             continue
         if chair_next:
             chair_next = False
-            if _ONLY_NAME.match(p):
-                chair = p
+            name = _chair_name(p, whole=True)
+            if name:
+                chair = name
                 continue
         tm = _TIME.match(p)
         if tm:
@@ -179,8 +233,17 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
 
 def stenogram_span(html: str, day: date) -> tuple[datetime, datetime] | None:
     """Перша й остання позначки часу стенограми (UTC)."""
-    times = [_TIME.match(p) for p in (_clean(x) for x in _P_RE.findall(html))]
+    pars = [_clean(x) for x in _P_RE.findall(html)]
+    times = [_TIME.match(p) for p in pars]
     times = [dtime(int(m.group(1)) % 24, int(m.group(2)), int(m.group(3) or 0)) for m in times if m]
+    # Година відкриття з рядка дати рахується, лише коли вказано хвилини («10.25 година» у 2014 році).
+    # Нинішнє «10 година» — це розклад, а не факт: відео обрізане по першу позначку (10:02:31), і
+    # якщо почати відлік з 10:00, посилання на хвилину відео зсунуться.
+    opening = next((m for m in map(_DATE.match, pars[:400]) if m), None)
+    if opening and opening.group(5):
+        at = _opening(opening.group(0))[1]
+        if at:
+            times.append(at)
     if not times:
         return None
     to = lambda t: datetime.combine(day, t, KYIV).astimezone(timezone.utc)  # noqa: E731
