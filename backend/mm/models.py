@@ -226,7 +226,7 @@ class OfficialPost(Base):
     official_id: Mapped[int] = mapped_column(ForeignKey("officials.id", ondelete="CASCADE"), index=True)
     source: Mapped[str] = mapped_column(String(20))   # mps7 | mps8 | mps9 | posts9 | kmu | manual
     kind: Mapped[str] = mapped_column(String(20))     # mp | faction | committee | cabinet | president | op
-    title: Mapped[str] = mapped_column(String(400))
+    title: Mapped[str] = mapped_column(Text)  # назви підкомітетів бувають до 650 знаків
     date_begin: Mapped[str | None] = mapped_column(String(10))  # YYYY-MM-DD
     date_end: Mapped[str | None] = mapped_column(String(10))
     convocation: Mapped[int | None] = mapped_column(Integer)

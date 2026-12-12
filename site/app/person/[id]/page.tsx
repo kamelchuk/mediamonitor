@@ -30,7 +30,7 @@ export default async function Person({ params }: { params: Promise<{ id: string 
   if (!c) {
     return (<><Header active="officials" /><main className="wrap" style={{ padding: "48px 24px" }}><h1>Досьє не знайдено</h1><p><a href="/officials">До списку посадовців →</a></p></main></>);
   }
-  const current = c.posts.filter((p) => !p.date_end && ["mp", "cabinet", "president", "op"].includes(p.kind) && (p.kind !== "mp" || p.convocation === 9));
+  const current = c.posts.filter((p) => !p.date_end && ["mp", "speaker", "cabinet", "president", "op"].includes(p.kind) && (p.kind !== "mp" || p.convocation === 9));
   const isMp = current.some((p) => p.kind === "mp");
   const groups = c.posts.filter((p) => p.kind === "faction" || p.kind === "committee" || p.kind === "rada");
   const history = c.posts.filter((p) => !groups.includes(p) && !current.includes(p));
