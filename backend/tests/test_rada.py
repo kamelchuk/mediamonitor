@@ -1,7 +1,7 @@
 from datetime import date
 from pathlib import Path
 
-from mm.collector.rada import parse_list, parse_stenogram, speech_items
+from mm.collector.rada import parse_list, parse_sessions, parse_stenogram, speech_items
 
 HTML = (Path(__file__).parent / "data" / "rada_sample.html").read_text(encoding="utf-8")
 
@@ -130,3 +130,67 @@ def test_officials_resolve():
         assert items[1].title.startswith("Кравченко Олександр Сергійович (Міністр економіки України): ")
         assert "КРАВЧЕНКО О.С." in items[1].text and items[1].official_id == k.official_id
     asyncio.run(go())
+
+DATA = Path(__file__).parent / "data"
+SES = "https://www.rada.gov.ua/meeting/stenogr/show/"
+
+
+def test_list_days_with_several_sittings():
+    """Уривок сторінки 4-ї сесії VII скликання: 4 лютого і 11 березня 2014 — по два засідання в спливному списку."""
+    got = parse_list((DATA / "rada_session_2014.html").read_text(encoding="utf-8"))
+    assert got == [
+        (SES + "5153.html", date(2014, 2, 4)),
+        (SES + "5154.html", date(2014, 2, 4)),
+        (SES + "5157.html", date(2014, 2, 5)),
+        (SES + "5160.html", date(2014, 2, 6)),
+    ] + [x for x in got if x[1].month == 3]
+    march = [x for x in got if x[1].month == 3]
+    assert (SES + "5190.html", date(2014, 3, 11)) in march and (SES + "5192.html", date(2014, 3, 11)) in march
+
+
+def test_list_ceremonial_sitting():
+    html = ('<h5><b>Серпень</b>, 2019</h5><table><td><span >28</span></td><td class=b_yellow>'
+            '<a href="#" class="sel_day" >29</a><div style="position: relative; display:none"><div class="b_hover">'
+            '<a  href="/meeting/stenogr/show/7188.html">Урочисте засідання</a><br />'
+            '<a  href="/meeting/stenogr/show/7190.html">Засідання 1</a><br /><em></em></div></div></td></table>')
+    assert parse_list(html) == [(SES + "7188.html", date(2019, 8, 29)), (SES + "7190.html", date(2019, 8, 29))]
+
+
+def test_sessions():
+    html = ('<div class="conv_text"> IX скликання </div><a href="/meeting/stenogr/71" class="blue">1 сесія</a>'
+            '<a href="/meeting/stenogr/88" class="blue">15 сесія</a><br /><div class="conv_text"> VIII скликання </div>'
+            '<a href="/meeting/stenogr/59" class="blue">1 сесія</a><a href="/meeting/stenogr">Стенограми</a>'
+            '<a href="/meeting/stenogr/show/8863.html">11</a><a href="/meeting/stenogr/71" class="blue">1 сесія</a>')
+    assert parse_sessions(html) == ["https://www.rada.gov.ua/meeting/stenogr/71",
+                                    "https://www.rada.gov.ua/meeting/stenogr/88",
+                                    "https://www.rada.gov.ua/meeting/stenogr/59"]
+
+
+def test_stenogram_2014_header():
+    """2014 рік: «В.В.РИБАК» (ініціали перед прізвищем) і година відкриття «10.25 година» в рядку дати."""
+    from mm.collector.rada import stenogram_span
+    html = (DATA / "rada_stenogram_2014.html").read_text(encoding="utf-8")
+    sp = parse_stenogram(html)
+    assert sp[0].speaker == "РИБАК В.В. (головуючий)"
+    assert sp[0].at.isoformat() == "2014-02-05T08:25:00+00:00"
+    first, _ = stenogram_span(html, date(2014, 2, 5))
+    assert first.isoformat() == "2014-02-05T08:25:00+00:00"
+
+
+def test_chair_initials_first_and_colon_time():
+    long = " Шановні колеги, переходимо до наступного питання порядку денного." * 4
+    def p(*xs): return "".join(f"<p>{x}</p>" for x in xs)
+    html = p("22 лютого 2014 року, 10:05 година", "Веде засідання Голова Верховної Ради України О.В. ТУРЧИНОВ",
+             "ГОЛОВУЮЧИЙ. Перше." + long, "Веде засідання Перший заступник Голови Верховної Ради України", "Р.Я.КОШУЛИНСЬКИЙ",
+             "ГОЛОВУЮЧИЙ. Друге." + long)
+    sp = parse_stenogram(html)
+    assert [s.speaker for s in sp] == ["ТУРЧИНОВ О.В. (головуючий)", "КОШУЛИНСЬКИЙ Р.Я. (головуючий)"]
+    assert sp[0].at.isoformat() == "2014-02-22T08:05:00+00:00"
+
+
+def test_span_ignores_scheduled_hour():
+    """«10 година» — лише розклад: початок відліку для відео — перша позначка часу, а не 10:00."""
+    from mm.collector.rada import stenogram_span
+    html = "<p>11 грудня 2026 року, 10 година</p><p>10:02:31</p><p>ГОЛОВУЮЧИЙ. Добрий день.</p><p>11:23:57</p>"
+    first, last = stenogram_span(html, date(2026, 12, 11))
+    assert first.isoformat() == "2026-12-11T08:02:31+00:00" and last.isoformat() == "2026-12-11T09:23:57+00:00"

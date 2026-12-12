@@ -1,3 +1,4 @@
+import Header from "../lib/header";
 import Catalog, { type Src } from "./catalog";
 
 export const metadata = {
@@ -21,16 +22,7 @@ export default async function Sources() {
   const sources = await getSources();
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <a className="brand" href="/"><img src="/logo.svg" alt="" />МедіаМонітор</a>
-          <nav className="nav">
-            <a className="link" href="/feed">Стрічка</a>
-            <a className="link" href="/sources">Джерела</a>
-            <a className="btn btn-primary" href="https://t.me/mediamonitoruabot">Відкрити бот</a>
-          </nav>
-        </div>
-      </header>
+      <Header active="sources" />
       <main className="wrap" style={{ padding: "40px 24px 72px" }}>
         <h1>Каталог джерел</h1>
         <p className="muted" style={{ maxWidth: 720 }}>

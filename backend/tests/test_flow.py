@@ -232,3 +232,28 @@ async def test_api_feed(setup_db):
                        quotes=True, before=None, since=None, limit=20)
     assert [i["url"] for i in d["items"]] == ["https://ex.ua/1"] and "<b>" in d["items"][0]["snippet"]
     await c.http.aclose()
+
+
+async def test_api_official_card(setup_db):
+    import mm.api.main as api
+    from mm.models import SpeechSpeaker
+    from mm.officials import build, store
+    mps9 = ("id,full_name,first_name,second_name,last_name,date_begin,date_end,party_name,photo,anketa_url\n"
+            "21253,Тищенко Микола Миколайович,Микола,Миколайович,Тищенко,29.08.2019,,Слуга народу,p.jpg,a\n")
+    posts9 = "mp_id,full_name,post_name,unit_name,post_title\n21253,x,Член,фракції,Член депутатської фракції X\n"
+    ass = "mp_id,assistant_fullname,assistant_type_id\n21253,Іваненко Іван Іванович,4\n21253,Петренко Петро,2\n"
+    await store(build({9: mps9}, posts9, ass, "id,name\n4,На громадських засадах\n2,На постійній основі\n", [], []))
+    async with db.session() as s:
+        rss = (await s.scalars(select(Source).order_by(Source.id))).first()
+    now = datetime.now(timezone.utc)
+    await Collector().save_and_match(rss, Item("https://ex.ua/t1", "Тищенко Микола заявив", "Тищенко Микола заявив про бюджет", now), "Тищенко Микола заявив про бюджет")
+    async with db.session() as s:
+        s.add(SpeechSpeaker(mention_id="m1", official_id=21253, at=now))
+        await s.commit()
+    card = await api.official_card(21253)
+    assert card["full_name"] == "Тищенко Микола Миколайович"
+    assert card["assistants"]["total"] == 2 and card["assistants"]["by_kind"]["На громадських засадах"] == 1
+    assert card["speeches"]["total"] == 1
+    assert card["mentions"]["total_30d"] >= 1
+    lst = await api.officials_list(q="тищ", current=True, limit=10)
+    assert lst and lst[0]["faction"] == "Член депутатської фракції X"

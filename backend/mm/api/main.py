@@ -365,10 +365,10 @@ async def officials_list(q: str = Query("", max_length=100), current: bool = Tru
     """Пошук посадовців за прізвищем; current — лише чинні (нардепи IX без date_end, уряд, Президент)."""
     from mm.models import Official, OfficialPost
     async with db.session() as s:
-        stmt = select(Official)
-        if q.strip():
-            stmt = stmt.where(func.lower(Official.full_name).contains(q.strip().lower()))
-        offs = list(await s.scalars(stmt.order_by(Official.full_name).limit(2000)))
+        offs = list(await s.scalars(select(Official).order_by(Official.full_name)))
+        if q.strip():  # кирилицю порівнюємо в Python: lower() у SQLite лише для латиниці
+            needle = q.strip().lower().replace("’", "'")
+            offs = [o for o in offs if needle in o.full_name.lower().replace("’", "'")]
         posts: dict[int, list] = {}
         if offs:
             for p in await s.scalars(select(OfficialPost).where(OfficialPost.official_id.in_([o.id for o in offs]))):
@@ -410,8 +410,8 @@ async def official_card(oid: int) -> dict:
     vids = await video_links(rows)
     speeches = [{"id": m.id, "title": m.title, "url": m.url, "published_at": m.published_at.isoformat(),
                  "video": vids.get(m.id)} for m, _ in rows]
-    # згадки в медіа: за повним ім'ям і за «Ім'я Прізвище»
-    q = f'"{o.full_name}", "{o.first_name} {o.last_name}"' if o.first_name else o.full_name
+    # згадки в медіа: ім'я і прізвище поруч, у будь-якому порядку й відмінку
+    q = f"{o.first_name} {o.last_name}" if o.first_name else o.full_name
     total, found = await services.search_mentions_total(q, set(services.SEARCH_KINDS), days=30, size=10)
     mentions = [{"title": m.title, "url": m.url, "source": src.name, "kind": src.media_kind,
                  "published_at": m.published_at.isoformat()} for m, src in found]

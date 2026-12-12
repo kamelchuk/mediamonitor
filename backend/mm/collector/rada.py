@@ -6,7 +6,8 @@
 
   python -m mm.collector.rada            — збирати постійно (служба social запускає це сама)
   python -m mm.collector.rada once       — один прохід по поточній сесії
-  python -m mm.collector.rada archive 2014-01-01 [2026-12-31] — архів за період (без сповіщень)
+  python -m mm.collector.rada archive 2014-01-01 [2026-12-31] [--refresh] — архів за період (без сповіщень);
+      --refresh оновлює вже зібрані виступи (повне ім'я й посада промовця)
 """
 from __future__ import annotations
 
@@ -43,17 +44,27 @@ MONTHS_GEN = {"січня": 1, "лютого": 2, "березня": 3, "квіт
               "липня": 7, "серпня": 8, "вересня": 9, "жовтня": 10, "листопада": 11, "грудня": 12}
 
 _UP = "А-ЯІЇЄҐ"
+# День з кількома засіданнями (ранкове й вечірнє, «продовження», «Урочисте засідання»): число дня —
+# посилання-заглушка class="sel_day", а самі стенограми — у спливному списку з підписами.
 _LIST_RE = re.compile(
     r"(?P<month>" + "|".join(MONTHS_NOM) + r")(?:</b>)?,?\s+(?P<year>\d{4})\b"
-    r"|href=\"(?P<url>/meeting/stenogr/show/\d+\.html)\"[^>]*>\s*(?P<day>\d{1,2})\s*<",
+    r"|class=\"sel_day\"[^>]*>\s*(?P<selday>\d{1,2})\s*<"
+    r"|href=\"(?P<url>/meeting/stenogr/show/\d+\.html)\"[^>]*>\s*(?P<label>[^<]*?)\s*<",
     re.IGNORECASE)
+_SESSION_RE = re.compile(r"href=\"(/meeting/stenogr/\d+)/?\"")
 _P_RE = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
 _BR = re.compile(r"<br\b[^>]*>", re.IGNORECASE)
 _TAG = re.compile(r"<[^>]+>")
 _WS = re.compile(r"\s+")
 _TIME = re.compile(r"^(\d{1,2}):(\d{2})(?::(\d{2}))?$")
-_DATE = re.compile(r"^(\d{1,2})\s+(" + "|".join(MONTHS_GEN) + r")\s+(\d{4})\s+року", re.IGNORECASE)
+# «05 лютого 2014 року, 10.25 година» — у старих стенограмах першої позначки часу немає, лише ця
+_DATE = re.compile(r"^(\d{1,2})\s+(" + "|".join(MONTHS_GEN) + r")\s+(\d{4})\s+року"
+                   r"(?:,\s*(\d{1,2})(?:[.:](\d{2}))?\s+годин)?", re.IGNORECASE)
 _CHAIR = re.compile(r"Веде засідання\b.*?\b([" + _UP + r"][" + _UP + r"’'\-]+\s+[" + _UP + r"]\.\s?[" + _UP + r"]\.)")
+# до 2015 року ініціали стоять перед прізвищем: «В.В.РИБАК», «О.В. ТУРЧИНОВ»
+_INV = r"([" + _UP + r"]\.\s?[" + _UP + r"]\.)\s?([" + _UP + r"][" + _UP + r"’'\-]+)(?![" + _UP + r"а-яіїєґ])"
+_CHAIR_INV = re.compile(r"Веде засідання\b.*?(?<![" + _UP + r"а-яіїєґ])" + _INV)
+_ONLY_INV = re.compile(r"^" + _INV + r"$")
 _NAME = r"[" + _UP + r"][" + _UP + r"’'\-]+(?:\s[" + _UP + r"][" + _UP + r"’'\-]+)?\s[" + _UP + r"]\.\s?(?:[" + _UP + r"]\.)?"
 _HEAD = re.compile(r"^(ГОЛОВУЮЧИЙ|ГОЛОВУЮЧА|ГОЛОСИ? ІЗ ЗАЛУ|ГОЛОС ІЗ ЗАЛУ|" + _NAME + r")(.*)$", re.DOTALL)
 _ONLY_NAME = re.compile(r"^" + _NAME + r"$")
@@ -89,15 +100,25 @@ def _clean(fragment: str) -> str:
 
 
 def parse_list(html: str) -> list[tuple[str, date]]:
-    """Список стенограм поточної сесії: календар «<b>Вересень</b>, 2026» → дні-посилання."""
+    """Список стенограм сесії: календар «<b>Вересень</b>, 2026» → дні-посилання.
+
+    Звичайний день — посилання з числом. День із кількома засіданнями — число без стенограми
+    (class="sel_day") і спливний список «Засідання 08», «Засідання 08 (продовження)»: їх датуємо цим числом.
+    """
     out: list[tuple[str, date]] = []
-    month = year = None
+    month = year = sel_day = None
     for m in _LIST_RE.finditer(html):
         if m.group("month"):
-            month, year = MONTHS_NOM[m.group("month").lower()], int(m.group("year"))
+            month, year, sel_day = MONTHS_NOM[m.group("month").lower()], int(m.group("year")), None
+        elif m.group("selday"):
+            sel_day = int(m.group("selday"))
         elif month and year:
+            label = m.group("label")
+            day = int(label) if label.isdigit() else sel_day if label else None
+            if day is None:
+                continue
             try:
-                out.append((urljoin(BASE, m.group("url")), date(year, month, int(m.group("day")))))
+                out.append((urljoin(BASE, m.group("url")), date(year, month, day)))
             except ValueError:
                 continue
     seen: set[str] = set()
@@ -105,10 +126,36 @@ def parse_list(html: str) -> list[tuple[str, date]]:
 
 
 def parse_sessions(html: str) -> list[str]:
-    """Сторінки сесій (/meeting/stenogr/НОМЕР), на які посилається головна сторінка стенограм."""
-    urls = re.findall(r'href="(/meeting/stenogr/\d+)/?"', html)
+    """Сторінки всіх сесій усіх скликань (/meeting/stenogr/НОМЕР) з головної сторінки стенограм."""
     seen: set[str] = set()
-    return [urljoin(BASE, u) for u in urls if not (u in seen or seen.add(u))]
+    return [u for u in (urljoin(BASE, m.group(1)) for m in _SESSION_RE.finditer(html))
+            if not (u in seen or seen.add(u))]
+
+
+def _chair_name(p: str, whole: bool = False) -> str:
+    """Прізвище головуючого з абзацу «Веде засідання …» (або абзацу з самим прізвищем), як «РИБАК В.В.»."""
+    if whole:
+        if _ONLY_NAME.match(p):
+            return _WS.sub(" ", p)
+        m = _ONLY_INV.match(p)
+    else:
+        m = _CHAIR.search(p)
+        if m:
+            return _WS.sub(" ", m.group(1))
+        m = _CHAIR_INV.search(p)
+    return f"{m.group(2)} {m.group(1).replace(' ', '')}" if m else ""
+
+
+def _opening(p: str) -> tuple[date, dtime | None] | None:
+    """Рядок дати засідання: день і, якщо вказано, година відкриття («10.25 година»)."""
+    m = _DATE.match(p)
+    if not m:
+        return None
+    day = date(int(m.group(3)), MONTHS_GEN[m.group(2).lower()], int(m.group(1)))
+    at = None
+    if m.group(4) and int(m.group(4)) < 24 and int(m.group(5) or 0) < 60:
+        at = dtime(int(m.group(4)), int(m.group(5) or 0))
+    return day, at
 
 
 def _split_head(par: str) -> tuple[str, str, str] | None:
@@ -135,16 +182,17 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
     pars = [p for p in pars if p]
     day = fallback_day
     start = 0
+    clock = dtime(10, 0)
     for i, p in enumerate(pars[:400]):
-        m = _DATE.match(p)
-        if m:
-            day = date(int(m.group(3)), MONTHS_GEN[m.group(2).lower()], int(m.group(1)))
+        op = _opening(p)
+        if op:
+            day, opened = op
+            clock = opened or clock
             start = i + 1
             break
     if day is None:
         return []
     chair, chair_next = "", False
-    clock = dtime(10, 0)
     speeches: list[Speech] = []
     cur: dict | None = None
 
@@ -159,14 +207,14 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
     for p in pars[start:]:
         if p.startswith("Веде засідання"):
             # головують по черзі; прізвище буває в цьому ж абзаці або в наступному
-            cm = _CHAIR.search(p)
-            chair = _WS.sub(" ", cm.group(1)) if cm else ""
-            chair_next = not cm
+            chair = _chair_name(p)
+            chair_next = not chair
             continue
         if chair_next:
             chair_next = False
-            if _ONLY_NAME.match(p):
-                chair = p
+            name = _chair_name(p, whole=True)
+            if name:
+                chair = name
                 continue
         tm = _TIME.match(p)
         if tm:
@@ -189,8 +237,17 @@ def parse_stenogram(html: str, fallback_day: date | None = None) -> list[Speech]
 
 def stenogram_span(html: str, day: date) -> tuple[datetime, datetime] | None:
     """Перша й остання позначки часу стенограми (UTC)."""
-    times = [_TIME.match(p) for p in (_clean(x) for x in _P_RE.findall(html))]
+    pars = [_clean(x) for x in _P_RE.findall(html)]
+    times = [_TIME.match(p) for p in pars]
     times = [dtime(int(m.group(1)) % 24, int(m.group(2)), int(m.group(3) or 0)) for m in times if m]
+    # Година відкриття з рядка дати рахується, лише коли вказано хвилини («10.25 година» у 2014 році).
+    # Нинішнє «10 година» — це розклад, а не факт: відео обрізане по першу позначку (10:02:31), і
+    # якщо почати відлік з 10:00, посилання на хвилину відео зсунуться.
+    opening = next((m for m in map(_DATE.match, pars[:400]) if m), None)
+    if opening and opening.group(5):
+        at = _opening(opening.group(0))[1]
+        if at:
+            times.append(at)
     if not times:
         return None
     to = lambda t: datetime.combine(day, t, KYIV).astimezone(timezone.utc)  # noqa: E731
@@ -246,7 +303,7 @@ def _short_name(speaker: str) -> tuple[str, bool]:
 
 # ---------- збір ----------
 
-async def process_stenogram(c, src, url: str, day: date, notify: bool) -> int:
+async def process_stenogram(c, src, url: str, day: date, notify: bool, refresh: bool = False) -> int:
     """Завантажити одну стенограму й зберегти нові виступи. Повертає кількість нових."""
     from mm.models import Mention, SpeechSpeaker
     from mm.officials import resolve
@@ -276,11 +333,22 @@ async def process_stenogram(c, src, url: str, day: date, notify: bool) -> int:
     saved = 0
     for it in items:
         if it.id in known:
+            if refresh:  # оновити заголовок і текст (повне ім'я та посада промовця)
+                from sqlalchemy import update
+
+                from mm.collector.runner import SNIPPET_LEN
+                from mm.search import Doc, backend
+                await backend().index_doc(Doc(id=it.id, source_id=src.id, kind="rada", url=it.url, title=it.title,
+                                              text=it.text, published_at=it.published_at))
+                async with db.session() as s:
+                    await s.execute(update(Mention).where(Mention.id == it.id).values(
+                        title=it.title, url=it.url, snippet=it.text[:SNIPPET_LEN]))
+                    await s.commit()
             continue
         await c.save_and_match(src, it, it.text, notify=notify)
         saved += 1
     links = [{"mention_id": it.id, "official_id": it.official_id, "at": it.published_at}
-             for it in items if it.official_id and it.id not in known]
+             for it in items if it.official_id and (refresh or it.id not in known)]
     if links:
         async with db.session() as s:
             for row in links:
@@ -289,7 +357,7 @@ async def process_stenogram(c, src, url: str, day: date, notify: bool) -> int:
     return saved
 
 
-async def archive(c, src, since: date, until: date | None = None) -> int:
+async def archive(c, src, since: date, until: date | None = None, refresh: bool = False) -> int:
     """Архів стенограм за період: усі сесії з головної сторінки стенограм. Без сповіщень."""
     r = await c.http.get(LIST_URL)
     r.raise_for_status()
@@ -308,7 +376,7 @@ async def archive(c, src, since: date, until: date | None = None) -> int:
     log.info("rada archive: %d sessions, %d stenograms %s..%s", len(sessions), len(todo), since, until)
     total = 0
     for i, (url, day) in enumerate(todo, 1):
-        total += await process_stenogram(c, src, url, day, notify=False)
+        total += await process_stenogram(c, src, url, day, notify=False, refresh=refresh)
         if i % 25 == 0:
             log.info("rada archive: %d/%d stenograms, %d new speeches", i, len(todo), total)
         await asyncio.sleep(1.5)
@@ -385,8 +453,9 @@ def main() -> None:
         if len(sys.argv) > 1 and sys.argv[1] == "once":
             await collect_once(c, src)
         elif len(sys.argv) > 2 and sys.argv[1] == "archive":
-            await archive(c, src, date.fromisoformat(sys.argv[2]),
-                          date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else None)
+            args = [a for a in sys.argv[2:] if not a.startswith("--")]
+            await archive(c, src, date.fromisoformat(args[0]),
+                          date.fromisoformat(args[1]) if len(args) > 1 else None, refresh="--refresh" in sys.argv)
         else:
             await run_rada(c, src)
 

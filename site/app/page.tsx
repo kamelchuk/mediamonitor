@@ -1,3 +1,4 @@
+import Header from "./lib/header";
 import Demo from "./demo";
 import ShowcaseBlock, { type Showcase } from "./showcase";
 import TrendsBlock, { type Trends } from "./trends";
@@ -53,16 +54,7 @@ export default async function Home() {
   const [stats, showcase, trends] = await Promise.all([getStats(), getShowcase(), getTrends()]);
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <a className="brand" href="/"><img src="/logo.svg" alt="" />МедіаМонітор</a>
-          <nav className="nav">
-            <a className="link" href="/feed">Стрічка</a>
-            <a className="link" href="/sources">Джерела</a>
-            <a className="btn btn-primary" href={BOT}>Відкрити бот</a>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
       <div className="hero">
         <div className="wrap">
