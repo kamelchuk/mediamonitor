@@ -273,7 +273,9 @@ async def store_socials(rows: list[dict]) -> int:
         has_posts = set(await s.scalars(select(OfficialPost.official_id).distinct()))
         n = 0
         for r in rows:
-            oid = r["rada_id"] if r["rada_id"] in by_id else None
+            o = by_id.get(r["rada_id"]) if r["rada_id"] else None
+            # id I–III скликань свої й можуть збігтися з чужим id: довіряємо лише разом із прізвищем
+            oid = o.id if o is not None and o.last_name and o.last_name.lower() in r["name"].lower() else None
             if oid is None:
                 oid = _match_name(by_name, r["name"])
             if oid is None:  # посадовець без даних Ради: створюємо запис для досьє

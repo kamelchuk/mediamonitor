@@ -328,3 +328,25 @@ def test_videos_several_per_day():
     parts = [("s2", items[3]["title"], 7200), ("s1", items[2]["title"], 7200)]
     assert locate(datetime(2020, 7, 21, 11, 0, tzinfo=u), one, parts) == "https://youtu.be/s2?t=3580"
     assert locate(datetime(2020, 7, 21, 11, 0, tzinfo=u), one, [("s1", items[2]["title"], 600)]) is None
+
+
+def test_socials_foreign_rada_id_needs_surname():
+    import asyncio
+    from mm import db
+    from mm.models import OfficialSocial
+    from mm.officials import build, read_socials, store, store_socials
+    from sqlalchemy import select
+
+    mps9 = ("id,full_name,first_name,second_name,last_name,date_begin,date_end,party_name,photo,anketa_url\n"
+            "77,Петренко Петро Петрович,Петро,Петрович,Петренко,29.08.2019,,,,\n")
+    f = ("категорія,особа,посада,rada_id,wikidata,платформа,url,впевненість,джерела\n"
+         "Нардеп,Іваненко Іван Іванович,нардеп II,77,,Facebook,https://facebook.com/iv,висока,ЧЕСНО\n")
+
+    async def go():
+        await db.init_db()
+        await store(build({9: mps9}, None, None, None, [], []))
+        await store_socials(read_socials([f]))
+        async with db.session() as s:
+            soc = list(await s.scalars(select(OfficialSocial)))
+        assert soc and soc[0].official_id != 77
+    asyncio.run(go())
