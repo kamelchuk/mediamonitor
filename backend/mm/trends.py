@@ -2,9 +2,12 @@
 
 Беремо заголовки за день і виділяємо власні назви: слова з великої літери не на
 початку заголовка та абревіатури (НБУ, ЗСУ). Відмінки зводимо простим відрізанням
-закінчень (Кличко / Кличка / Кличкові → «кличк»), а показуємо найчастішу форму.
+закінчень (Кличко / Кличка / Кличкові → «кличк»), а показуємо називний відмінок
+(«Зеленського» → «Зеленський», «Києві» → «Київ»): pymorphy3 дає варіанти початкової
+форми, а вибираємо той, що сам трапляється в заголовках дня.
 Лічимо кількість матеріалів з терміном за день і зберігаємо в term_daily, тож
-вітрина читає готові цифри. Сервіс: python -m mm.trends
+вітрина читає готові цифри. Сервіс: python -m mm.trends;
+перерахунок усіх днів: python -m mm.trends rebuild
 """
 from __future__ import annotations
 
@@ -21,7 +24,7 @@ from sqlalchemy import delete, func, select
 from mm import db
 from mm.config import get_settings
 from mm.filters import is_air_alert
-from mm.models import Mention, TermDaily
+from mm.models import Mention, Official, TermDaily
 
 log = logging.getLogger("mm.trends")
 
@@ -80,23 +83,94 @@ def candidates(title: str) -> list[str]:
     return out
 
 
-def count_titles(titles: list[str], source_ids: list[int] | None = None) -> tuple[Counter, dict[str, str]]:
-    """Кількість заголовків з кожним терміном і найчастіша форма для показу.
-    З source_ids лишаємо тільки терміни щонайменше з MIN_SOURCES різних джерел."""
+_PROPER = ("Surn", "Name", "Patr", "Geox", "Orgn")
+
+
+@lru_cache(maxsize=200_000)
+def _nominatives(word: str) -> tuple[tuple[str, float, bool], ...]:
+    """Можливі називні форми слова: (форма, вага розбору, чи це саме слово)."""
+    from mm.morph import morph
+    w = word.lower()
+    out: dict[str, float] = {}
+    for p in morph().parse(w)[:8]:
+        tag = str(p.tag)
+        if p.tag.POS not in ("NOUN", "ADJF"):
+            continue
+        if p.tag.POS == "ADJF":  # прикметникові прізвища й назви: рід і число зберігаємо
+            f = p.inflect({"nomn"})
+            nom = f.word if f else p.normal_form
+        else:
+            nom = p.normal_form
+        if nom == w and ("nomn" not in tag or "plur" in tag and "Pltm" not in tag):
+            continue  # «Європи», «Ради» — множина, а не назва
+        bonus = p.score
+        if any(g in tag for g in _PROPER) and "loct" not in tag:
+            bonus += 1  # «Кличка» — радше Кличко, ніж кличка
+        if "loct" in tag and "inan" in tag:
+            bonus += 1.1  # «у Львові» — місто, а не ім'я Лев
+        if nom == w and ("sing" in tag or "Fixd" in tag):
+            bonus += 0.5  # слово вже в називному («Київ», а не «кий»)
+        out[nom] = max(out.get(nom, 0.0), bonus)
+    return tuple((n, b, n == w) for n, b in out.items())
+
+
+def _restore_case(lemma: str, form: str) -> str:
+    """Регістр як у заголовку: «МакГрегора» → «МакГрегор», а не «Макгрегор»."""
+    out = [form[i] if i < len(form) and form[i].lower() == ch else ch for i, ch in enumerate(lemma)]
+    if out:
+        out[0] = out[0].upper()
+    return "".join(out)
+
+
+def nominative(form: str, seen: Counter) -> str:
+    """Називний відмінок для форми з заголовка. seen — скільки разів кожне слово
+    (у нижньому регістрі) траплялося в заголовках: перевагу має варіант, який сам
+    там є («Кличка» → «Кличко», бо «Кличко» теж пишуть). Якщо слово вже
+    в називному («Київ»), воно має невелику перевагу без інших доказів."""
+    if form.isupper() or form.isascii():
+        return form
+    head, sep, tail = form.rpartition("-")
+    if sep:  # «Івано-Франківську» → «Івано-Франківськ», якщо так теж пишуть
+        if len(tail) < 3:
+            return form
+        nom = head + sep + nominative(tail, seen)
+        return nom if seen.get(nom.lower()) else form
+    best, best_score = None, -1.0
+    for nom, bonus, own in _nominatives(form):
+        score = bonus if own else seen.get(nom, 0) * 10 + bonus
+        if score > best_score:
+            best, best_score = nom, score
+    return _restore_case(best, form) if best else form
+
+
+def count_titles(titles: list[str], source_ids: list[int] | None = None,
+                 known: set[str] | frozenset[str] = frozenset()) -> tuple[Counter, dict[str, str]]:
+    """Кількість заголовків з кожним терміном і назва в називному відмінку для показу.
+    З source_ids лишаємо тільки терміни щонайменше з MIN_SOURCES різних джерел.
+    known — прізвища з довідника посадовців: їх вважаємо баченими в називному."""
+    per_title = [candidates(t) for t in titles]
+    seen: Counter = Counter(w.lower() for ws in per_title for w in ws)
+    seen.update(known)
+    noms: dict[str, str] = {}
     counts: Counter = Counter()
     sources: dict[str, set[int]] = defaultdict(set)
     forms: dict[str, Counter] = defaultdict(Counter)
-    for i, t in enumerate(titles):
-        seen = set()
-        for w in candidates(t):
-            k = term_key(w)
+    for i, ws in enumerate(per_title):
+        found = set()
+        for w in ws:
+            if term_key(w) in STOP:
+                continue
+            nom = noms.get(w)
+            if nom is None:
+                nom = noms[w] = nominative(w, seen)
+            k = term_key(nom)  # ключ від називного: «Київ» і «Києві» — одна тема
             if k in STOP or len(k) < 2:
                 continue
-            forms[k][w] += 1
-            seen.add(k)
-        counts.update(seen)
+            forms[k][nom] += 1
+            found.add(k)
+        counts.update(found)
         if source_ids is not None:
-            for k in seen:
+            for k in found:
                 sources[k].add(source_ids[i])
     if source_ids is not None:
         counts = Counter({k: n for k, n in counts.items() if len(sources[k]) >= MIN_SOURCES})
@@ -131,9 +205,21 @@ async def _titles(start: datetime, end: datetime) -> tuple[list[str], list[int]]
     return [t for t, _ in kept], [sid for _, sid in kept]
 
 
+async def _known_surnames() -> frozenset[str]:
+    """Прізвища посадовців у називному — підказка, як писати «Умєров», «Безугла»."""
+    try:
+        async with db.session() as s:
+            names = await s.scalars(select(Official.last_name).distinct())
+            return frozenset(n.lower().replace("’", "'").replace("ʼ", "'") for n in names if n)
+    except Exception:  # noqa: BLE001 — без довідника просто гірша підказка
+        log.warning("officials unavailable for trends", exc_info=True)
+        return frozenset()
+
+
 async def store(day: str, start: datetime, end: datetime) -> int:
     titles, source_ids = await _titles(start, end)
-    counts, labels = await asyncio.to_thread(count_titles, titles, source_ids)
+    known = await _known_surnames()
+    counts, labels = await asyncio.to_thread(count_titles, titles, source_ids, known)
     rows = [TermDaily(day=day, key=k[:80], label=labels[k][:120], n=n)
             for k, n in counts.most_common(TOP_PER_DAY) if n >= MIN_PER_DAY]
     async with db.session() as s:
@@ -148,14 +234,14 @@ def day_bounds(d: date) -> tuple[datetime, datetime]:
     return start.astimezone(timezone.utc), (start + timedelta(days=1)).astimezone(timezone.utc)
 
 
-async def refresh(full_days: int = 31) -> None:
+async def refresh(full_days: int = 31, force: bool = False) -> None:
     now = datetime.now(timezone.utc)
     today = now.astimezone(_tz()).date()
     async with db.session() as s:
         have = set(await s.scalars(select(TermDaily.day).distinct()))
     for i in range(1, full_days + 1):
         d = today - timedelta(days=i)
-        if d.isoformat() not in have or i <= 1:  # вчора перераховуємо (дозбір, запізнілі матеріали)
+        if force or d.isoformat() not in have or i <= 1:  # вчора перераховуємо (дозбір, запізнілі матеріали)
             await store(d.isoformat(), *day_bounds(d))
     await store(today.isoformat(), *day_bounds(today))
     await store("24h", now - timedelta(hours=24), now)
@@ -236,9 +322,17 @@ async def run() -> None:
         await asyncio.sleep(20 * 60)
 
 
+async def rebuild() -> None:
+    """Перерахувати всі 31 день (після зміни правил ключів і назв)."""
+    await db.init_db()
+    await refresh(force=True)
+    log.info("trends rebuilt")
+
+
 def main() -> None:
+    import sys
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
-    asyncio.run(run())
+    asyncio.run(rebuild() if sys.argv[1:] == ["rebuild"] else run())
 
 
 if __name__ == "__main__":

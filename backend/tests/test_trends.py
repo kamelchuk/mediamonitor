@@ -64,6 +64,44 @@ async def test_trending_and_popular(setup_db, monkeypatch):
     assert pop[0]["label"] == "НБУ" and pop[0]["n"] == 140
 
 
+def test_labels_in_nominative():
+    counts, labels = count_titles([
+        "Привітали Зеленського у Києві",
+        "Лист Зеленському",
+        "Президент Зеленський заявив про переговори",
+        "Удар по Харкову: у Харкові пролунали вибухи",
+        "У Харкові відновили світло",
+        "Розмова з Трампом про мир",
+        "Віткофф і Трампа обговорили угоду",
+        "Новини Європи: Польщі і Німеччини",
+        "Кличка звинуватили",
+        "Мер Кличко відповів",
+        "У Львові пройшла акція",
+        "Розмова з Умєровим",
+        "Призначення Безуглої",
+    ], known={"умєров"})
+    key = term_key
+    assert labels[key("Зеленський")] == "Зеленський" and counts[key("Зеленський")] == 3
+    assert labels[key("Харків")] == "Харків" and counts[key("Харків")] == 2
+    assert labels[key("Трамп")] == "Трамп" and counts[key("Трамп")] == 2
+    assert labels[key("Кличко")] == "Кличко" and counts[key("Кличко")] == 2
+    assert labels[key("Європа")] == "Європа"
+    assert labels[key("Польща")] == "Польща" and labels[key("Німеччина")] == "Німеччина"
+    assert labels[key("Львів")] == "Львів"
+    assert labels[key("Умєров")] == "Умєров"
+    assert labels[key("Безугла")] == "Безугла"
+    assert key("Київ") not in counts  # «Києві» зводиться до «Київ», а він у стоп-списку
+
+
+def test_nominative_keeps_case_and_abbr():
+    from collections import Counter
+    from mm.trends import nominative
+    assert nominative("НБУ", Counter()) == "НБУ"
+    assert nominative("МакГрегора", Counter()) == "МакГрегор"
+    assert nominative("Івано-Франківську", Counter({"івано-франківськ": 2})) == "Івано-Франківськ"
+    assert nominative("Стармера", Counter({"стармер": 1})) == "Стармер"
+
+
 def test_one_site_is_not_a_topic():
     titles = ["Симоненко - всі новини на Главред"] * 50 + ["Загинув генерал Сірченко"] * 5
     counts, _ = count_titles(titles, [1] * 50 + [1, 2, 3, 4, 5])
