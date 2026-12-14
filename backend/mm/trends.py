@@ -66,9 +66,12 @@ def looks_proper(word: str) -> bool:
 
 
 def candidates(title: str) -> list[str]:
-    words = _WORD.findall(title or "")
+    # дефіс/апостроф на краю — уламок («К-2» → «К-»), а не назва
+    words = [w.rstrip("-'’ʼ") for w in _WORD.findall(title or "")]
     out = []
     for i, w in enumerate(words):
+        if len(w) < 2:
+            continue
         abbr = w.isupper() and 2 <= len(w) <= 6
         proper = (w[0].isupper() and not w.isupper() and len(w) >= 3
                   and (i > 0 or looks_proper(w)))

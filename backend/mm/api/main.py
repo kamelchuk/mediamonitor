@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 
 from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db, services
+from mm.config import get_settings
 from mm.models import Mention, Source  # noqa: F401
 from mm.morph import suggest_variants
 from mm.plans import PLANS
@@ -24,7 +25,10 @@ async def lifespan(app: FastAPI):
     await backend().close()
 
 
-app = FastAPI(title="MediaMonitor API", version="0.1.0", lifespan=lifespan)
+_docs = get_settings().api_docs  # у проді опис API вимкнено (MM_API_DOCS=true — увімкнути)
+app = FastAPI(title="MediaMonitor API", version="0.1.0", lifespan=lifespan,
+              docs_url="/docs" if _docs else None, redoc_url="/redoc" if _docs else None,
+              openapi_url="/openapi.json" if _docs else None)
 app.add_middleware(CORSMiddleware, allow_origins=["https://mediamonitor.org.ua",
                                                   "http://localhost:3000"],
                    allow_methods=["GET"], allow_headers=["*"])

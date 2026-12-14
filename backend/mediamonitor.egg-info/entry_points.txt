@@ -1,0 +1,5 @@
+[console_scripts]
+mm-bot = mm.bot.main:main
+mm-collector = mm.collector.runner:main
+mm-import-sources = mm.sources:main
+mm-initdb = mm.db:main

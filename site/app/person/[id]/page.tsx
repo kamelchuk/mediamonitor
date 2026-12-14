@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import Header from "../../lib/header";
 import { apiGet } from "../../lib/api";
 import { botTopicLink } from "../../lib/bot";
@@ -26,10 +27,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function Person({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  if (!/^\d{1,9}$/.test(id)) notFound();
   const c = await apiGet<Card>(`/officials/${Number(id)}`, 600);
-  if (!c) {
-    return (<><Header active="officials" /><main className="wrap" style={{ padding: "48px 24px" }}><h1>Досьє не знайдено</h1><p><a href="/officials">До списку посадовців →</a></p></main></>);
-  }
+  if (!c) notFound();
   const current = c.posts.filter((p) => !p.date_end && ["mp", "speaker", "cabinet", "president", "op"].includes(p.kind) && (p.kind !== "mp" || p.convocation === 9));
   const isMp = current.some((p) => p.kind === "mp");
   const groups = c.posts.filter((p) => p.kind === "faction" || p.kind === "committee" || p.kind === "rada");
