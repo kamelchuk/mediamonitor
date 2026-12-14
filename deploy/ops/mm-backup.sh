@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Щоденний бекап MediaMonitor: дамп Postgres + знімок (snapshot) OpenSearch.
 #   Postgres:   /var/backups/mediamonitor/pg/mm-YYYY-MM-DD.dump (pg_dump -Fc)
-#               зберігаємо 7 щоденних + 4 щотижневі (неділя, у pg/weekly/)
+#               зберігаємо 3 щоденні + 2 щотижневі (неділя, у pg/weekly/)
 #   OpenSearch: інкрементні знімки в /var/backups/mediamonitor/opensearch, зберігаємо 14 днів
 # Перед стартом перевіряє вільне місце; у Telegram — тиха позначка про успіх і гучна про збій.
 # Запуск: cron, див. deploy/ops/README.md.  Відновлення — там же.
@@ -11,8 +11,8 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 BACKUP_ROOT=${MM_BACKUP_ROOT:-/var/backups/mediamonitor}
 PG_DIR=$BACKUP_ROOT/pg
 OS_DIR=${MM_SNAPSHOT_DIR:-$BACKUP_ROOT/opensearch}
-KEEP_DAILY=${KEEP_DAILY:-7}
-KEEP_WEEKLY=${KEEP_WEEKLY:-4}
+KEEP_DAILY=${KEEP_DAILY:-3}
+KEEP_WEEKLY=${KEEP_WEEKLY:-2}
 KEEP_OS_DAYS=${KEEP_OS_DAYS:-14}
 MIN_FREE_GB=${MIN_FREE_GB:-5}
 DAY=$(date +%F)
@@ -49,7 +49,7 @@ mv -f "$tmp" "$PG_DIR/mm-$DAY.dump"
 chmod 600 "$PG_DIR/mm-$DAY.dump"
 pg_size=$(du -h "$PG_DIR/mm-$DAY.dump" | cut -f1)
 if [ "$(date +%u)" = 7 ]; then
-  cp -f "$PG_DIR/mm-$DAY.dump" "$PG_DIR/weekly/mm-$DAY.dump"
+  ln -f "$PG_DIR/mm-$DAY.dump" "$PG_DIR/weekly/mm-$DAY.dump"   # жорстке посилання: місце не дублюється
 fi
 STEP="ротація Postgres"
 ls -1t "$PG_DIR"/mm-*.dump | tail -n +$((KEEP_DAILY + 1)) | xargs -r rm -f
