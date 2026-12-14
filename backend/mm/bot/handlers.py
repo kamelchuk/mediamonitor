@@ -27,6 +27,11 @@ class NewTopic(StatesGroup):
     mode = State()
 
 
+MAX_QUERY = 300    # як у публічному API: довгі запити дуже важкі для пошуку
+MAX_EXCLUDE = 20   # слів-винятків
+TOO_LONG = f"Запит задовгий (більше {MAX_QUERY} символів). Скоротіть його або /cancel."
+
+
 class OneSearch(StatesGroup):
     query = State()
     period = State()
@@ -130,6 +135,9 @@ def _forms_preview(query: str) -> tuple[str, list[str]]:
 @router.message(NewTopic.query, F.text)
 async def got_query(msg: Message, state: FSMContext) -> None:
     query = msg.text.strip()
+    if len(query) > MAX_QUERY:
+        await msg.answer(TOO_LONG)
+        return
     if query.startswith("/") or not parse(query).alts:
         await msg.answer("Не бачу слів для пошуку. Спробуйте ще раз або /cancel.")
         return
@@ -167,7 +175,8 @@ async def _ask_sources(msg: Message, state: FSMContext, user) -> None:
 
 @router.message(NewTopic.exclude, F.text)
 async def got_exclude(msg: Message, state: FSMContext) -> None:
-    words = [w.lstrip("-") for w in msg.text.split() if w.strip("-")]
+    words = [w.lstrip("-") for w in msg.text.split() if w.strip("-")][:MAX_EXCLUDE]
+    words = [w[:50] for w in words]
     data = await state.get_data()
     if words:
         await state.update_data(query=data["query"] + " " + " ".join(f"-{w}" for w in words))
@@ -309,6 +318,9 @@ async def _ask_period(msg: Message, state: FSMContext, query: str) -> None:
 @router.message(Command("search"))
 async def search_cmd(msg: Message, command: CommandObject, state: FSMContext) -> None:
     if command.args:
+        if len(command.args) > MAX_QUERY:
+            await msg.answer(TOO_LONG)
+            return
         await _ask_period(msg, state, command.args)
     else:
         await state.set_state(OneSearch.query)
@@ -323,6 +335,9 @@ async def search_menu(msg: Message, state: FSMContext) -> None:
 
 @router.message(OneSearch.query, F.text)
 async def search_text(msg: Message, state: FSMContext) -> None:
+    if len(msg.text.strip()) > MAX_QUERY:
+        await msg.answer(TOO_LONG)
+        return
     await _ask_period(msg, state, msg.text.strip())
 
 

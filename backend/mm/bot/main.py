@@ -12,6 +12,7 @@ from mm import db
 from mm.bot import notifier
 from mm.bot.handlers import router
 from mm.bot.positions import router as positions_router
+from mm.bot.throttle import Throttle
 from mm.config import get_settings
 from mm.search import backend
 from mm.services import sync_all_topics
@@ -35,6 +36,9 @@ async def run() -> None:
     await sync_all_topics()
     bot = Bot(s.bot_token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher(storage=MemoryStorage())
+    throttle = Throttle(s.bot_rate_burst, s.bot_rate_per_sec, admins=s.is_admin)
+    dp.message.outer_middleware(throttle)
+    dp.callback_query.outer_middleware(throttle)
     dp.include_router(positions_router)  # раніше за загальний router із fallback
     dp.include_router(router)
     await bot.set_my_commands(COMMANDS)

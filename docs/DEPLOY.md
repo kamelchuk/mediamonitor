@@ -64,3 +64,24 @@ cd /opt/mediamonitor && GIT_SSH_COMMAND="ssh -i ~/.ssh/mediamonitor" git pull &&
 docker compose exec postgres pg_dump -U mm mm | gzip > /root/backup-$(date +%F).sql.gz
 ```
 (далі — щоденний cron і копія в Hetzner Storage Box.)
+
+## Безпека (nginx на спільному сервері)
+У проді mediamonitor працює за системним nginx (без caddy): site → 127.0.0.1:3100, api → 127.0.0.1:8100.
+Готовий vhost із заголовками безпеки (HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy),
+обмеженням частоти запитів (API 10 запитів/с з IP, сайт 20/с) і переадресацією www → основний домен:
+
+```bash
+cp /etc/nginx/sites-available/mediamonitor.conf /root/mediamonitor.conf.bak-$(date +%F)
+# звірити шляхи сертифіката в старому файлі з deploy/nginx/mediamonitor.conf
+cp deploy/nginx/mediamonitor-limits.conf /etc/nginx/conf.d/
+cp deploy/nginx/mediamonitor.conf /etc/nginx/sites-available/mediamonitor.conf
+nginx -t && systemctl reload nginx      # якщо nginx -t лається — повернути .bak, нічого не перезавантажувати
+```
+Сертифікат має покривати mediamonitor.org.ua, www. і api. (`certbot certificates`). Зони лімітів мають префікс `mm_`
+і не зачіпають інших сайтів на сервері.
+
+Адміністратора бота краще задавати за Telegram ID: `MM_ADMIN_TG_IDS=<id>` (тоді `MM_ADMIN_USERNAMES` ігнорується,
+бо username можна змінити, і його може зайняти інша людина). Поки ID не задано, бот пише в лог потрібне значення:
+`docker compose logs bot | grep MM_ADMIN_TG_IDS`.
+
+Опис API (`/docs`, `/openapi.json`) у проді вимкнено; для розробки — `MM_API_DOCS=true`.

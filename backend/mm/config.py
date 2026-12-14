@@ -1,4 +1,5 @@
 """Налаштування з оточення (.env). Секрети — тільки тут, ніколи в коді."""
+import logging
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,8 +16,11 @@ class Settings(BaseSettings):
 
     bot_token: str = ""
     site_url: str = "https://mediamonitor.org.ua"
-    admin_tg_ids: str = ""        # Telegram ID адміністраторів через кому
-    admin_usernames: str = ""     # або їхні @username через кому (без @)
+    admin_tg_ids: str = ""        # Telegram ID адміністраторів через кому (рекомендовано)
+    admin_usernames: str = ""     # запасний варіант, лише якщо admin_tg_ids порожнє
+    api_docs: bool = False        # /docs, /redoc, /openapi.json в API (лише для розробки)
+    bot_rate_burst: int = 6       # антифлуд бота: скільки повідомлень поспіль
+    bot_rate_per_sec: float = 0.5  # і з якою швидкістю відновлюється запас
 
     user_agent: str = "MediaMonitorBot/0.1 (+https://mediamonitor.org.ua/bot)"
     collector_concurrency: int = 16
@@ -57,8 +61,16 @@ class Settings(BaseSettings):
         return {int(x) for x in self.admin_tg_ids.split(",") if x.strip()}
 
     def is_admin(self, tg_id: int, username: str | None) -> bool:
+        """Адмін за Telegram ID (ID не змінюється). Якщо MM_ADMIN_TG_IDS задано, username
+        не враховуються: username можна змінити, і його може зайняти інша людина."""
+        if self.admin_ids:
+            return tg_id in self.admin_ids
         names = {x.strip().lstrip("@").lower() for x in self.admin_usernames.split(",") if x.strip()}
-        return tg_id in self.admin_ids or bool(username and username.lower() in names)
+        if username and username.lower() in names:
+            logging.getLogger(__name__).warning(
+                "адмін за username @%s: задайте MM_ADMIN_TG_IDS=%s у .env", username, tg_id)
+            return True
+        return False
 
 
 @lru_cache

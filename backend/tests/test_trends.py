@@ -86,3 +86,8 @@ def test_start_deeplink_decode():
     assert decode_start_topic("t_!!!") is None
     assert decode_start_topic("abc") is None
     assert decode_start_topic(None) is None
+
+
+def test_candidates_skip_hyphen_fragments():
+    assert candidates("Графіки: удар по К-2 та НАТО") == ["НАТО"]
+    assert candidates("Зустріч в Іво-Франківську") == ["Іво-Франківську"]
