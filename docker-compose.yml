@@ -2,7 +2,14 @@
 #   cp .env.example .env   # і заповнити
 #   docker compose up -d --build
 #   docker compose run --rm collector python -m mm.sources import
+# Логи контейнерів не ростуть безмежно: до 5 × 20 МБ на сервіс
+x-logging: &logging
+  logging:
+    driver: json-file
+    options: {max-size: "20m", max-file: "5"}
+
 x-backend: &backend
+  <<: *logging
   build: ./backend
   env_file: .env
   environment:
@@ -15,6 +22,7 @@ x-backend: &backend
 
 services:
   postgres:
+    <<: *logging
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: mm
@@ -28,16 +36,20 @@ services:
     restart: unless-stopped
 
   opensearch:
+    <<: *logging
     image: opensearchproject/opensearch:2.19.1
     environment:
       discovery.type: single-node
+      path.repo: /mnt/snapshots           # знімки для бекапу, див. deploy/ops/mm-backup.sh
       DISABLE_SECURITY_PLUGIN: "true"     # порт не публікується назовні, доступ лише з мережі compose
       DISABLE_INSTALL_DEMO_CONFIG: "true"
       OPENSEARCH_JAVA_OPTS: "-Xms${OPENSEARCH_HEAP:-1g} -Xmx${OPENSEARCH_HEAP:-1g}"
     ulimits:
       memlock: {soft: -1, hard: -1}
       nofile: {soft: 65536, hard: 65536}
-    volumes: [osdata:/usr/share/opensearch/data]
+    volumes:
+      - osdata:/usr/share/opensearch/data
+      - ${MM_SNAPSHOT_DIR:-/var/backups/mediamonitor/opensearch}:/mnt/snapshots
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
       interval: 10s
@@ -73,6 +85,7 @@ services:
     command: ["uvicorn", "mm.api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
 
   site:
+    <<: *logging
     build:
       context: ./site
       args:

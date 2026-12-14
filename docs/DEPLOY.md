@@ -58,12 +58,9 @@ docker compose logs -f collector bot
 cd /opt/mediamonitor && GIT_SSH_COMMAND="ssh -i ~/.ssh/mediamonitor" git pull && docker compose up -d --build
 ```
 
-## Резервні копії
+## Резервні копії й моніторинг
 
-```bash
-docker compose exec postgres pg_dump -U mm mm | gzip > /root/backup-$(date +%F).sql.gz
-```
-(далі — щоденний cron і копія в Hetzner Storage Box.)
+Щоденний бекап Postgres і OpenSearch та сповіщення в Telegram про падіння — див. [deploy/ops/README.md](../deploy/ops/README.md).
 
 ## Безпека (nginx на спільному сервері)
 У проді mediamonitor працює за системним nginx (без caddy): site → 127.0.0.1:3100, api → 127.0.0.1:8100.
