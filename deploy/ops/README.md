@@ -34,8 +34,20 @@
 * Перед стартом перевіряє вільне місце (5 ГБ + 2 × останній дамп), інакше пропускає й пише в Telegram.
 * Успіх — тихе повідомлення з розмірами, збій — гучне.
 
-Бекапи лежать на тому ж диску сервера: вони рятують від помилки в даних чи невдалої міграції,
-але не від втрати самого сервера. Для цього — копія назовні (Hetzner Storage Box, від ~3 €/міс).
+Локальні бекапи рятують від помилки в даних чи невдалої міграції; від втрати самого сервера —
+копія на Hetzner Storage Box (rsync по SSH, порт 23, дзеркало `pg/` і `opensearch/` у `mediamonitor/`).
+
+### Підключення Storage Box
+```bash
+ssh-keygen -t ed25519 -N "" -C mediamonitor-backup -f /root/.ssh/mm_storagebox
+cat /root/.ssh/mm_storagebox.pub     # вставити як SSH-ключ Storage Box у Hetzner Console
+```
+У Hetzner Console у Storage Box увімкнути SSH-доступ (і доступ ззовні, якщо Storage Box не в тому ж проєкті).
+Далі в `.env`: `MM_STORAGEBOX=uXXXXXX@uXXXXXX.your-storagebox.de` і перевірка:
+```bash
+ssh -p 23 -i /root/.ssh/mm_storagebox uXXXXXX@uXXXXXX.your-storagebox.de ls
+deploy/ops/mm-backup.sh
+```
 
 ## Встановлення на сервері
 
