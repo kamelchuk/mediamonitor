@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 
 from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db, services
+from mm.api.admin import router as admin_router
 from mm.config import get_settings
 from mm.models import Mention, Source  # noqa: F401
 from mm.morph import suggest_variants
@@ -32,6 +33,7 @@ app = FastAPI(title="MediaMonitor API", version="0.1.0", lifespan=lifespan,
 app.add_middleware(CORSMiddleware, allow_origins=["https://mediamonitor.org.ua",
                                                   "http://localhost:3000"],
                    allow_methods=["GET"], allow_headers=["*"])
+app.include_router(admin_router)
 
 
 @app.get("/health")

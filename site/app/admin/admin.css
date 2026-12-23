@@ -1,0 +1,64 @@
+/* Адмінка. Кольори й картки (.sc-card, .sc-tile) — із globals.css */
+.ad-top { background: var(--ink); color: #fff; }
+.ad-top .wrap:first-child { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.ad-side { display: flex; gap: 20px; align-items: center; }
+.ad-side a, .ad-side button { color: #C9D3E3; background: none; border: 0; padding: 0; font: inherit; text-decoration: none; cursor: pointer; }
+.ad-tabs { display: flex; gap: 24px; overflow-x: auto; }
+.ad-tabs a { color: #C9D3E3; text-decoration: none; padding: 10px 0; border-bottom: 3px solid transparent; font-weight: 600; white-space: nowrap; }
+.ad-tabs a.on { color: #fff; border-color: var(--yellow); }
+.ad-main { padding-top: 32px; padding-bottom: 72px; }
+.ad-main h1 { font-size: 30px; }
+.ad-main h2 { font-size: 18px; }
+.ad-main section { padding: 20px 22px; }
+.ad-dim { color: #5B6678; font-size: 14px; }
+.ad-ok { color: #12703F; }
+.ad-err { color: #B3261E; }
+.ad-tiles { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); margin: 20px 0; }
+.ad-tiles b { font-size: 32px; }
+.ad-tiles span { color: #5B6678; }
+.ad-cols { display: grid; gap: 12px; grid-template-columns: 1fr 2fr; align-items: start; }
+.ad-dl { margin: 0; }
+.ad-dl div { display: flex; justify-content: space-between; padding: 6px 0; }
+.ad-dl dd { margin: 0; font-weight: 600; }
+.ad-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.ad-list li { padding: 6px 0; overflow-wrap: anywhere; }
+.ad-list span { display: block; }
+.ad-btn { display: inline-block; background: var(--blue); color: #fff; border: 1px solid var(--blue); border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.ad-btn.ghost { background: transparent; color: var(--ink); border-color: #B8C2D0; }
+.ad-btn:disabled { opacity: .6; cursor: default; }
+.ad-main input, .ad-main select { font: inherit; padding: 8px 10px; border: 1px solid #B8C2D0; border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; }
+.ad-search { display: flex; gap: 8px; max-width: 480px; }
+.ad-search input[type=search] { flex: 1; }
+.ad-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ad-inline .wide { flex: 1 1 280px; }
+.ad-inline [role=status] { font-size: 14px; }
+.ad-inline [role=status]:empty { display: none; }
+.ad-add { margin-bottom: 20px; }
+.ad-add summary { cursor: pointer; font-weight: 600; }
+.ad-add form { margin-top: 14px; }
+.ad-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.ad-filter a { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; }
+.ad-filter a.on { border-color: var(--blue); color: var(--blue); font-weight: 600; }
+.ad-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+.ad-table th, .ad-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.ad-table th { font-size: 14px; color: #5B6678; font-weight: 600; }
+.ad-url { overflow-wrap: anywhere; max-width: 420px; }
+.ad-pager { display: flex; gap: 16px; }
+.ad-login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.ad-login .sc-card { width: 100%; max-width: 420px; padding: 32px; }
+.ad-login h1 { font-size: 26px; margin: 16px 0 12px; }
+.ad-login-form { display: grid; gap: 10px; }
+.ad-top a:focus-visible, .ad-top button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .ad-tiles { grid-template-columns: 1fr 1fr; }
+  .ad-tiles .sc-tile { padding: 14px 16px; }
+  .ad-tiles b { font-size: 26px; }
+  .ad-cols { grid-template-columns: 1fr; }
+  .ad-tabs { gap: 18px; }
+  /* рядок таблиці стає карткою, підпис стовпця — перед значенням */
+  .ad-table thead { display: none; }
+  .ad-table, .ad-table tbody, .ad-table tr, .ad-table td { display: block; }
+  .ad-table tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .ad-table td { padding: 5px 0; border: 0; max-width: none; }
+  .ad-table td[data-l]::before { content: attr(data-l); display: block; font-size: 13px; color: #5B6678; }
+}
