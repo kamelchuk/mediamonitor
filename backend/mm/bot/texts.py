@@ -1,5 +1,11 @@
 from mm.plans import KIND_LABELS, PLANS
 
+EMAIL = "hello@mediamonitor.org.ua"
+SITE = "https://mediamonitor.org.ua"
+LEGAL = (f'<a href="{SITE}/terms">умови користування</a> і '
+         f'<a href="{SITE}/privacy">політику конфіденційності</a>')
+
+
 def num(n: int) -> str:
     return f"{n:,}".replace(",", "\u202f")
 
@@ -14,7 +20,8 @@ def welcome(counts: dict[str, int]) -> str:
     return (
         "👋 Я <b>МедіаМонітор</b>. Стежу, що пишуть про вас, вашу компанію чи будь-яку тему "
         "в українських онлайн-ЗМІ та Telegram-каналах, і надсилаю згадки сюди.\n\n"
-        + coverage(counts) + "\n\nПочнімо з першої теми: що відстежуємо?"
+        + coverage(counts) + f"\n\nПродовжуючи, ви приймаєте {LEGAL}."
+        + "\n\nПочнімо з першої теми: що відстежуємо?"
     )
 
 HELP = (
@@ -28,7 +35,9 @@ HELP = (
     "/new — нова тема\n/topics — мої теми\n"
     "/search слова — пошук за день, тиждень, місяць, 3 або 12 місяців\n"
     "/positions — зміна позиції публічних осіб (Профі, Бізнес)\n"
-    "/plan — тариф\n/help — ця довідка"
+    "/plan — тариф\n/help — ця довідка\n"
+    "/delete_me — видалити обліковий запис і всі теми\n\n"
+    f"Питання: {EMAIL}. Читайте {LEGAL}."
 )
 
 ASK_QUERY = (
@@ -62,5 +71,5 @@ def plans_text(current: str) -> str:
                      + (f", зміна позиції: {p.persons} осіб" if p.persons else ""))
     lines.append("\nМодуль «Зміна позиції» окремо: +299 грн за 5 осіб.")
     lines.append("\nОплата карткою (Monobank, LiqPay, WayForPay) з'явиться найближчим часом. "
-                 "Щоб перейти на платний тариф уже зараз, напишіть нам.")
+                 "Щоб перейти на платний тариф уже зараз, напишіть нам: " + EMAIL)
     return "\n".join(lines)
