@@ -11,12 +11,14 @@ import glob
 import sys
 
 import yaml
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from mm.plans import VIRTUAL_KINDS  # noqa: E402
 from mm import db
 from mm.collector.runner import Collector
 from mm.models import Mention, Source
+
+MANUAL = "manual"  # Source.quality для джерел, доданих в адмінці: у yaml їх немає, prune їх не чіпає
 
 
 async def import_files(paths: list[str], prune: bool = False) -> None:
@@ -45,7 +47,8 @@ async def import_files(paths: list[str], prune: bool = False) -> None:
                     updated += 1
         if prune:
             for src in list(await s.scalars(select(Source).where(
-                    Source.url.not_in(seen), Source.kind.not_in(VIRTUAL_KINDS)))):
+                    Source.url.not_in(seen), Source.kind.not_in(VIRTUAL_KINDS),
+                    func.coalesce(Source.quality, "") != MANUAL))):
                 has = await s.scalar(select(Mention.id).where(Mention.source_id == src.id).limit(1))
                 if has:
                     src.active = False

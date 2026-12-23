@@ -60,6 +60,8 @@ def decode_start_topic(args: str | None) -> str | None:
 @router.message(CommandStart())
 async def start(msg: Message, state: FSMContext, command: CommandObject | None = None) -> None:
     user = await _user(msg)
+    if command and command.args == "admin" and await _send_admin_link(msg):  # кнопка на сторінці /admin
+        return
     wanted = decode_start_topic(command.args if command else None)
     if wanted:
         plan = get_plan(user.plan)
@@ -407,6 +409,23 @@ async def admin_stats(msg: Message) -> None:
         return await fallback(msg)
     st = await services.admin_stats()
     await msg.answer("<b>Статистика</b>\n" + "\n".join(f"{k}: {v}" for k, v in st.items()))
+
+
+async def _send_admin_link(msg: Message) -> bool:
+    """Одноразове посилання в адмінку сайту. False — людина не адмін або це не приватний чат."""
+    from mm import admin
+    if msg.chat.type != "private" or not admin.is_web_admin(msg.from_user.id):
+        return False
+    url = await admin.create_login_link(msg.from_user.id)
+    await msg.answer(f"Вхід в адмінку: {url}\n\nПосилання одноразове й діє {admin.LOGIN_MINUTES} хв. "
+                     "Нікому його не пересилайте.", disable_web_page_preview=True)
+    return True
+
+
+@router.message(Command("admin"))
+async def admin_login(msg: Message) -> None:
+    if not await _send_admin_link(msg):
+        await fallback(msg)
 
 
 @router.message(F.text)

@@ -58,6 +58,16 @@ docker compose logs -f collector bot
 cd /opt/mediamonitor && GIT_SSH_COMMAND="ssh -i ~/.ssh/mediamonitor" git pull && docker compose up -d --build
 ```
 
+## Адмінка
+
+`https://mediamonitor.org.ua/admin`: огляд, користувачі й тарифи, джерела, журнал дій. Пароля немає: адмін
+(Telegram ID у `MM_ADMIN_TG_IDS`) надсилає боту `/admin` і отримує одноразове посилання на 10 хвилин.
+Сесія діє 7 днів. Щоб забрати доступ, приберіть ID з `.env` і перезапустіть `api` та `bot`
+(`docker compose up -d api bot`). Усі сесії разом закриває
+`docker compose exec postgres psql -U mm -c "DELETE FROM admin_tokens"`.
+
+API адмінки назовні закриває nginx: `location /admin` у блоці `api.` файлу `deploy/nginx/mediamonitor.conf`.
+
 ## Резервні копії й моніторинг
 
 Щоденний бекап Postgres і OpenSearch та сповіщення в Telegram про падіння — див. [deploy/ops/README.md](../deploy/ops/README.md).
