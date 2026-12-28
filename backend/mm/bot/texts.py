@@ -1,6 +1,6 @@
 from mm.plans import KIND_LABELS, PLANS
 
-EMAIL = "hello@mediamonitor.org.ua"
+EMAIL = "admin@mediamonitor.org.ua"
 SITE = "https://mediamonitor.org.ua"
 LEGAL = (f'<a href="{SITE}/terms">умови користування</a> і '
          f'<a href="{SITE}/privacy">політику конфіденційності</a>')

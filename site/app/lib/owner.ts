@@ -4,4 +4,4 @@ export const OWNER = {
   fullName: "Товариство з обмеженою відповідальністю «Масштаб Медіа»",
   edrpou: "46454033",
 };
-export const EMAIL = "hello@mediamonitor.org.ua";
+export const EMAIL = "admin@mediamonitor.org.ua";
