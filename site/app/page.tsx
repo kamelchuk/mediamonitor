@@ -130,14 +130,6 @@ export default async function Home() {
           <p className="muted">Агенція / Enterprise — від 4 900 грн: білий лейбл, соцмережі, персональний менеджер. Річна оплата — знижка 20%.</p>
         </div>
       </section>
-
-      <footer>
-        <div className="wrap">
-          © 2026 МедіаМонітор · mediamonitor.org.ua · Показуємо заголовки й фрагменти з посиланням на першоджерело.
-          Редакціям: <a href="mailto:hello@mediamonitor.org.ua">hello@mediamonitor.org.ua</a> ·{" "}
-          <a href="/privacy">Політика конфіденційності</a>
-        </div>
-      </footer>
     </>
   );
 }

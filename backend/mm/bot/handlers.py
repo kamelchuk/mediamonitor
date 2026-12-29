@@ -71,14 +71,18 @@ async def start(msg: Message, state: FSMContext, command: CommandObject | None =
             return
         await state.clear()
         await state.set_state(NewTopic.query)
-        await msg.answer(f"Створюємо тему «{html.escape(wanted)}».", reply_markup=kb.main_menu())
+        # новий користувач із посилання на сайті не бачить вітання, тож умови показуємо тут
+        legal = "" if active else f"\n\nПродовжуючи, ви приймаєте {texts.LEGAL}."
+        await msg.answer(f"Створюємо тему «{html.escape(wanted)}»." + legal, reply_markup=kb.main_menu(),
+                         disable_web_page_preview=True)
         await _take_query(msg, state, wanted)
         return
     topics = await services.list_topics(user.id)
     if topics:
         await msg.answer("З поверненням! Меню внизу.", reply_markup=kb.main_menu())
         return
-    await msg.answer(texts.welcome(await services.source_counts()), reply_markup=kb.main_menu())
+    await msg.answer(texts.welcome(await services.source_counts()), reply_markup=kb.main_menu(),
+                     disable_web_page_preview=True)
     await state.set_state(NewTopic.query)
     await msg.answer(texts.ASK_QUERY)
 
@@ -87,7 +91,8 @@ async def start(msg: Message, state: FSMContext, command: CommandObject | None =
 @router.message(F.text == texts.MENU_HELP)
 async def help_(msg: Message) -> None:
     counts = await services.source_counts()
-    await msg.answer(texts.coverage(counts) + "\n\n" + texts.HELP, reply_markup=kb.main_menu())
+    await msg.answer(texts.coverage(counts) + "\n\n" + texts.HELP, reply_markup=kb.main_menu(),
+                     disable_web_page_preview=True)
 
 
 @router.message(Command("cancel"))

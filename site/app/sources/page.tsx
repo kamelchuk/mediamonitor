@@ -1,4 +1,5 @@
 import Header from "../lib/header";
+import { EMAIL } from "../lib/owner";
 import Catalog, { type Src } from "./catalog";
 
 export const metadata = {
@@ -28,7 +29,7 @@ export default async function Sources() {
         <p className="muted" style={{ maxWidth: 720 }}>
           Ці джерела МедіаМонітор перевіряє постійно, нові матеріали з'являються в пошуку за кілька хвилин.
           Окремо шукаємо згадки по всій мережі Bluesky і Threads. Хочете додати джерело або прибрати своє?
-          Напишіть на <a href="mailto:hello@mediamonitor.org.ua">hello@mediamonitor.org.ua</a>.
+          Напишіть на <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
         </p>
         {sources ? <Catalog sources={sources} /> : <p>Каталог тимчасово недоступний, спробуйте пізніше.</p>}
       </main>
