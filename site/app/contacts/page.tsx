@@ -12,7 +12,7 @@ export default function Contacts() {
         <h1>Контакти</h1>
 
         <h2>Власник сайту</h2>
-        <p>{OWNER.fullName}<br />Код ЄДРПОУ: {OWNER.edrpou}</p>
+        <p>{OWNER.fullName}<br />Не є платником ПДВ</p>
 
         <h2>Зв'язок</h2>
         <ul>
