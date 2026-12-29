@@ -279,3 +279,25 @@ class OfficialSocial(Base):
     confidence: Mapped[str] = mapped_column(String(20))  # висока | середня
     sources: Mapped[str | None] = mapped_column(String(300))
     wikidata: Mapped[str | None] = mapped_column(String(20))
+
+
+# ---------- адмінка сайту ----------
+
+class AdminToken(Base):
+    """Одноразове посилання входу (login) або відкрита сесія (session). Зберігаємо лише
+    sha256 токена: копія бази не дає змоги увійти."""
+    __tablename__ = "admin_tokens"
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10))  # login | session
+    tg_id: Mapped[int] = mapped_column(BigInteger, index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AdminLog(Base):
+    """Журнал дій в адмінці."""
+    __tablename__ = "admin_log"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tg_id: Mapped[int] = mapped_column(BigInteger)
+    action: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
