@@ -9,10 +9,10 @@ export default function Privacy() {
       <Header />
       <main className="wrap legal">
         <h1>Політика конфіденційності</h1>
-        <p className="muted">Редакція від 23 грудня 2026 року</p>
+        <p className="muted">Редакція від 29 грудня 2026 року</p>
 
         <h2>Хто відповідає за дані</h2>
-        <p>Володілець персональних даних — {OWNER.name}, код ЄДРПОУ {OWNER.edrpou}, власник сайту mediamonitor.org.ua і бота @mediamonitoruabot. З питань персональних даних пишіть на <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p>Володілець персональних даних — {OWNER.name}, власник сайту mediamonitor.org.ua і бота @mediamonitoruabot. З питань персональних даних пишіть на <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
 
         <h2>Які дані користувачів ми зберігаємо</h2>
         <ul>
