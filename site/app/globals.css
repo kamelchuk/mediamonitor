@@ -71,7 +71,12 @@ header.top .nav a.link { color: #C9D3E3; text-decoration: none; font-weight: 600
   header.top .nav a.link { padding: 13px 0; border-bottom: 1px solid #22324A; font-size: 17px; }
   header.top .nav .nav-bot { margin-top: 14px; text-align: center; }
 }
-@media (max-width: 640px) { .catalog th:nth-child(3), .catalog td:nth-child(3) { display: none; } }
+/* довгі адреси без пробілів переносяться, інакше таблиця ширша за екран телефона */
+.catalog td:first-child { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .catalog th:nth-child(3), .catalog td:nth-child(3) { display: none; }
+  .catalog td:nth-child(2) { white-space: nowrap; }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sc-live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 16px; }
 .sc-live i { width: 8px; height: 8px; border-radius: 50%; background: #1A9E5A; box-shadow: 0 0 0 0 rgba(26,158,90,.5); animation: sc-pulse 2s infinite; }
