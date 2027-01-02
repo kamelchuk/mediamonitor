@@ -3,6 +3,7 @@
 #   Postgres:   /var/backups/mediamonitor/pg/mm-YYYY-MM-DD.dump (pg_dump -Fc)
 #               зберігаємо 3 щоденні + 2 щотижневі (неділя, у pg/weekly/)
 #   OpenSearch: інкрементні знімки в /var/backups/mediamonitor/opensearch, зберігаємо 14 днів
+# Якщо задано MM_STORAGEBOX, копіює все на Hetzner Storage Box (rsync по SSH, порт 23).
 # Перед стартом перевіряє вільне місце; у Telegram — тиха позначка про успіх і гучна про збій.
 # Запуск: cron, див. deploy/ops/README.md.  Відновлення — там же.
 set -Eeuo pipefail
@@ -73,7 +74,18 @@ for s in $(os "localhost:9200/_cat/snapshots/mm_backup?h=id" | tr -d '\r'); do
 done
 os_size=$(du -sh "$OS_DIR" | cut -f1)
 
+STEP="копія на Storage Box"
+# Необов'язково: MM_STORAGEBOX=uXXXXXX@uXXXXXX.your-storagebox.de у .env і ключ /root/.ssh/mm_storagebox.
+# Дзеркалить pg/ і opensearch/ (та сама ротація) у mediamonitor/ на Storage Box.
+offsite=""
+SBOX=$(env_get MM_STORAGEBOX)
+if [ -n "$SBOX" ]; then
+  SBOX_SSH="ssh -p 23 -i ${MM_STORAGEBOX_KEY:-/root/.ssh/mm_storagebox} -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+  rsync -a -H --delete --partial -e "$SBOX_SSH" "$PG_DIR" "$OS_DIR" "$SBOX:mediamonitor/"
+  offsite=" Копія на Storage Box оновлена."
+fi
+
 trap - ERR
 free_after=$(df -h --output=avail "$BACKUP_ROOT" | tail -1 | tr -d ' ')
-notify "✅ Бекап $DAY: Postgres $pg_size, знімки OpenSearch разом $os_size. Вільно на диску: $free_after." silent || true
+notify "✅ Бекап $DAY: Postgres $pg_size, знімки OpenSearch разом $os_size. Вільно на диску: $free_after.$offsite" silent || true
 echo "$(date -Is) ok pg=$pg_size os=$os_size free=$free_after"
